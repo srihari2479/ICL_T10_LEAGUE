@@ -7,16 +7,13 @@ export const FIXTURES_DATA: Fixture[] = [
     stage: 'League Match',
     team1Id: 'deccan-capitals',
     team2Id: 'vizag-strikers',
-    date: 'Today, 06 Nov 2026',
+    date: '06 Nov 2026',
     time: '03:30 PM IST',
     venue: 'Rajiv Gandhi International Cricket Stadium, Uppal',
     city: 'Hyderabad',
-    status: 'live',
-    team1Score: '118/4 (9.4 ov)',
-    team2Score: '114/6 (10.0 ov)',
-    result: 'Deccan Capitals need 1 run in 2 balls to win',
-    kreedaMatchId: 'kreeda-icl-live-101',
-    ticketsAvailable: false
+    status: 'upcoming',
+    kreedaMatchId: 'kreeda-icl-sch-101',
+    ticketsAvailable: true
   },
   {
     id: 'match-2',

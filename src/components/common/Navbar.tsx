@@ -44,23 +44,23 @@ export const Navbar: React.FC = () => {
       <div className="w-full bg-[var(--kreeda-ticker-bg)] border-b border-black/10 dark:border-white/10 py-1.5 px-4 sm:px-8 lg:px-12 text-xs transition-colors duration-200">
         <div className="w-full flex items-center justify-between gap-4 overflow-x-auto no-scrollbar whitespace-nowrap">
           
-          {/* Live Match Score Strip */}
+          {/* Official Season 1 Strip */}
           <div className="flex items-center gap-2 sm:gap-3">
-            <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-rose-500/15 border border-rose-500/30 text-rose-600 dark:text-rose-400 font-extrabold text-[10px] tracking-wider uppercase">
-              <span className="w-1.5 h-1.5 rounded-full bg-rose-500 animate-ping" />
-              LIVE
+            <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-[#FF5500]/15 border border-[#FF5500]/30 text-[#FF5500] font-extrabold text-[10px] tracking-wider uppercase">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#FF5500]" />
+              SEASON 1
             </span>
 
             <span className="font-bebas text-sm text-[#FF5500] tracking-wider uppercase">
-              MATCH CENTRE:
+              ICL T10:
             </span>
 
             <span className="text-[var(--kreeda-text-primary)] font-semibold text-xs">
-              Deccan Capitals <span className="text-[#FF5500] font-black">118/4 (9.4)</span> vs Vizag Strikers <span className="text-[#F59E0B] font-black">114/6 (10)</span>
+              8 Regional Franchises • <span className="text-[#FF5500] font-black">45+ Districts</span> • <span className="text-[#F59E0B] font-black">₹1 Cr Prize Pool</span>
             </span>
 
             <span className="hidden md:inline px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-600 dark:text-emerald-400 text-[11px] font-bold">
-              DCC need 1 run in 2 balls
+              Player Trials Open
             </span>
           </div>
 
@@ -68,12 +68,12 @@ export const Navbar: React.FC = () => {
           <div className="flex items-center gap-3.5 text-xs font-semibold">
             <button 
               onClick={() => openKreedaBoundaryModal({
-                title: 'Kreeda App Live Match Center',
-                message: 'Live ball-by-ball commentary, points table & player telemetry are served via official Kreeda App infrastructure.'
+                title: 'Kreeda App Match Center',
+                message: 'Official ball-by-ball commentary, points table & player telemetry are served via official Kreeda App infrastructure.'
               })}
               className="text-[#FF5500] hover:text-[#FF661A] flex items-center gap-1 transition"
             >
-              <span>Live Match Center</span>
+              <span>Kreeda Match Hub</span>
               <ExternalLink className="w-3 h-3 text-[#FF5500]" />
             </button>
 
