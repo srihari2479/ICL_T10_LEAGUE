@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { useApp } from '../../context/AppContext';
 import { PARTNERS_DATA } from '../../data/sponsorsData';
-import { Partner } from '../../types';
 import { Award, Handshake, ExternalLink, Download, CheckCircle2, X, Send } from 'lucide-react';
 
 export const SponsorsView: React.FC = () => {
@@ -43,7 +42,7 @@ export const SponsorsView: React.FC = () => {
 
         <button
           onClick={() => setInquiryModalOpen(true)}
-          className="self-start md:self-auto py-2.5 sm:py-3 px-5 rounded-xl bg-gradient-to-r from-[#FF5500] to-[#FF661A] hover:brightness-110 text-white font-bold text-xs sm:text-sm tracking-wider uppercase flex items-center gap-2 shadow-orange-glow btn-tactile"
+          className="self-start md:self-auto py-2.5 sm:py-3 px-5 rounded-none bg-gradient-to-r from-[#FF5500] to-[#FF661A] hover:brightness-110 text-white font-bold text-xs sm:text-sm tracking-wider uppercase flex items-center gap-2 shadow-orange-glow btn-tactile"
         >
           <Handshake className="w-4 h-4 text-white" />
           <span>Sponsorship &amp; Branding Inquiries</span>
@@ -57,7 +56,7 @@ export const SponsorsView: React.FC = () => {
           className="glass-card p-8 sm:p-10 border-2 border-black/10 dark:border-white/10 relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-8 shadow-xl"
         >
           <div className="space-y-3 text-center md:text-left">
-            <span className="px-4 py-1.5 rounded-full bg-[#FF5500]/15 border border-[#FF5500]/30 text-[#FF5500] font-bebas text-base uppercase tracking-widest inline-block font-bold">
+            <span className="px-4 py-1.5 rounded-none bg-[#FF5500]/15 border border-[#FF5500]/30 text-[#FF5500] font-bebas text-base uppercase tracking-widest inline-block font-bold">
               {titlePartner.tier}
             </span>
             <h2 className="text-2xl sm:text-3xl font-bebas text-[var(--kreeda-text-primary)] tracking-wide">
@@ -82,7 +81,7 @@ export const SponsorsView: React.FC = () => {
               href={titlePartner.website}
               target="_blank"
               rel="noopener noreferrer"
-              className="py-2.5 px-5 rounded-xl bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 text-sm text-[var(--kreeda-text-primary)] font-bold flex items-center gap-2 border border-black/10 dark:border-white/10 transition btn-tactile"
+              className="py-2.5 px-5 rounded-none bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 text-sm text-[var(--kreeda-text-primary)] font-bold flex items-center gap-2 border border-black/10 dark:border-white/10 transition btn-tactile"
             >
               <span>Visit Corporate Portal</span>
               <ExternalLink className="w-4 h-4 text-[#FF5500]" />
@@ -99,8 +98,6 @@ export const SponsorsView: React.FC = () => {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {PARTNERS_DATA.filter((p) => p.tier !== 'Title Partner').map((partner) => {
-            const isKreeda = partner.id === 'partner-scoring';
-
             return (
               <div
                 key={partner.id}
@@ -120,7 +117,7 @@ export const SponsorsView: React.FC = () => {
                       <span className="text-2xl sm:text-3xl">{partner.logo}</span>
                     )}
 
-                    <span className="text-[10px] uppercase font-bold tracking-wider px-2.5 py-0.5 rounded-full bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 text-[#FF5500]">
+                    <span className="text-[10px] uppercase font-bold tracking-wider px-2.5 py-0.5 rounded-none bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 text-[#FF5500]">
                       {partner.tier}
                     </span>
                   </div>
@@ -153,7 +150,7 @@ export const SponsorsView: React.FC = () => {
       </div>
 
       {/* Download Commercial Deck Strip */}
-      <div className="p-7 rounded-3xl bg-[var(--kreeda-surface)] border-2 border-black/10 dark:border-white/10 flex flex-col md:flex-row items-center justify-between gap-6 shadow-sm dark:shadow-tactile">
+      <div className="p-7 rounded-none bg-[var(--kreeda-surface)] border-2 border-black/10 dark:border-white/10 flex flex-col md:flex-row items-center justify-between gap-6 shadow-sm dark:shadow-tactile">
         <div className="space-y-1.5 text-center md:text-left">
           <div className="text-2xl font-bebas text-[var(--kreeda-text-primary)] tracking-wide uppercase">
             ICL T10 SEASON 1 COMMERCIAL PROSPECTUS
@@ -165,7 +162,7 @@ export const SponsorsView: React.FC = () => {
 
         <button
           onClick={() => alert('Official Commercial Prospectus PDF download started.')}
-          className="py-3 px-6 rounded-2xl bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/15 text-[var(--kreeda-text-primary)] font-bold text-sm flex items-center gap-2.5 border border-black/10 dark:border-white/15 transition flex-shrink-0 btn-tactile"
+          className="py-3 px-6 rounded-none bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/15 text-[var(--kreeda-text-primary)] font-bold text-sm flex items-center gap-2.5 border border-black/10 dark:border-white/15 transition flex-shrink-0 btn-tactile"
         >
           <Download className="w-4 h-4 text-[#FF5500]" />
           <span>Download Partnership Deck (PDF)</span>
@@ -175,11 +172,11 @@ export const SponsorsView: React.FC = () => {
       {/* Sponsorship Inquiry Modal */}
       {inquiryModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/85 backdrop-blur-md animate-in fade-in duration-200">
-          <div className="bg-[var(--kreeda-surface)] border-2 border-black/10 dark:border-white/15 rounded-3xl max-w-xl w-full p-6 sm:p-8 shadow-2xl relative space-y-5">
+          <div className="bg-[var(--kreeda-surface)] border-2 border-black/10 dark:border-white/15 rounded-none max-w-xl w-full p-6 sm:p-8 shadow-2xl relative space-y-5">
             
             <button
               onClick={() => setInquiryModalOpen(false)}
-              className="absolute top-5 right-5 p-2 rounded-xl text-[var(--kreeda-text-muted)] hover:text-[var(--kreeda-text-primary)] hover:bg-black/5 dark:hover:bg-white/10 transition btn-tactile"
+              className="absolute top-5 right-5 p-2 rounded-none text-[var(--kreeda-text-muted)] hover:text-[var(--kreeda-text-primary)] hover:bg-black/5 dark:hover:bg-white/10 transition btn-tactile"
             >
               <X className="w-6 h-6 text-[#FF5500]" />
             </button>
@@ -206,7 +203,7 @@ export const SponsorsView: React.FC = () => {
                   value={companyName}
                   onChange={(e) => setCompanyName(e.target.value)}
                   placeholder="e.g. Apex Infrastructures Ltd"
-                  className="w-full px-4 py-3 rounded-2xl bg-[var(--kreeda-surface-elevated)] border border-black/10 dark:border-white/10 text-[var(--kreeda-text-primary)] placeholder-[var(--kreeda-text-muted)] text-sm focus:outline-none focus:border-[#FF5500]"
+                  className="w-full px-4 py-3 rounded-none bg-[var(--kreeda-surface-elevated)] border border-black/10 dark:border-white/10 text-[var(--kreeda-text-primary)] placeholder-[var(--kreeda-text-muted)] text-sm focus:outline-none focus:border-[#FF5500]"
                   required
                 />
               </div>
@@ -221,7 +218,7 @@ export const SponsorsView: React.FC = () => {
                     value={contactName}
                     onChange={(e) => setContactName(e.target.value)}
                     placeholder="e.g. Suresh Kumar"
-                    className="w-full px-4 py-3 rounded-2xl bg-[var(--kreeda-surface-elevated)] border border-black/10 dark:border-white/10 text-[var(--kreeda-text-primary)] placeholder-[var(--kreeda-text-muted)] text-sm focus:outline-none focus:border-[#FF5500]"
+                    className="w-full px-4 py-3 rounded-none bg-[var(--kreeda-surface-elevated)] border border-black/10 dark:border-white/10 text-[var(--kreeda-text-primary)] placeholder-[var(--kreeda-text-muted)] text-sm focus:outline-none focus:border-[#FF5500]"
                     required
                   />
                 </div>
@@ -235,7 +232,7 @@ export const SponsorsView: React.FC = () => {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="suresh@apexinfra.in"
-                    className="w-full px-4 py-3 rounded-2xl bg-[var(--kreeda-surface-elevated)] border border-black/10 dark:border-white/10 text-[var(--kreeda-text-primary)] placeholder-[var(--kreeda-text-muted)] text-sm focus:outline-none focus:border-[#FF5500]"
+                    className="w-full px-4 py-3 rounded-none bg-[var(--kreeda-surface-elevated)] border border-black/10 dark:border-white/10 text-[var(--kreeda-text-primary)] placeholder-[var(--kreeda-text-muted)] text-sm focus:outline-none focus:border-[#FF5500]"
                     required
                   />
                 </div>
@@ -248,7 +245,7 @@ export const SponsorsView: React.FC = () => {
                 <select
                   value={selectedTier}
                   onChange={(e) => setSelectedTier(e.target.value)}
-                  className="w-full px-4 py-3 rounded-2xl bg-[var(--kreeda-surface-elevated)] border border-black/10 dark:border-white/10 text-[var(--kreeda-text-primary)] text-sm focus:outline-none focus:border-[#FF5500]"
+                  className="w-full px-4 py-3 rounded-none bg-[var(--kreeda-surface-elevated)] border border-black/10 dark:border-white/10 text-[var(--kreeda-text-primary)] text-sm focus:outline-none focus:border-[#FF5500]"
                 >
                   <option value="Official Franchise Co-Sponsor">Official Franchise Co-Sponsor</option>
                   <option value="Perimeter LED & Match Day Branding">Perimeter LED &amp; Match Day Branding</option>
@@ -260,7 +257,7 @@ export const SponsorsView: React.FC = () => {
               <button
                 type="submit"
                 disabled={inquirySubmitted}
-                className="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-[#FF5500] to-[#FF661A] hover:brightness-110 text-white font-bebas text-lg tracking-wider uppercase font-black flex items-center justify-center gap-2.5 transition active:scale-95 shadow-orange-glow btn-tactile"
+                className="w-full py-3.5 px-6 rounded-none bg-gradient-to-r from-[#FF5500] to-[#FF661A] hover:brightness-110 text-white font-bebas text-lg tracking-wider uppercase font-black flex items-center justify-center gap-2.5 transition active:scale-95 shadow-orange-glow btn-tactile"
               >
                 {inquirySubmitted ? (
                   <CheckCircle2 className="w-5 h-5 text-white" />

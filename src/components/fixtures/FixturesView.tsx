@@ -41,7 +41,7 @@ export const FixturesView: React.FC = () => {
             title: 'Kreeda App Live Match Center',
             message: 'All ball-by-ball commentary, points standings, and wagon wheels are served via official Kreeda App infrastructure.'
           })}
-          className="self-start md:self-auto py-2.5 sm:py-3 px-5 rounded-xl bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 text-[var(--kreeda-text-primary)] border border-black/10 dark:border-white/15 text-xs sm:text-sm font-bold flex items-center gap-2 transition btn-tactile"
+          className="self-start md:self-auto py-2.5 sm:py-3 px-5 rounded-none bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 text-[var(--kreeda-text-primary)] border border-black/10 dark:border-white/15 text-xs sm:text-sm font-bold flex items-center gap-2 transition btn-tactile"
         >
           <span>Launch Kreeda Scorecenter</span>
           <ExternalLink className="w-3.5 h-3.5 text-[#FF5500]" />
@@ -49,7 +49,7 @@ export const FixturesView: React.FC = () => {
       </div>
 
       {/* Filter Toolbar */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 rounded-2xl bg-[var(--kreeda-surface)] border border-black/10 dark:border-white/10 shadow-sm">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 rounded-none bg-[var(--kreeda-surface)] border border-black/10 dark:border-white/10 shadow-sm">
         
         {/* Stage Filter Pills */}
         <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
@@ -57,7 +57,7 @@ export const FixturesView: React.FC = () => {
             <button
               key={stage}
               onClick={() => setSelectedStage(stage)}
-              className={`px-3 sm:px-4 py-1.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition btn-tactile ${
+              className={`px-3 sm:px-4 py-1.5 rounded-none text-xs sm:text-sm font-bold whitespace-nowrap transition btn-tactile ${
                 selectedStage === stage
                   ? 'bg-gradient-to-r from-[#FF5500] to-[#FF661A] text-white font-black shadow-orange-glow'
                   : 'text-[var(--kreeda-text-secondary)] hover:text-[var(--kreeda-text-primary)] hover:bg-black/5 dark:hover:bg-white/5'
@@ -74,7 +74,7 @@ export const FixturesView: React.FC = () => {
           <select
             value={selectedFranchiseId}
             onChange={(e) => setSelectedFranchiseId(e.target.value)}
-            className="px-3 py-1.5 rounded-xl bg-[var(--kreeda-surface-elevated)] border border-black/10 dark:border-white/10 text-[var(--kreeda-text-primary)] text-xs sm:text-sm focus:outline-none focus:border-[#FF5500]"
+            className="px-3 py-1.5 rounded-none bg-[var(--kreeda-surface-elevated)] border border-black/10 dark:border-white/10 text-[var(--kreeda-text-primary)] text-xs sm:text-sm focus:outline-none focus:border-[#FF5500]"
           >
             <option value="ALL">All 8 Franchises</option>
             {FRANCHISES_DATA.map((f) => (
@@ -111,8 +111,8 @@ export const FixturesView: React.FC = () => {
                   </span>
 
                   {isLive ? (
-                    <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-rose-500/15 border border-rose-500/30 text-rose-600 dark:text-rose-400 font-extrabold text-[10px] xs:text-[11px] tracking-wider uppercase animate-pulse">
-                      <span className="w-1.5 h-1.5 rounded-full bg-rose-500 animate-ping" />
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-none bg-rose-500/15 border border-rose-500/30 text-rose-600 dark:text-rose-400 font-extrabold text-[10px] xs:text-[11px] tracking-wider uppercase animate-pulse">
+                      <span className="w-1.5 h-1.5 rounded-none bg-rose-500 animate-ping" />
                       LIVE
                     </span>
                   ) : (
@@ -127,7 +127,7 @@ export const FixturesView: React.FC = () => {
                   
                   {/* Team 1 */}
                   <div className="col-span-4 sm:col-span-5 flex flex-col sm:flex-row items-center gap-1.5 sm:gap-2.5 min-w-0 text-center sm:text-left">
-                    <div className="w-10 h-10 xs:w-11 xs:h-11 sm:w-12 sm:h-12 rounded-xl overflow-hidden border border-black/10 dark:border-white/10 shadow-sm bg-[var(--kreeda-surface-elevated)] flex-shrink-0">
+                    <div className="w-10 h-10 xs:w-11 xs:h-11 sm:w-12 sm:h-12 rounded-none overflow-hidden border border-black/10 dark:border-white/10 shadow-sm bg-[var(--kreeda-surface-elevated)] flex-shrink-0">
                       {team1?.crestImage ? (
                         <img src={team1.crestImage} alt={team1.name} className="w-full h-full object-cover" />
                       ) : (
@@ -158,7 +158,7 @@ export const FixturesView: React.FC = () => {
                         </div>
                       </div>
                     ) : (
-                      <span className="w-6 h-6 xs:w-7 xs:h-7 rounded-full bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 flex items-center justify-center text-[9px] xs:text-[10px] font-black text-[#FF5500] shadow-sm">
+                      <span className="w-6 h-6 xs:w-7 xs:h-7 rounded-none bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 flex items-center justify-center text-[9px] xs:text-[10px] font-black text-[#FF5500] shadow-sm">
                         VS
                       </span>
                     )}
@@ -166,7 +166,7 @@ export const FixturesView: React.FC = () => {
 
                   {/* Team 2 */}
                   <div className="col-span-4 sm:col-span-5 flex flex-col sm:flex-row-reverse items-center gap-1.5 sm:gap-2.5 min-w-0 text-center sm:text-right">
-                    <div className="w-10 h-10 xs:w-11 xs:h-11 sm:w-12 sm:h-12 rounded-xl overflow-hidden border border-black/10 dark:border-white/10 shadow-sm bg-[var(--kreeda-surface-elevated)] flex-shrink-0">
+                    <div className="w-10 h-10 xs:w-11 xs:h-11 sm:w-12 sm:h-12 rounded-none overflow-hidden border border-black/10 dark:border-white/10 shadow-sm bg-[var(--kreeda-surface-elevated)] flex-shrink-0">
                       {team2?.crestImage ? (
                         <img src={team2.crestImage} alt={team2.name} className="w-full h-full object-cover" />
                       ) : (
@@ -188,7 +188,7 @@ export const FixturesView: React.FC = () => {
 
                 {/* Match Situation / Result */}
                 {match.result && (
-                  <div className="text-xs font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 py-1.5 px-3 rounded-xl border border-emerald-500/20 text-center">
+                  <div className="text-xs font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 py-1.5 px-3 rounded-none border border-emerald-500/20 text-center">
                     {match.result}
                   </div>
                 )}
@@ -204,7 +204,7 @@ export const FixturesView: React.FC = () => {
                 {match.ticketsAvailable ? (
                   <button
                     onClick={() => navigateToBookingForMatch(match.id)}
-                    className="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-[#FF5500] to-[#FF661A] hover:brightness-110 text-white font-black text-xs sm:text-sm uppercase tracking-wider shadow-orange-glow transition btn-tactile text-center"
+                    className="w-full py-2.5 px-4 rounded-none bg-gradient-to-r from-[#FF5500] to-[#FF661A] hover:brightness-110 text-white font-black text-xs sm:text-sm uppercase tracking-wider shadow-orange-glow transition btn-tactile text-center"
                   >
                     Book Match Tickets
                   </button>
@@ -214,7 +214,7 @@ export const FixturesView: React.FC = () => {
                       title: 'Live Telemetry via Kreeda App',
                       message: `Match #${match.matchNo} is live! Official ball-by-ball scoring and wagon wheels are served via Kreeda App.`
                     })}
-                    className="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-rose-600 to-rose-500 hover:brightness-110 text-white font-black text-xs sm:text-sm uppercase tracking-wider shadow-md transition btn-tactile text-center"
+                    className="w-full py-2.5 px-4 rounded-none bg-gradient-to-r from-rose-600 to-rose-500 hover:brightness-110 text-white font-black text-xs sm:text-sm uppercase tracking-wider shadow-md transition btn-tactile text-center"
                   >
                     Launch Live Match Center ↗
                   </button>

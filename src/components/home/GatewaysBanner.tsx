@@ -11,7 +11,7 @@ export const GatewaysBanner: React.FC = () => {
         
         {/* Header */}
         <div className="text-center max-w-2xl mx-auto space-y-1.5 sm:space-y-2">
-          <div className="inline-block px-3 py-1 rounded-full bg-[#FF5500]/15 border border-[#FF5500]/30 text-[#FF5500] font-bold text-[10px] sm:text-xs tracking-widest uppercase">
+          <div className="inline-block px-3 py-1 rounded-none bg-[#FF5500]/15 border border-[#FF5500]/30 text-[#FF5500] font-bold text-[10px] sm:text-xs tracking-widest uppercase">
             PARTICIPATION PATHWAYS
           </div>
           <h2 className="text-2xl sm:text-3xl md:text-4xl font-bebas text-[var(--kreeda-text-primary)] tracking-wide leading-none">
@@ -26,16 +26,16 @@ export const GatewaysBanner: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6 lg:gap-8">
           
           {/* Card 1: Player Registration & Trials */}
-          <div className="glass-card p-4 sm:p-6 lg:p-8 relative overflow-hidden flex flex-col justify-between group border border-black/10 dark:border-white/10 hover:border-[#FF5500]/50 transition-all duration-300 shadow-sm dark:shadow-tactile rounded-2xl sm:rounded-3xl">
+          <div className="glass-card p-4 sm:p-6 lg:p-8 relative overflow-hidden flex flex-col justify-between group border border-black/10 dark:border-white/10 hover:border-[#FF5500]/50 transition-all duration-300 shadow-sm dark:shadow-tactile rounded-none sm:rounded-none">
             {/* Ambient Background Glow */}
-            <div className="absolute top-0 right-0 w-64 h-64 bg-gradient-to-br from-[#FF5500]/15 via-[#F59E0B]/10 to-transparent rounded-full blur-3xl pointer-events-none" />
+            <div className="absolute top-0 right-0 w-64 h-64 bg-gradient-to-br from-[#FF5500]/15 via-[#F59E0B]/10 to-transparent rounded-none blur-3xl pointer-events-none" />
 
             <div className="space-y-3.5 sm:space-y-4 relative z-10">
               
               {/* Header with 3D Equipment Showcase */}
               <div className="flex items-start justify-between gap-3 sm:gap-4">
                 <div className="space-y-2 flex-1 min-w-0">
-                  <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#FF5500]/15 border border-[#FF5500]/30 text-[#FF5500]">
+                  <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-none bg-[#FF5500]/15 border border-[#FF5500]/30 text-[#FF5500]">
                     <UserPlus className="w-3.5 h-3.5 flex-shrink-0" />
                     <span className="text-[10px] sm:text-xs font-bold uppercase tracking-wider">
                       Grassroots to Floodlights
@@ -48,7 +48,7 @@ export const GatewaysBanner: React.FC = () => {
                 </div>
 
                 <div className="flex-shrink-0 relative -mt-1 sm:-mt-2">
-                  <div className="absolute inset-0 bg-[#FF5500]/15 rounded-full blur-xl scale-75 pointer-events-none" />
+                  <div className="absolute inset-0 bg-[#FF5500]/15 rounded-none blur-xl scale-75 pointer-events-none" />
                   <img 
                     src="/assets/player_trials_3d.png" 
                     alt="Official Player Cricket Equipment" 
@@ -85,7 +85,7 @@ export const GatewaysBanner: React.FC = () => {
             <div className="mt-5 sm:mt-6 pt-3 sm:pt-4 border-t border-black/10 dark:border-white/10 relative z-10">
               <button
                 onClick={() => setCurrentPage('register-player')}
-                className="w-full py-2.5 sm:py-3 px-5 rounded-xl bg-gradient-to-r from-[#FF5500] to-[#FF661A] hover:brightness-110 text-white font-bold text-xs sm:text-sm tracking-wider uppercase flex items-center justify-center gap-2 shadow-orange-glow btn-tactile"
+                className="w-full py-2.5 sm:py-3 px-5 rounded-none bg-gradient-to-r from-[#FF5500] to-[#FF661A] hover:brightness-110 text-white font-bold text-xs sm:text-sm tracking-wider uppercase flex items-center justify-center gap-2 shadow-orange-glow btn-tactile"
               >
                 <span>Complete Player Application</span>
                 <ArrowRight className="w-4 h-4 text-white" />
@@ -94,16 +94,16 @@ export const GatewaysBanner: React.FC = () => {
           </div>
 
           {/* Card 2: Creator / Influencer Portal */}
-          <div className="glass-card p-4 sm:p-6 lg:p-8 relative overflow-hidden flex flex-col justify-between group border border-black/10 dark:border-white/10 hover:border-[#F59E0B]/50 transition-all duration-300 shadow-sm dark:shadow-tactile rounded-2xl sm:rounded-3xl">
+          <div className="glass-card p-4 sm:p-6 lg:p-8 relative overflow-hidden flex flex-col justify-between group border border-black/10 dark:border-white/10 hover:border-[#F59E0B]/50 transition-all duration-300 shadow-sm dark:shadow-tactile rounded-none sm:rounded-none">
             {/* Ambient Background Glow */}
-            <div className="absolute top-0 right-0 w-64 h-64 bg-gradient-to-br from-[#F59E0B]/15 via-[#FF5500]/10 to-transparent rounded-full blur-3xl pointer-events-none" />
+            <div className="absolute top-0 right-0 w-64 h-64 bg-gradient-to-br from-[#F59E0B]/15 via-[#FF5500]/10 to-transparent rounded-none blur-3xl pointer-events-none" />
 
             <div className="space-y-3.5 sm:space-y-4 relative z-10">
               
               {/* Header with 3D Media Gear Showcase */}
               <div className="flex items-start justify-between gap-3 sm:gap-4">
                 <div className="space-y-2 flex-1 min-w-0">
-                  <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#F59E0B]/15 border border-[#F59E0B]/30 text-[#F59E0B]">
+                  <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-none bg-[#F59E0B]/15 border border-[#F59E0B]/30 text-[#F59E0B]">
                     <Flame className="w-3.5 h-3.5 flex-shrink-0" />
                     <span className="text-[10px] sm:text-xs font-bold uppercase tracking-wider">
                       Digital Content Creators
@@ -116,7 +116,7 @@ export const GatewaysBanner: React.FC = () => {
                 </div>
 
                 <div className="flex-shrink-0 relative -mt-1 sm:-mt-2">
-                  <div className="absolute inset-0 bg-[#F59E0B]/15 rounded-full blur-xl scale-75 pointer-events-none" />
+                  <div className="absolute inset-0 bg-[#F59E0B]/15 rounded-none blur-xl scale-75 pointer-events-none" />
                   <img 
                     src="/assets/creator_vip_3d.png" 
                     alt="Official VIP Media Creator Equipment" 
@@ -153,7 +153,7 @@ export const GatewaysBanner: React.FC = () => {
             <div className="mt-5 sm:mt-6 pt-3 sm:pt-4 border-t border-black/10 dark:border-white/10 relative z-10">
               <button
                 onClick={() => setCurrentPage('register-influencer')}
-                className="w-full py-2.5 sm:py-3 px-5 rounded-xl bg-gradient-to-r from-[#F59E0B] to-[#FF5500] hover:brightness-110 text-white font-bold text-xs sm:text-sm tracking-wider uppercase flex items-center justify-center gap-2 shadow-gold-glow btn-tactile"
+                className="w-full py-2.5 sm:py-3 px-5 rounded-none bg-gradient-to-r from-[#F59E0B] to-[#FF5500] hover:brightness-110 text-white font-bold text-xs sm:text-sm tracking-wider uppercase flex items-center justify-center gap-2 shadow-gold-glow btn-tactile"
               >
                 <span>Register as Creator / Influencer</span>
                 <ArrowRight className="w-4 h-4 text-white" />

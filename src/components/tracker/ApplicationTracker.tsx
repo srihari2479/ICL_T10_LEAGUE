@@ -1,20 +1,15 @@
 import React, { useState, useEffect } from 'react';
 import { useApp } from '../../context/AppContext';
 import { FRANCHISES_DATA } from '../../data/franchisesData';
-import { 
-  Search, 
-  CheckCircle2, 
-  Clock, 
-  AlertCircle, 
-  MapPin, 
-  User, 
-  Calendar, 
-  Download, 
-  Printer, 
-  ShieldCheck,
+import {
+  Search,
+  CheckCircle2,
+  Clock,
+  AlertCircle,
+  Calendar,
+  Printer,
   ChevronRight,
-  Flame
-} from 'lucide-react';
+} from "lucide-react";
 
 export const ApplicationTracker: React.FC = () => {
   const { 
@@ -78,7 +73,7 @@ export const ApplicationTracker: React.FC = () => {
       {/* Search Header */}
       <div className="glass-card p-4 xs:p-6 sm:p-8 space-y-4 border-2 border-[#FF5500]/25 shadow-2xl">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 xs:w-12 xs:h-12 rounded-2xl bg-[#FF5500]/20 text-[#FF5500] flex items-center justify-center border border-[#FF5500]/40 shadow-orange-glow flex-shrink-0">
+          <div className="w-10 h-10 xs:w-12 xs:h-12 rounded-none bg-[#FF5500]/20 text-[#FF5500] flex items-center justify-center border border-[#FF5500]/40 shadow-orange-glow flex-shrink-0">
             <Search className="w-5 h-5 xs:w-6 xs:h-6" />
           </div>
           <div>
@@ -99,12 +94,12 @@ export const ApplicationTracker: React.FC = () => {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Application ID (e.g. ICL-PL-2026-8941) or Mobile..."
-              className="w-full pl-10 pr-3 sm:pl-12 sm:pr-4 py-3 sm:py-3.5 rounded-xl sm:rounded-2xl bg-[var(--kreeda-surface)] border border-black/10 dark:border-white/10 text-white placeholder-slate-500 text-xs sm:text-sm focus:outline-none focus:border-[#FF5500]"
+              className="w-full pl-10 pr-3 sm:pl-12 sm:pr-4 py-3 sm:py-3.5 rounded-none sm:rounded-none bg-[var(--kreeda-surface)] border border-black/10 dark:border-white/10 text-white placeholder-slate-500 text-xs sm:text-sm focus:outline-none focus:border-[#FF5500]"
             />
           </div>
           <button
             type="submit"
-            className="w-full sm:w-auto py-3 sm:py-3.5 px-6 rounded-xl sm:rounded-2xl bg-gradient-to-r from-[#FF5500] to-[#F59E0B] text-[#070B14] font-bebas text-base sm:text-lg tracking-wider uppercase font-black transition btn-tactile shadow-orange-glow whitespace-nowrap flex items-center justify-center flex-shrink-0"
+            className="w-full sm:w-auto py-3 sm:py-3.5 px-6 rounded-none sm:rounded-none bg-gradient-to-r from-[#FF5500] to-[#F59E0B] text-[#070B14] font-bebas text-base sm:text-lg tracking-wider uppercase font-black transition btn-tactile shadow-orange-glow whitespace-nowrap flex items-center justify-center flex-shrink-0"
           >
             Track Status
           </button>
@@ -121,7 +116,7 @@ export const ApplicationTracker: React.FC = () => {
                 setQuery(sample);
                 setSearched(true);
               }}
-              className="px-2 xs:px-2.5 py-1 rounded-lg bg-black/5 dark:bg-white/5 hover:bg-black/5 dark:bg-white/10 border border-black/10 dark:border-white/10 text-[#FF5500] font-mono transition text-[11px] xs:text-xs"
+              className="px-2 xs:px-2.5 py-1 rounded-none bg-black/5 dark:bg-white/5 hover:bg-black/5 dark:bg-white/10 border border-black/10 dark:border-white/10 text-[#FF5500] font-mono transition text-[11px] xs:text-xs"
             >
               {sample}
             </button>
@@ -139,7 +134,7 @@ export const ApplicationTracker: React.FC = () => {
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 pb-4 border-b border-black/10 dark:border-white/10">
                 <div className="flex items-center gap-3 sm:gap-4 min-w-0">
                   {assignedFranchise?.crestImage && (
-                    <div className="w-12 h-12 sm:w-16 sm:h-16 rounded-2xl overflow-hidden border-2 border-black/10 dark:border-white/10 shadow-lg bg-[var(--kreeda-surface-elevated)] flex-shrink-0">
+                    <div className="w-12 h-12 sm:w-16 sm:h-16 rounded-none overflow-hidden border-2 border-black/10 dark:border-white/10 shadow-lg bg-[var(--kreeda-surface-elevated)] flex-shrink-0">
                       <img src={assignedFranchise.crestImage} alt="Crest" className="w-full h-full object-cover" />
                     </div>
                   )}
@@ -148,7 +143,7 @@ export const ApplicationTracker: React.FC = () => {
                       <span className="font-bebas text-xl sm:text-2xl text-[#FF5500] tracking-wider">
                         {matchedPlayer.applicationId}
                       </span>
-                      <span className="px-2 py-0.5 rounded-full bg-[#FF5500]/20 text-[#FFFFFF] text-[10px] sm:text-[11px] font-black uppercase font-bebas tracking-wider whitespace-nowrap">
+                      <span className="px-2 py-0.5 rounded-none bg-[#FF5500]/20 text-[#FFFFFF] text-[10px] sm:text-[11px] font-black uppercase font-bebas tracking-wider whitespace-nowrap">
                         Player Application
                       </span>
                     </div>
@@ -179,7 +174,7 @@ export const ApplicationTracker: React.FC = () => {
                     return (
                       <div
                         key={st.key}
-                        className={`p-2 xs:p-2.5 sm:p-3 rounded-xl border text-xs flex flex-col items-center justify-center gap-1 sm:gap-1.5 transition ${
+                        className={`p-2 xs:p-2.5 sm:p-3 rounded-none border text-xs flex flex-col items-center justify-center gap-1 sm:gap-1.5 transition ${
                           idx === 4 ? 'col-span-2 sm:col-span-1' : ''
                         } ${
                           isCurrent
@@ -202,7 +197,7 @@ export const ApplicationTracker: React.FC = () => {
               </div>
 
               {/* Data Summary Grid */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 p-3.5 xs:p-5 rounded-2xl bg-[var(--kreeda-surface)] border border-black/10 dark:border-white/10 text-xs sm:text-sm">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 p-3.5 xs:p-5 rounded-none bg-[var(--kreeda-surface)] border border-black/10 dark:border-white/10 text-xs sm:text-sm">
                 <div>
                   <span className="text-xs text-[var(--kreeda-text-muted)] block font-medium">Permanent District</span>
                   <span className="font-bold text-[var(--kreeda-text-primary)] text-base">{matchedPlayer.district} ({matchedPlayer.state})</span>
@@ -223,7 +218,7 @@ export const ApplicationTracker: React.FC = () => {
 
               {/* Trial Notification Box if scheduled */}
               {matchedPlayer.trialDate && (
-                <div className="p-3.5 xs:p-5 rounded-xl sm:rounded-2xl bg-[#FF5500]/10 border border-[#FF5500]/40 space-y-1.5 text-xs sm:text-sm">
+                <div className="p-3.5 xs:p-5 rounded-none sm:rounded-none bg-[#FF5500]/10 border border-[#FF5500]/40 space-y-1.5 text-xs sm:text-sm">
                   <div className="flex items-center gap-2 font-bebas text-base xs:text-lg text-[#F59E0B] tracking-wider uppercase">
                     <Calendar className="w-4 h-4 xs:w-5 xs:h-5 text-[#FF5500]" />
                     <span>Selection Trial Call-Up Details</span>
@@ -237,7 +232,7 @@ export const ApplicationTracker: React.FC = () => {
               <div className="pt-2 flex gap-3">
                 <button
                   onClick={() => window.print()}
-                  className="w-full py-2.5 sm:py-3 px-4 rounded-xl bg-black/5 dark:bg-white/5 hover:bg-black/5 dark:bg-white/10 border border-black/10 dark:border-white/10 text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition btn-tactile whitespace-nowrap"
+                  className="w-full py-2.5 sm:py-3 px-4 rounded-none bg-black/5 dark:bg-white/5 hover:bg-black/5 dark:bg-white/10 border border-black/10 dark:border-white/10 text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition btn-tactile whitespace-nowrap"
                 >
                   <Printer className="w-4 h-4 text-[#FF5500]" />
                   <span>Print Application Slip</span>
@@ -258,7 +253,7 @@ export const ApplicationTracker: React.FC = () => {
                     {matchedInfluencer.fullName}
                   </h3>
                 </div>
-                <span className="px-3 py-1 rounded-full bg-[#FF5500]/20 text-[#FFFFFF] text-xs font-black uppercase font-bebas tracking-wider">
+                <span className="px-3 py-1 rounded-none bg-[#FF5500]/20 text-[#FFFFFF] text-xs font-black uppercase font-bebas tracking-wider">
                   {matchedInfluencer.status}
                 </span>
               </div>
@@ -295,7 +290,7 @@ export const ApplicationTracker: React.FC = () => {
               </p>
               <button
                 onClick={() => setCurrentPage('register-player')}
-                className="py-3 px-6 rounded-2xl bg-gradient-to-r from-[#FF5500] to-[#F59E0B] text-[#070B14] font-bebas text-base uppercase tracking-wider font-black inline-flex items-center gap-2 transition btn-tactile shadow-orange-glow"
+                className="py-3 px-6 rounded-none bg-gradient-to-r from-[#FF5500] to-[#F59E0B] text-[#070B14] font-bebas text-base uppercase tracking-wider font-black inline-flex items-center gap-2 transition btn-tactile shadow-orange-glow"
               >
                 <span>Register as New Player</span>
                 <ChevronRight className="w-4 h-4 text-[#070B14]" />

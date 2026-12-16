@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { useApp } from '../../context/AppContext';
 import { FRANCHISES_DATA } from '../../data/franchisesData';
 import { Franchise } from '../../types';
-import { Shield, MapPin, ChevronRight, Users, Sparkles, Award } from 'lucide-react';
+import { Shield, MapPin, ChevronRight } from "lucide-react";
 
 export const FranchiseGrid: React.FC = () => {
   const { setSelectedFranchise, setCurrentPage } = useApp();
@@ -37,12 +37,12 @@ export const FranchiseGrid: React.FC = () => {
           </div>
 
           {/* Filter Pills with Dynamic Theme */}
-          <div className="flex items-center gap-1.5 p-1 rounded-xl bg-white dark:bg-[#0D1424] border border-black/10 dark:border-white/15 self-start md:self-auto shadow-sm">
+          <div className="flex items-center gap-1.5 p-1 rounded-none bg-white dark:bg-[#0D1424] border border-black/10 dark:border-white/15 self-start md:self-auto shadow-sm">
             {(['ALL', 'Andhra Pradesh', 'Telangana'] as const).map((tab) => (
               <button
                 key={tab}
                 onClick={() => setFilterState(tab)}
-                className={`px-3 sm:px-4 py-1.5 rounded-lg text-xs font-bold transition-all btn-tactile ${
+                className={`px-3 sm:px-4 py-1.5 rounded-none text-xs font-bold transition-all btn-tactile ${
                   filterState === tab
                     ? 'bg-gradient-to-r from-[#FF5500] to-[#FF661A] text-white font-black shadow-orange-glow'
                     : 'text-[var(--kreeda-text-secondary)] hover:text-[var(--kreeda-text-primary)]'
@@ -74,7 +74,7 @@ export const FranchiseGrid: React.FC = () => {
                 <div className="space-y-3.5">
                   {/* Top Row: Official Kreeda Crest & Hub Badge */}
                   <div className="flex items-start justify-between gap-3">
-                    <div className="relative w-12 h-12 sm:w-14 sm:h-14 rounded-xl overflow-hidden border-2 border-black/10 dark:border-white/10 group-hover:border-[#FF5500] transition-colors shadow-sm bg-[var(--kreeda-surface-elevated)] flex-shrink-0">
+                    <div className="relative w-12 h-12 sm:w-14 sm:h-14 rounded-none overflow-hidden border-2 border-black/10 dark:border-white/10 group-hover:border-[#FF5500] transition-colors shadow-sm bg-[var(--kreeda-surface-elevated)] flex-shrink-0">
                       {team.crestImage ? (
                         <img 
                           src={team.crestImage} 
@@ -92,7 +92,7 @@ export const FranchiseGrid: React.FC = () => {
                     </div>
 
                     <div className="text-right">
-                      <span className="inline-block px-2.5 py-0.5 rounded-full bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 text-[11px] font-bold text-[var(--kreeda-text-primary)]">
+                      <span className="inline-block px-2.5 py-0.5 rounded-none bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 text-[11px] font-bold text-[var(--kreeda-text-primary)]">
                         {team.state === 'Andhra Pradesh' ? 'Andhra' : 'Telangana'}
                       </span>
                       <div className="text-[11px] text-[var(--kreeda-text-muted)] font-medium flex items-center justify-end gap-1 mt-1">
@@ -140,10 +140,10 @@ export const FranchiseGrid: React.FC = () => {
         </div>
 
         {/* Catchment search CTA banner with Kreeda assets */}
-        <div className="p-6 rounded-3xl bg-gradient-to-r from-[#FF5500]/10 via-[#F59E0B]/10 to-transparent border border-orange-500/25 flex flex-col md:flex-row items-center justify-between gap-5 text-center md:text-left shadow-sm dark:shadow-tactile">
+        <div className="p-6 rounded-none bg-gradient-to-r from-[#FF5500]/10 via-[#F59E0B]/10 to-transparent border border-orange-500/25 flex flex-col md:flex-row items-center justify-between gap-5 text-center md:text-left shadow-sm dark:shadow-tactile">
           <div className="flex items-center gap-4">
-            <div className="w-14 h-14 rounded-2xl bg-[var(--kreeda-surface)] border border-orange-500/30 p-1 flex-shrink-0 hidden sm:block">
-              <img src="/assets/kreeda/kreeda_vip_pass_badge.jpg" alt="VIP Pass" className="w-full h-full object-cover rounded-xl" />
+            <div className="w-14 h-14 rounded-none bg-[var(--kreeda-surface)] border border-orange-500/30 p-1 flex-shrink-0 hidden sm:block">
+              <img src="/assets/kreeda/kreeda_vip_pass_badge.jpg" alt="VIP Pass" className="w-full h-full object-cover rounded-none" />
             </div>
             <div>
               <div className="font-bebas text-2xl sm:text-3xl text-[var(--kreeda-text-primary)] tracking-wide">
@@ -157,7 +157,7 @@ export const FranchiseGrid: React.FC = () => {
 
           <button
             onClick={() => setCurrentPage('zones')}
-            className="py-3 px-6 rounded-xl bg-gradient-to-r from-[#FF5500] to-[#FF661A] hover:brightness-110 text-white font-bebas text-base uppercase tracking-wider font-black flex items-center gap-2 transition btn-tactile flex-shrink-0 shadow-orange-glow"
+            className="py-3 px-6 rounded-none bg-gradient-to-r from-[#FF5500] to-[#FF661A] hover:brightness-110 text-white font-bebas text-base uppercase tracking-wider font-black flex items-center gap-2 transition btn-tactile flex-shrink-0 shadow-orange-glow"
           >
             <span>Launch District Finder</span>
             <ChevronRight className="w-4 h-4 text-white" />

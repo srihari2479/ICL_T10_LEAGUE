@@ -12,7 +12,6 @@ import {
 export const Navbar: React.FC = () => {
   const { 
     currentPage, 
-    setCurrentPage, 
     openKreedaBoundaryModal
   } = useApp();
 
@@ -32,12 +31,6 @@ export const Navbar: React.FC = () => {
     { label: 'Help', page: 'help', path: '/help' },
   ];
 
-  const handleNavClick = (page: NavigationPage) => {
-    setCurrentPage(page);
-    setMobileMenuOpen(false);
-    setRegisterDropdownOpen(false);
-  };
-
   return (
     <>
       {/* Top Ticker Bar: Harmonized Theme, High Contrast, Zero Clutter */}
@@ -46,8 +39,8 @@ export const Navbar: React.FC = () => {
           
           {/* Official Season 1 Strip */}
           <div className="flex items-center gap-2 sm:gap-3">
-            <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-[#FF5500]/15 border border-[#FF5500]/30 text-[#FF5500] font-extrabold text-[10px] tracking-wider uppercase">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#FF5500]" />
+            <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-none bg-[#FF5500]/15 border border-[#FF5500]/30 text-[#FF5500] font-extrabold text-[10px] tracking-wider uppercase">
+              <span className="w-1.5 h-1.5 rounded-none bg-[#FF5500]" />
               SEASON 1
             </span>
 
@@ -59,7 +52,7 @@ export const Navbar: React.FC = () => {
               8 Regional Franchises • <span className="text-[#FF5500] font-black">45+ Districts</span> • <span className="text-[#F59E0B] font-black">₹1 Cr Prize Pool</span>
             </span>
 
-            <span className="hidden md:inline px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-600 dark:text-emerald-400 text-[11px] font-bold">
+            <span className="hidden md:inline px-2 py-0.5 rounded-none bg-emerald-500/15 border border-emerald-500/30 text-emerald-600 dark:text-emerald-400 text-[11px] font-bold">
               Player Trials Open
             </span>
           </div>
@@ -114,7 +107,7 @@ export const Navbar: React.FC = () => {
                 <Link
                   key={item.page}
                   to={item.path}
-                  className={`px-2.5 xl:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold tracking-wide transition-colors duration-150 whitespace-nowrap outline-none focus:outline-none focus-visible:outline-none ring-0 focus:ring-0 border select-none ${
+                  className={`px-2.5 xl:px-3 py-1.5 rounded-none text-xs sm:text-sm font-bold tracking-wide transition-colors duration-150 whitespace-nowrap outline-none focus:outline-none focus-visible:outline-none ring-0 focus:ring-0 border select-none ${
                     isActive
                       ? 'text-[#FF5500] bg-[#FF5500]/10 dark:bg-[#FF5500]/15 font-black border-[#FF5500]/30'
                       : 'border-transparent text-[var(--kreeda-text-secondary)] hover:text-[var(--kreeda-text-primary)] hover:bg-black/5 dark:hover:bg-white/5'
@@ -133,7 +126,7 @@ export const Navbar: React.FC = () => {
             <div className="relative">
               <button
                 onClick={() => setRegisterDropdownOpen(!registerDropdownOpen)}
-                className="px-3 xs:px-4 py-1.5 xs:py-2 rounded-xl bg-gradient-to-r from-[#FF5500] to-[#FF661A] hover:brightness-110 text-white font-black text-[11px] xs:text-xs sm:text-sm uppercase tracking-wider shadow-orange-glow transition btn-tactile whitespace-nowrap"
+                className="px-3 xs:px-4 py-1.5 xs:py-2 rounded-none bg-gradient-to-r from-[#FF5500] to-[#FF661A] hover:brightness-110 text-white font-black text-[11px] xs:text-xs sm:text-sm uppercase tracking-wider shadow-orange-glow transition btn-tactile whitespace-nowrap"
               >
                 Join League
               </button>
@@ -146,7 +139,7 @@ export const Navbar: React.FC = () => {
                     onClick={() => setRegisterDropdownOpen(false)} 
                   />
 
-                  <div className="fixed inset-x-2 xs:inset-x-3 top-[4.25rem] sm:absolute sm:inset-x-auto sm:right-0 sm:top-full sm:mt-3 sm:w-72 max-w-[calc(100vw-1rem)] bg-[var(--kreeda-surface)] border border-black/10 dark:border-white/15 rounded-2xl shadow-2xl p-2 xs:p-2.5 z-50 animate-in fade-in zoom-in-95 duration-150">
+                  <div className="fixed inset-x-2 xs:inset-x-3 top-[4.25rem] sm:absolute sm:inset-x-auto sm:right-0 sm:top-full sm:mt-3 sm:w-72 max-w-[calc(100vw-1rem)] bg-[var(--kreeda-surface)] border border-black/10 dark:border-white/15 rounded-none shadow-2xl p-2 xs:p-2.5 z-50 animate-in fade-in zoom-in-95 duration-150">
                     <div className="px-2.5 xs:px-3 py-1.5 text-[11px] xs:text-xs font-bold uppercase tracking-widest text-[#FF5500]">
                       Official Registration Gateways
                     </div>
@@ -154,7 +147,7 @@ export const Navbar: React.FC = () => {
                     <Link
                       to="/register-player"
                       onClick={() => setRegisterDropdownOpen(false)}
-                      className="w-full text-left p-2.5 xs:p-3 rounded-xl hover:bg-black/5 dark:hover:bg-white/5 flex items-center justify-between text-sm text-[var(--kreeda-text-primary)] group transition"
+                      className="w-full text-left p-2.5 xs:p-3 rounded-none hover:bg-black/5 dark:hover:bg-white/5 flex items-center justify-between text-sm text-[var(--kreeda-text-primary)] group transition"
                     >
                       <div className="min-w-0 pr-2">
                         <div className="font-extrabold text-[#FF5500] text-xs xs:text-sm sm:text-base transition">
@@ -168,7 +161,7 @@ export const Navbar: React.FC = () => {
                     <Link
                       to="/register-influencer"
                       onClick={() => setRegisterDropdownOpen(false)}
-                      className="w-full text-left p-2.5 xs:p-3 rounded-xl hover:bg-black/5 dark:hover:bg-white/5 flex items-center justify-between text-sm text-[var(--kreeda-text-primary)] group mt-1 transition"
+                      className="w-full text-left p-2.5 xs:p-3 rounded-none hover:bg-black/5 dark:hover:bg-white/5 flex items-center justify-between text-sm text-[var(--kreeda-text-primary)] group mt-1 transition"
                     >
                       <div className="min-w-0 pr-2">
                         <div className="font-extrabold text-[#F59E0B] text-xs xs:text-sm sm:text-base transition">
@@ -183,7 +176,7 @@ export const Navbar: React.FC = () => {
                       <Link
                         to="/tracker"
                         onClick={() => setRegisterDropdownOpen(false)}
-                        className="w-full text-left px-2.5 xs:px-3 py-2 rounded-xl hover:bg-black/5 dark:hover:bg-white/5 flex items-center gap-2 text-xs font-bold text-[var(--kreeda-text-primary)] block"
+                        className="w-full text-left px-2.5 xs:px-3 py-2 rounded-none hover:bg-black/5 dark:hover:bg-white/5 flex items-center gap-2 text-xs font-bold text-[var(--kreeda-text-primary)] block"
                       >
                         <span>Check Application Status</span>
                       </Link>
@@ -199,7 +192,7 @@ export const Navbar: React.FC = () => {
               {/* Admin Desk Link Button */}
               <Link
                 to="/admin"
-                className="p-2 rounded-xl bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 text-emerald-600 dark:text-emerald-400 border border-black/10 dark:border-white/15 transition btn-tactile"
+                className="p-2 rounded-none bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 text-emerald-600 dark:text-emerald-400 border border-black/10 dark:border-white/15 transition btn-tactile"
                 title="Admin & Operations Center"
               >
                 <ShieldCheck className="w-4 h-4" />
@@ -208,7 +201,7 @@ export const Navbar: React.FC = () => {
               {/* Mobile Hamburger Button */}
               <button
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                className="lg:hidden p-2 rounded-xl bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 text-[var(--kreeda-text-primary)] border border-black/10 dark:border-white/15"
+                className="lg:hidden p-2 rounded-none bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 text-[var(--kreeda-text-primary)] border border-black/10 dark:border-white/15"
                 aria-label="Toggle navigation menu"
               >
                 {mobileMenuOpen ? <X className="w-5 h-5 text-[#FF5500]" /> : <Menu className="w-5 h-5" />}
@@ -229,7 +222,7 @@ export const Navbar: React.FC = () => {
                   key={item.page}
                   to={item.path}
                   onClick={() => setMobileMenuOpen(false)}
-                  className={`w-full text-left px-4 py-2.5 rounded-xl text-sm font-bold transition-colors duration-150 flex items-center justify-between border outline-none focus:outline-none ring-0 select-none ${
+                  className={`w-full text-left px-4 py-2.5 rounded-none text-sm font-bold transition-colors duration-150 flex items-center justify-between border outline-none focus:outline-none ring-0 select-none ${
                     isActive
                       ? 'bg-[#FF5500]/10 text-[#FF5500] font-black border-[#FF5500]/30'
                       : 'border-transparent text-[var(--kreeda-text-secondary)] hover:text-[var(--kreeda-text-primary)] hover:bg-black/5 dark:hover:bg-white/5'
@@ -245,14 +238,14 @@ export const Navbar: React.FC = () => {
               <Link
                 to="/register-player"
                 onClick={() => setMobileMenuOpen(false)}
-                className="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-[#FF5500] to-[#FF661A] text-white font-bold text-xs uppercase tracking-wider text-center shadow-orange-glow block"
+                className="w-full py-2.5 px-4 rounded-none bg-gradient-to-r from-[#FF5500] to-[#FF661A] text-white font-bold text-xs uppercase tracking-wider text-center shadow-orange-glow block"
               >
                 Player Registration
               </Link>
               <Link
                 to="/register-influencer"
                 onClick={() => setMobileMenuOpen(false)}
-                className="w-full py-2.5 px-4 rounded-xl bg-black/5 dark:bg-white/5 text-[var(--kreeda-text-primary)] border border-black/10 dark:border-white/15 font-bold text-xs uppercase tracking-wider text-center block"
+                className="w-full py-2.5 px-4 rounded-none bg-black/5 dark:bg-white/5 text-[var(--kreeda-text-primary)] border border-black/10 dark:border-white/15 font-bold text-xs uppercase tracking-wider text-center block"
               >
                 Creator &amp; Influencer Portal
               </Link>

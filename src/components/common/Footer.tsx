@@ -79,7 +79,7 @@ export const Footer: React.FC = () => {
                   onClick={() => handleFranchiseClick(f.id)}
                   className="hover:text-[#FF5500] dark:hover:text-[#F59E0B] transition text-left flex items-center gap-2 text-slate-700 dark:text-slate-300"
                 >
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#FF5500]" />
+                  <span className="w-1.5 h-1.5 rounded-none bg-[#FF5500]" />
                   <span>{f.name} ({f.hub})</span>
                 </button>
               </li>
@@ -166,7 +166,7 @@ export const Footer: React.FC = () => {
       <div className="footer-bottom-strip border-t border-black/10 dark:border-white/10 py-5 px-4 sm:px-8 lg:px-12 xl:px-16 bg-[#F1F4F9] dark:bg-[#03060C] transition-colors duration-200">
         <div className="w-full flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-600 dark:text-slate-400 font-medium">
           <div>
-            &copy; {new Date().getFullYear()} ICL T10 Official Digital Platform. All rights reserved.
+            &copy; 2026 ICL T10 Official Digital Platform. All rights reserved.
           </div>
           <div className="flex items-center gap-2">
             <span>Powered by Kreeda Match Technologies</span>

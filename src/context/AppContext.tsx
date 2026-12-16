@@ -7,7 +7,6 @@ import {
   InfluencerApplication, 
   TicketBooking 
 } from '../types';
-import { FRANCHISES_DATA } from '../data/franchisesData';
 import { FIXTURES_DATA } from '../data/fixturesData';
 import { 
   INITIAL_PLAYER_APPLICATIONS, 
@@ -184,11 +183,14 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         Math.max(y, window.innerHeight - y)
       );
 
-      const transition = (document as any).startViewTransition(() => {
+      type ViewTransitionDocument = Document & {
+        startViewTransition?: (cb: () => void) => { ready?: Promise<void> };
+      };
+      const transition = (document as ViewTransitionDocument).startViewTransition?.(() => {
         setThemeState(nextTheme);
       });
 
-      transition.ready?.then(() => {
+      transition?.ready?.then(() => {
         document.documentElement.animate(
           {
             clipPath: [

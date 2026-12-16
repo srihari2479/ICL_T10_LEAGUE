@@ -1,6 +1,6 @@
 import React from 'react';
 import { useApp } from '../../context/AppContext';
-import { X, ExternalLink, ShieldCheck, Activity, Award, CheckCircle2 } from 'lucide-react';
+import { X, ExternalLink, ShieldCheck, CheckCircle2 } from "lucide-react";
 
 export const KreedaModal: React.FC = () => {
   const { isKreedaModalOpen, setIsKreedaModalOpen, kreedaModalContext } = useApp();
@@ -9,15 +9,15 @@ export const KreedaModal: React.FC = () => {
 
   return (
     <div className="fixed inset-0 z-50 flex items-start sm:items-center justify-center p-2.5 xs:p-3 sm:p-6 bg-black/80 backdrop-blur-md animate-in fade-in duration-200 overflow-y-auto">
-      <div className="bg-[var(--kreeda-surface)] border-2 border-black/10 dark:border-white/15 rounded-2xl sm:rounded-3xl max-w-xl w-full p-4 xs:p-5 sm:p-8 shadow-2xl relative my-auto max-h-[92vh] overflow-y-auto space-y-4 sm:space-y-5">
+      <div className="bg-[var(--kreeda-surface)] border-2 border-black/10 dark:border-white/15 rounded-none sm:rounded-none max-w-xl w-full p-4 xs:p-5 sm:p-8 shadow-2xl relative my-auto max-h-[92vh] overflow-y-auto space-y-4 sm:space-y-5">
         
         {/* Glow orb */}
-        <div className="absolute -top-24 -right-24 w-56 h-56 bg-[#FF5500]/15 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute -top-24 -right-24 w-56 h-56 bg-[#FF5500]/15 rounded-none blur-3xl pointer-events-none" />
         
         {/* Header with Kreeda Logo Asset */}
         <div className="flex items-start justify-between gap-3 pb-3 sm:pb-4 border-b border-black/10 dark:border-white/10">
           <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
-            <div className="h-10 xs:h-11 sm:h-12 w-auto bg-black/5 dark:bg-white/10 p-1.5 sm:p-2 rounded-xl sm:rounded-2xl border border-black/10 dark:border-white/10 flex items-center justify-center flex-shrink-0">
+            <div className="h-10 xs:h-11 sm:h-12 w-auto bg-black/5 dark:bg-white/10 p-1.5 sm:p-2 rounded-none sm:rounded-none border border-black/10 dark:border-white/10 flex items-center justify-center flex-shrink-0">
               <img src="/assets/kreeda/kreeda.png" alt="Kreeda App" className="h-5 xs:h-6 sm:h-7 object-contain" />
             </div>
             <div className="min-w-0">
@@ -31,7 +31,7 @@ export const KreedaModal: React.FC = () => {
           </div>
           <button
             onClick={() => setIsKreedaModalOpen(false)}
-            className="p-1.5 sm:p-2 rounded-xl text-[var(--kreeda-text-muted)] hover:text-[var(--kreeda-text-primary)] hover:bg-black/5 dark:hover:bg-white/10 transition btn-tactile flex-shrink-0"
+            className="p-1.5 sm:p-2 rounded-none text-[var(--kreeda-text-muted)] hover:text-[var(--kreeda-text-primary)] hover:bg-black/5 dark:hover:bg-white/10 transition btn-tactile flex-shrink-0"
             aria-label="Close modal"
           >
             <X className="w-5 h-5 sm:w-6 sm:h-6 text-[#FF5500]" />
@@ -45,7 +45,7 @@ export const KreedaModal: React.FC = () => {
           </p>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-            <div className="p-4 rounded-2xl bg-[var(--kreeda-surface-elevated)] border border-[#FF5500]/30 space-y-2">
+            <div className="p-4 rounded-none bg-[var(--kreeda-surface-elevated)] border border-[#FF5500]/30 space-y-2">
               <div className="flex items-center gap-2 font-bebas text-base text-[#FF5500] uppercase tracking-wider">
                 <CheckCircle2 className="w-4 h-4 text-[#FF5500]" />
                 <span>Kreeda App Core</span>
@@ -58,7 +58,7 @@ export const KreedaModal: React.FC = () => {
               </ul>
             </div>
 
-            <div className="p-4 rounded-2xl bg-[var(--kreeda-surface-elevated)] border border-[#F59E0B]/30 space-y-2">
+            <div className="p-4 rounded-none bg-[var(--kreeda-surface-elevated)] border border-[#F59E0B]/30 space-y-2">
               <div className="flex items-center gap-2 font-bebas text-base text-[#F59E0B] uppercase tracking-wider">
                 <ShieldCheck className="w-4 h-4 text-[#F59E0B]" />
                 <span>ICL Digital Portal</span>
@@ -73,7 +73,7 @@ export const KreedaModal: React.FC = () => {
           </div>
 
           {/* Official Telemetry Status */}
-          <div className="p-3.5 sm:p-4 rounded-2xl bg-[#FF5500]/10 border border-[#FF5500]/30 text-xs sm:text-sm">
+          <div className="p-3.5 sm:p-4 rounded-none bg-[#FF5500]/10 border border-[#FF5500]/30 text-xs sm:text-sm">
             <span className="font-bebas text-sm sm:text-base text-[#FF5500] uppercase tracking-wider block">
               OFFICIAL TOURNAMENT TELEMETRY:
             </span>
@@ -90,14 +90,14 @@ export const KreedaModal: React.FC = () => {
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => setIsKreedaModalOpen(false)}
-            className="flex-1 py-2.5 sm:py-3 px-4 sm:px-5 rounded-xl sm:rounded-2xl bg-gradient-to-r from-[#FF5500] to-[#FF661A] hover:brightness-110 text-white font-bebas text-sm sm:text-base uppercase tracking-wider font-black flex items-center justify-center gap-2 shadow-orange-glow transition btn-tactile whitespace-nowrap"
+            className="flex-1 py-2.5 sm:py-3 px-4 sm:px-5 rounded-none sm:rounded-none bg-gradient-to-r from-[#FF5500] to-[#FF661A] hover:brightness-110 text-white font-bebas text-sm sm:text-base uppercase tracking-wider font-black flex items-center justify-center gap-2 shadow-orange-glow transition btn-tactile whitespace-nowrap"
           >
             <span>Open Kreeda App Portal</span>
             <ExternalLink className="w-4 h-4 text-white flex-shrink-0" />
           </a>
           <button
             onClick={() => setIsKreedaModalOpen(false)}
-            className="py-2.5 sm:py-3 px-5 rounded-xl sm:rounded-2xl bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 text-[var(--kreeda-text-primary)] font-bold text-xs sm:text-sm border border-black/10 dark:border-white/10 transition btn-tactile"
+            className="py-2.5 sm:py-3 px-5 rounded-none sm:rounded-none bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 text-[var(--kreeda-text-primary)] font-bold text-xs sm:text-sm border border-black/10 dark:border-white/10 transition btn-tactile"
           >
             Close
           </button>

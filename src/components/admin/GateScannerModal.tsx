@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useApp } from '../../context/AppContext';
-import { QrCode, X, CheckCircle2, AlertTriangle, ShieldCheck, RefreshCw } from 'lucide-react';
+import { QrCode, X, CheckCircle2, AlertTriangle } from "lucide-react";
 
 export const GateScannerModal: React.FC<{ isOpen: boolean; onClose: () => void }> = ({ isOpen, onClose }) => {
   const { validateTicketQR, ticketBookings } = useApp();
@@ -21,17 +21,17 @@ export const GateScannerModal: React.FC<{ isOpen: boolean; onClose: () => void }
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/80 backdrop-blur-md animate-in fade-in duration-200">
-      <div className="bg-[var(--kreeda-surface)] border border-black/10 dark:border-white/15 rounded-2xl max-w-lg w-full p-5 sm:p-6 shadow-2xl relative space-y-4">
+      <div className="bg-[var(--kreeda-surface)] border border-black/10 dark:border-white/15 rounded-none max-w-lg w-full p-5 sm:p-6 shadow-2xl relative space-y-4">
         
         <button
           onClick={onClose}
-          className="absolute top-4 right-4 p-1.5 rounded-lg text-[var(--kreeda-text-muted)] hover:text-[var(--kreeda-text-primary)] hover:bg-black/5 dark:hover:bg-white/10 transition"
+          className="absolute top-4 right-4 p-1.5 rounded-none text-[var(--kreeda-text-muted)] hover:text-[var(--kreeda-text-primary)] hover:bg-black/5 dark:hover:bg-white/10 transition"
         >
           <X className="w-5 h-5" />
         </button>
 
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-[#FF5500]/15 text-[#FF5500] flex items-center justify-center">
+          <div className="w-10 h-10 rounded-none bg-[#FF5500]/15 text-[#FF5500] flex items-center justify-center">
             <QrCode className="w-5 h-5" />
           </div>
           <div>
@@ -56,12 +56,12 @@ export const GateScannerModal: React.FC<{ isOpen: boolean; onClose: () => void }
                 value={tokenInput}
                 onChange={(e) => setTokenInput(e.target.value)}
                 placeholder="Paste QR Token or ICL-TKT-XXXX..."
-                className="flex-1 px-3.5 py-2.5 rounded-xl bg-[var(--kreeda-surface-elevated)] border border-black/10 dark:border-white/10 text-[var(--kreeda-text-primary)] placeholder-[var(--kreeda-text-muted)] text-xs focus:outline-none focus:border-[#FF5500] font-mono"
+                className="flex-1 px-3.5 py-2.5 rounded-none bg-[var(--kreeda-surface-elevated)] border border-black/10 dark:border-white/10 text-[var(--kreeda-text-primary)] placeholder-[var(--kreeda-text-muted)] text-xs focus:outline-none focus:border-[#FF5500] font-mono"
               />
               <button
                 type="button"
                 onClick={() => handleScan()}
-                className="py-2.5 px-4 rounded-xl bg-gradient-to-r from-[#FF5500] to-[#FF661A] text-white font-bold text-xs transition active:scale-95 shadow-orange-glow btn-tactile"
+                className="py-2.5 px-4 rounded-none bg-gradient-to-r from-[#FF5500] to-[#FF661A] text-white font-bold text-xs transition active:scale-95 shadow-orange-glow btn-tactile"
               >
                 Scan Token
               </button>
@@ -70,7 +70,7 @@ export const GateScannerModal: React.FC<{ isOpen: boolean; onClose: () => void }
 
           {/* Quick Test Chip */}
           {sampleBooking && (
-            <div className="p-2.5 rounded-lg bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 text-[11px] text-[var(--kreeda-text-secondary)] flex items-center justify-between">
+            <div className="p-2.5 rounded-none bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 text-[11px] text-[var(--kreeda-text-secondary)] flex items-center justify-between">
               <span className="truncate">Sample Valid Ticket: <strong>{sampleBooking.bookingId}</strong></span>
               <button
                 type="button"
@@ -88,7 +88,7 @@ export const GateScannerModal: React.FC<{ isOpen: boolean; onClose: () => void }
           {/* Scan Result Feedback Card */}
           {scanResult && (
             <div
-              className={`p-4 rounded-xl border space-y-2 animate-in zoom-in-95 duration-150 ${
+              className={`p-4 rounded-none border space-y-2 animate-in zoom-in-95 duration-150 ${
                 scanResult.success
                   ? 'bg-emerald-500/10 border-emerald-500/40 text-emerald-800 dark:text-emerald-200'
                   : 'bg-rose-500/10 border-rose-500/40 text-rose-800 dark:text-rose-200'
@@ -121,7 +121,7 @@ export const GateScannerModal: React.FC<{ isOpen: boolean; onClose: () => void }
         <div className="pt-2 border-t border-black/10 dark:border-white/10 flex justify-end">
           <button
             onClick={onClose}
-            className="py-2 px-4 rounded-xl bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 text-[var(--kreeda-text-primary)] font-semibold text-xs border border-black/10 dark:border-white/10 transition btn-tactile"
+            className="py-2 px-4 rounded-none bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 text-[var(--kreeda-text-primary)] font-semibold text-xs border border-black/10 dark:border-white/10 transition btn-tactile"
           >
             Close Terminal
           </button>

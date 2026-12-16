@@ -62,8 +62,8 @@ export const UpcomingFixturesStrip: React.FC = () => {
                     </span>
 
                     {isLive ? (
-                      <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-rose-500/15 border border-rose-500/30 text-rose-600 dark:text-rose-400 font-extrabold text-[11px] tracking-wider uppercase animate-pulse">
-                        <span className="w-1.5 h-1.5 rounded-full bg-rose-500 animate-ping" />
+                      <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-none bg-rose-500/15 border border-rose-500/30 text-rose-600 dark:text-rose-400 font-extrabold text-[11px] tracking-wider uppercase animate-pulse">
+                        <span className="w-1.5 h-1.5 rounded-none bg-rose-500 animate-ping" />
                         LIVE
                       </span>
                     ) : (
@@ -78,7 +78,7 @@ export const UpcomingFixturesStrip: React.FC = () => {
                     
                     {/* Team 1 */}
                     <div className="col-span-4 sm:col-span-5 flex flex-col sm:flex-row items-center gap-1.5 sm:gap-2.5 min-w-0 text-center sm:text-left">
-                      <div className="w-10 h-10 xs:w-11 xs:h-11 sm:w-12 sm:h-12 rounded-xl overflow-hidden border border-black/10 dark:border-white/10 shadow-sm bg-[var(--kreeda-surface-elevated)] flex-shrink-0">
+                      <div className="w-10 h-10 xs:w-11 xs:h-11 sm:w-12 sm:h-12 rounded-none overflow-hidden border border-black/10 dark:border-white/10 shadow-sm bg-[var(--kreeda-surface-elevated)] flex-shrink-0">
                         {team1?.crestImage ? (
                           <img src={team1.crestImage} alt={team1.name} className="w-full h-full object-cover" />
                         ) : (
@@ -109,7 +109,7 @@ export const UpcomingFixturesStrip: React.FC = () => {
                           </div>
                         </div>
                       ) : (
-                        <span className="w-6 h-6 xs:w-7 xs:h-7 rounded-full bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 flex items-center justify-center text-[9px] xs:text-[10px] font-black text-[#FF5500] shadow-sm">
+                        <span className="w-6 h-6 xs:w-7 xs:h-7 rounded-none bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 flex items-center justify-center text-[9px] xs:text-[10px] font-black text-[#FF5500] shadow-sm">
                           VS
                         </span>
                       )}
@@ -117,7 +117,7 @@ export const UpcomingFixturesStrip: React.FC = () => {
 
                     {/* Team 2 */}
                     <div className="col-span-4 sm:col-span-5 flex flex-col sm:flex-row-reverse items-center gap-1.5 sm:gap-2.5 min-w-0 text-center sm:text-right">
-                      <div className="w-10 h-10 xs:w-11 xs:h-11 sm:w-12 sm:h-12 rounded-xl overflow-hidden border border-black/10 dark:border-white/10 shadow-sm bg-[var(--kreeda-surface-elevated)] flex-shrink-0">
+                      <div className="w-10 h-10 xs:w-11 xs:h-11 sm:w-12 sm:h-12 rounded-none overflow-hidden border border-black/10 dark:border-white/10 shadow-sm bg-[var(--kreeda-surface-elevated)] flex-shrink-0">
                         {team2?.crestImage ? (
                           <img src={team2.crestImage} alt={team2.name} className="w-full h-full object-cover" />
                         ) : (
@@ -139,7 +139,7 @@ export const UpcomingFixturesStrip: React.FC = () => {
 
                   {/* Match Situation / Result */}
                   {match.result && (
-                    <div className="text-xs font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 py-1.5 px-3 rounded-xl border border-emerald-500/20 text-center">
+                    <div className="text-xs font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 py-1.5 px-3 rounded-none border border-emerald-500/20 text-center">
                       {match.result}
                     </div>
                   )}
@@ -155,7 +155,7 @@ export const UpcomingFixturesStrip: React.FC = () => {
                   {match.ticketsAvailable ? (
                     <button
                       onClick={() => navigateToBookingForMatch(match.id)}
-                      className="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-[#FF5500] to-[#FF661A] hover:brightness-110 text-white font-black text-xs sm:text-sm uppercase tracking-wider shadow-orange-glow transition btn-tactile text-center"
+                      className="w-full py-2.5 px-4 rounded-none bg-gradient-to-r from-[#FF5500] to-[#FF661A] hover:brightness-110 text-white font-black text-xs sm:text-sm uppercase tracking-wider shadow-orange-glow transition btn-tactile text-center"
                     >
                       Book Match Tickets
                     </button>
@@ -165,7 +165,7 @@ export const UpcomingFixturesStrip: React.FC = () => {
                         title: 'Live Telemetry via Kreeda App',
                         message: `Match #${match.matchNo} is live! Official ball-by-ball scoring and wagon wheels are served via Kreeda App.`
                       })}
-                      className="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-rose-600 to-rose-500 hover:brightness-110 text-white font-black text-xs sm:text-sm uppercase tracking-wider shadow-md transition btn-tactile text-center"
+                      className="w-full py-2.5 px-4 rounded-none bg-gradient-to-r from-rose-600 to-rose-500 hover:brightness-110 text-white font-black text-xs sm:text-sm uppercase tracking-wider shadow-md transition btn-tactile text-center"
                     >
                       Launch Live Match Center ↗
                     </button>

@@ -25,10 +25,10 @@ export const ZonesView: React.FC = () => {
         </div>
 
         {/* View Switcher Pills */}
-        <div className="w-full sm:w-auto grid grid-cols-2 sm:flex items-center gap-1 p-1 rounded-xl sm:rounded-2xl bg-[var(--kreeda-surface)] border border-black/10 dark:border-white/15 self-start md:self-auto shadow-sm">
+        <div className="w-full sm:w-auto grid grid-cols-2 sm:flex items-center gap-1 p-1 rounded-none sm:rounded-none bg-[var(--kreeda-surface)] border border-black/10 dark:border-white/15 self-start md:self-auto shadow-sm">
           <button
             onClick={() => setActiveTab('SEARCH')}
-            className={`px-2.5 xs:px-4 py-2 rounded-lg sm:rounded-xl text-[11px] xs:text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-1.5 xs:gap-2 btn-tactile whitespace-nowrap ${
+            className={`px-2.5 xs:px-4 py-2 rounded-none sm:rounded-none text-[11px] xs:text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-1.5 xs:gap-2 btn-tactile whitespace-nowrap ${
               activeTab === 'SEARCH'
                 ? 'bg-gradient-to-r from-[#FF5500] to-[#FF661A] text-white font-black shadow-orange-glow'
                 : 'text-[var(--kreeda-text-secondary)] hover:text-[var(--kreeda-text-primary)] hover:bg-black/5 dark:hover:bg-white/5'
@@ -40,7 +40,7 @@ export const ZonesView: React.FC = () => {
 
           <button
             onClick={() => setActiveTab('MATRIX')}
-            className={`px-2.5 xs:px-4 py-2 rounded-lg sm:rounded-xl text-[11px] xs:text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-1.5 xs:gap-2 btn-tactile whitespace-nowrap ${
+            className={`px-2.5 xs:px-4 py-2 rounded-none sm:rounded-none text-[11px] xs:text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-1.5 xs:gap-2 btn-tactile whitespace-nowrap ${
               activeTab === 'MATRIX'
                 ? 'bg-gradient-to-r from-[#FF5500] to-[#FF661A] text-white font-black shadow-orange-glow'
                 : 'text-[var(--kreeda-text-secondary)] hover:text-[var(--kreeda-text-primary)] hover:bg-black/5 dark:hover:bg-white/5'

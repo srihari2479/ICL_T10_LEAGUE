@@ -1,8 +1,7 @@
 import React, { useState } from 'react';
 import { useApp } from '../../context/AppContext';
 import { FRANCHISES_DATA } from '../../data/franchisesData';
-import { Franchise } from '../../types';
-import { Shield, MapPin, Users, Award, ChevronRight, UserPlus } from 'lucide-react';
+import { Shield, MapPin, Users, UserPlus } from "lucide-react";
 
 export const TeamsView: React.FC = () => {
   const { setSelectedFranchise, setCurrentPage } = useApp();
@@ -32,12 +31,12 @@ export const TeamsView: React.FC = () => {
         </div>
 
         {/* State Filter Pills */}
-        <div className="w-full sm:w-auto grid grid-cols-3 sm:flex items-center gap-1 p-1 rounded-xl sm:rounded-2xl bg-[var(--kreeda-surface)] border border-black/10 dark:border-white/15 self-start md:self-auto shadow-sm">
+        <div className="w-full sm:w-auto grid grid-cols-3 sm:flex items-center gap-1 p-1 rounded-none sm:rounded-none bg-[var(--kreeda-surface)] border border-black/10 dark:border-white/15 self-start md:self-auto shadow-sm">
           {(['ALL', 'Andhra Pradesh', 'Telangana'] as const).map((tab) => (
             <button
               key={tab}
               onClick={() => setSelectedState(tab)}
-              className={`px-2 xs:px-3 sm:px-4 py-1.5 sm:py-2 rounded-lg sm:rounded-xl text-[11px] xs:text-xs font-bold transition-all text-center justify-center whitespace-nowrap btn-tactile ${
+              className={`px-2 xs:px-3 sm:px-4 py-1.5 sm:py-2 rounded-none sm:rounded-none text-[11px] xs:text-xs font-bold transition-all text-center justify-center whitespace-nowrap btn-tactile ${
                 selectedState === tab
                   ? 'bg-gradient-to-r from-[#FF5500] to-[#FF661A] text-white font-black shadow-orange-glow'
                   : 'text-[var(--kreeda-text-secondary)] hover:text-[var(--kreeda-text-primary)]'
@@ -68,7 +67,7 @@ export const TeamsView: React.FC = () => {
                 {/* Team Top Row */}
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
-                    <div className="w-12 h-12 xs:w-14 xs:h-14 sm:w-16 sm:h-16 rounded-xl overflow-hidden border-2 border-black/10 dark:border-white/10 shadow-lg bg-[var(--kreeda-surface-elevated)] flex-shrink-0">
+                    <div className="w-12 h-12 xs:w-14 xs:h-14 sm:w-16 sm:h-16 rounded-none overflow-hidden border-2 border-black/10 dark:border-white/10 shadow-lg bg-[var(--kreeda-surface-elevated)] flex-shrink-0">
                       {team.crestImage ? (
                         <img src={team.crestImage} alt={team.name} className="w-full h-full object-cover" />
                       ) : (
@@ -78,7 +77,7 @@ export const TeamsView: React.FC = () => {
                       )}
                     </div>
                     <div className="min-w-0">
-                      <span className="text-[10px] xs:text-[11px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 text-[var(--kreeda-text-primary)]">
+                      <span className="text-[10px] xs:text-[11px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-none bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 text-[var(--kreeda-text-primary)]">
                         {team.state}
                       </span>
                       <h2 className="font-bebas text-lg xs:text-xl sm:text-2xl text-[var(--kreeda-text-primary)] mt-1 leading-tight truncate">
@@ -105,7 +104,7 @@ export const TeamsView: React.FC = () => {
                 </p>
 
                 {/* Metadata Grid */}
-                <div className="grid grid-cols-2 gap-2.5 p-3.5 rounded-xl bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 text-xs">
+                <div className="grid grid-cols-2 gap-2.5 p-3.5 rounded-none bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 text-xs">
                   <div>
                     <span className="text-[var(--kreeda-text-muted)] block text-[11px]">Official Zone:</span>
                     <span className="text-[var(--kreeda-text-primary)] font-bold">{team.zone}</span>
@@ -134,7 +133,7 @@ export const TeamsView: React.FC = () => {
                     {team.catchmentDistricts.map((d) => (
                       <span
                         key={d}
-                        className="px-2.5 py-1 rounded-lg bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 text-xs font-semibold text-[var(--kreeda-text-secondary)]"
+                        className="px-2.5 py-1 rounded-none bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 text-xs font-semibold text-[var(--kreeda-text-secondary)]"
                       >
                         {d}
                       </span>
@@ -147,7 +146,7 @@ export const TeamsView: React.FC = () => {
               <div className="pt-3.5 border-t border-black/10 dark:border-white/10 flex flex-col xs:flex-row items-stretch xs:items-center justify-between gap-2.5 sm:gap-3">
                 <button
                   onClick={() => setSelectedFranchise(team)}
-                  className="w-full xs:flex-1 py-2.5 sm:py-3 px-3 sm:px-4 rounded-xl bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 text-[var(--kreeda-text-primary)] font-bebas text-sm sm:text-base uppercase tracking-wider font-bold flex items-center justify-center gap-2 border border-black/10 dark:border-white/10 transition btn-tactile whitespace-nowrap"
+                  className="w-full xs:flex-1 py-2.5 sm:py-3 px-3 sm:px-4 rounded-none bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 text-[var(--kreeda-text-primary)] font-bebas text-sm sm:text-base uppercase tracking-wider font-bold flex items-center justify-center gap-2 border border-black/10 dark:border-white/10 transition btn-tactile whitespace-nowrap"
                 >
                   <Users className="w-4 h-4 text-[#F59E0B]" />
                   <span>View Full Squad Roster</span>
@@ -155,7 +154,7 @@ export const TeamsView: React.FC = () => {
 
                 <button
                   onClick={() => setCurrentPage('register-player')}
-                  className="w-full xs:w-auto py-2.5 sm:py-3 px-4 sm:px-5 rounded-xl bg-gradient-to-r from-[#FF5500] to-[#FF661A] text-white font-bebas text-sm sm:text-base uppercase tracking-wider font-black flex items-center justify-center gap-1.5 shadow-orange-glow btn-tactile whitespace-nowrap"
+                  className="w-full xs:w-auto py-2.5 sm:py-3 px-4 sm:px-5 rounded-none bg-gradient-to-r from-[#FF5500] to-[#FF661A] text-white font-bebas text-sm sm:text-base uppercase tracking-wider font-black flex items-center justify-center gap-1.5 shadow-orange-glow btn-tactile whitespace-nowrap"
                 >
                   <UserPlus className="w-4 h-4 text-white" />
                   <span>Apply for Trials</span>

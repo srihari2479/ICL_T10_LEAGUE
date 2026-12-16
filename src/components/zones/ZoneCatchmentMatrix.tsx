@@ -2,7 +2,7 @@ import React from 'react';
 import { useApp } from '../../context/AppContext';
 import { ZONES_AND_DISTRICTS } from '../../data/zonesAndDistrictsData';
 import { FRANCHISES_DATA } from '../../data/franchisesData';
-import { Shield, MapPin, Building, ChevronRight, CheckCircle2 } from 'lucide-react';
+import { MapPin, ChevronRight } from "lucide-react";
 
 export const ZoneCatchmentMatrix: React.FC = () => {
   const { setSelectedFranchise } = useApp();
@@ -13,7 +13,7 @@ export const ZoneCatchmentMatrix: React.FC = () => {
   const renderZoneSection = (title: string, zones: typeof ZONES_AND_DISTRICTS, badgeColor: string) => (
     <div className="space-y-4">
       <div className="flex items-center gap-3">
-        <span className={`px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-black uppercase tracking-wider ${badgeColor}`}>
+        <span className={`px-3.5 py-1.5 rounded-none text-xs sm:text-sm font-black uppercase tracking-wider ${badgeColor}`}>
           {title}
         </span>
         <span className="text-xs sm:text-sm text-[var(--kreeda-text-secondary)] font-bold">4 Approved Regional Zones</span>
@@ -31,7 +31,7 @@ export const ZoneCatchmentMatrix: React.FC = () => {
               <div className="space-y-3">
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex items-center gap-3">
-                    <div className="w-12 h-12 rounded-xl overflow-hidden border border-black/10 dark:border-white/10 shadow-sm bg-[var(--kreeda-surface-elevated)] flex-shrink-0">
+                    <div className="w-12 h-12 rounded-none overflow-hidden border border-black/10 dark:border-white/10 shadow-sm bg-[var(--kreeda-surface-elevated)] flex-shrink-0">
                       {franchise?.crestImage ? (
                         <img src={franchise.crestImage} alt={franchise.name} className="w-full h-full object-cover" />
                       ) : (
@@ -68,7 +68,7 @@ export const ZoneCatchmentMatrix: React.FC = () => {
                     {zone.districts.map((d) => (
                       <span
                         key={d}
-                        className="px-2.5 py-1 rounded-lg bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 text-xs font-medium text-[var(--kreeda-text-primary)]"
+                        className="px-2.5 py-1 rounded-none bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 text-xs font-medium text-[var(--kreeda-text-primary)]"
                       >
                         {d}
                       </span>

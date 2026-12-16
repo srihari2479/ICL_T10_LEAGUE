@@ -1,4 +1,4 @@
-import { ZoneCatchment, StateType } from '../types';
+import { ZoneCatchment } from "../types";
 
 export const ZONES_AND_DISTRICTS: ZoneCatchment[] = [
   // ANDHRA PRADESH ZONES

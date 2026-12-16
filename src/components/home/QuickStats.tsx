@@ -1,5 +1,5 @@
 import React from 'react';
-import { Shield, Map, Timer, Trophy, Users, Award } from 'lucide-react';
+import { Shield, Map, Timer, Trophy, Users } from "lucide-react";
 
 export const QuickStats: React.FC = () => {
   const stats = [
@@ -19,10 +19,10 @@ export const QuickStats: React.FC = () => {
             return (
               <div
                 key={idx}
-                className={`p-3.5 sm:p-4 rounded-xl bg-[var(--kreeda-surface)] hover:bg-[var(--kreeda-surface-elevated)] border ${item.border} backdrop-blur-md flex flex-col justify-between transition-all duration-200 group hover:-translate-y-0.5 shadow-sm dark:shadow-tactile`}
+                className={`p-3.5 sm:p-4 rounded-none bg-[var(--kreeda-surface)] hover:bg-[var(--kreeda-surface-elevated)] border ${item.border} backdrop-blur-md flex flex-col justify-between transition-all duration-200 group hover:-translate-y-0.5 shadow-sm dark:shadow-tactile`}
               >
                 <div className="flex items-center justify-between mb-2">
-                  <div className={`p-2 rounded-lg ${item.bg} ${item.color}`}>
+                  <div className={`p-2 rounded-none ${item.bg} ${item.color}`}>
                     <Icon className="w-4 h-4 sm:w-5 sm:h-5" />
                   </div>
                   <span className="text-[10px] uppercase font-bold text-[var(--kreeda-text-muted)] tracking-wider">

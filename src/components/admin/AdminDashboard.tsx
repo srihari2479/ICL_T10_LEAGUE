@@ -2,21 +2,14 @@ import React, { useState } from 'react';
 import { useApp, AdminRole } from '../../context/AppContext';
 import { FRANCHISES_DATA } from '../../data/franchisesData';
 import { GateScannerModal } from './GateScannerModal';
-import { 
-  ShieldCheck, 
-  Users, 
-  Ticket, 
-  Flame, 
-  Search, 
-  Filter, 
-  CheckCircle2, 
-  XCircle, 
-  Calendar, 
-  QrCode, 
-  Eye, 
-  Download,
-  AlertCircle
-} from 'lucide-react';
+import {
+  ShieldCheck,
+  Users,
+  Ticket,
+  Flame,
+  Search,
+  QrCode,
+} from "lucide-react";
 
 export const AdminDashboard: React.FC = () => {
   const { 
@@ -75,7 +68,7 @@ export const AdminDashboard: React.FC = () => {
             <button
               key={role}
               onClick={() => handleRoleChange(role)}
-              className={`px-3 sm:px-4 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition-all border btn-tactile ${
+              className={`px-3 sm:px-4 py-1.5 rounded-none text-xs sm:text-sm font-bold transition-all border btn-tactile ${
                 adminRole === role
                   ? 'bg-gradient-to-r from-[#FF5500] to-[#FF661A] text-white font-black shadow-orange-glow border-transparent'
                   : 'bg-black/5 dark:bg-white/5 border-black/10 dark:border-white/10 text-[var(--kreeda-text-secondary)] hover:text-[var(--kreeda-text-primary)]'
@@ -89,7 +82,7 @@ export const AdminDashboard: React.FC = () => {
 
       {/* KPI Stats Cards */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3.5 sm:gap-4">
-        <div className="glass-card p-4 space-y-1 border-2 border-[#FF5500]/30 shadow-sm dark:shadow-tactile rounded-xl">
+        <div className="glass-card p-4 space-y-1 border-2 border-[#FF5500]/30 shadow-sm dark:shadow-tactile rounded-none">
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold uppercase tracking-wider text-[#FF5500]">Player Apps</span>
             <Users className="w-4 h-4 text-[#FF5500]" />
@@ -100,7 +93,7 @@ export const AdminDashboard: React.FC = () => {
           <div className="text-[11px] text-[var(--kreeda-text-muted)]">Across 45+ Districts</div>
         </div>
 
-        <div className="glass-card p-4 space-y-1 border-2 border-[#F59E0B]/30 shadow-sm dark:shadow-tactile rounded-xl">
+        <div className="glass-card p-4 space-y-1 border-2 border-[#F59E0B]/30 shadow-sm dark:shadow-tactile rounded-none">
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold uppercase tracking-wider text-[#F59E0B]">Creators</span>
             <Flame className="w-4 h-4 text-[#F59E0B]" />
@@ -111,7 +104,7 @@ export const AdminDashboard: React.FC = () => {
           <div className="text-[11px] text-[var(--kreeda-text-muted)]">Regional Influencers</div>
         </div>
 
-        <div className="glass-card p-4 space-y-1 border-2 border-emerald-500/30 shadow-sm dark:shadow-tactile rounded-xl">
+        <div className="glass-card p-4 space-y-1 border-2 border-emerald-500/30 shadow-sm dark:shadow-tactile rounded-none">
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Tickets Issued</span>
             <Ticket className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
@@ -129,7 +122,7 @@ export const AdminDashboard: React.FC = () => {
           </div>
           <button
             onClick={() => setIsScannerOpen(true)}
-            className="w-full py-2 px-3 rounded-xl bg-gradient-to-r from-[#FF5500] to-[#FF661A] text-white font-bebas text-base uppercase tracking-wider font-black transition mt-1.5 btn-tactile shadow-orange-glow"
+            className="w-full py-2 px-3 rounded-none bg-gradient-to-r from-[#FF5500] to-[#FF661A] text-white font-bebas text-base uppercase tracking-wider font-black transition mt-1.5 btn-tactile shadow-orange-glow"
           >
             Launch Scanner
           </button>
@@ -138,10 +131,10 @@ export const AdminDashboard: React.FC = () => {
 
       {/* Tabs Switcher: Players vs Influencers vs Tickets */}
       <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
-        <div className="flex items-center gap-2 p-1.5 rounded-2xl bg-[var(--kreeda-surface)] border border-black/10 dark:border-white/10 shadow-sm">
+        <div className="flex items-center gap-2 p-1.5 rounded-none bg-[var(--kreeda-surface)] border border-black/10 dark:border-white/10 shadow-sm">
           <button
             onClick={() => setActiveTab('PLAYERS')}
-            className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition btn-tactile ${
+            className={`px-4 py-2.5 rounded-none text-xs sm:text-sm font-bold transition btn-tactile ${
               activeTab === 'PLAYERS'
                 ? 'bg-gradient-to-r from-[#FF5500] to-[#FF661A] text-white font-black shadow-orange-glow'
                 : 'text-[var(--kreeda-text-secondary)] hover:text-[var(--kreeda-text-primary)]'
@@ -152,7 +145,7 @@ export const AdminDashboard: React.FC = () => {
 
           <button
             onClick={() => setActiveTab('INFLUENCERS')}
-            className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition btn-tactile ${
+            className={`px-4 py-2.5 rounded-none text-xs sm:text-sm font-bold transition btn-tactile ${
               activeTab === 'INFLUENCERS'
                 ? 'bg-gradient-to-r from-[#FF5500] to-[#FF661A] text-white font-black shadow-orange-glow'
                 : 'text-[var(--kreeda-text-secondary)] hover:text-[var(--kreeda-text-primary)]'
@@ -163,7 +156,7 @@ export const AdminDashboard: React.FC = () => {
 
           <button
             onClick={() => setActiveTab('TICKETS')}
-            className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition btn-tactile ${
+            className={`px-4 py-2.5 rounded-none text-xs sm:text-sm font-bold transition btn-tactile ${
               activeTab === 'TICKETS'
                 ? 'bg-gradient-to-r from-[#FF5500] to-[#FF661A] text-white font-black shadow-orange-glow'
                 : 'text-[var(--kreeda-text-secondary)] hover:text-[var(--kreeda-text-primary)]'
@@ -180,7 +173,7 @@ export const AdminDashboard: React.FC = () => {
             <select
               value={selectedFranchiseFilter}
               onChange={(e) => setSelectedFranchiseFilter(e.target.value)}
-              className="px-4 py-2 rounded-xl bg-[var(--kreeda-surface)] border border-black/10 dark:border-white/15 text-[var(--kreeda-text-primary)] text-sm focus:outline-none focus:border-[#FF5500]"
+              className="px-4 py-2 rounded-none bg-[var(--kreeda-surface)] border border-black/10 dark:border-white/15 text-[var(--kreeda-text-primary)] text-sm focus:outline-none focus:border-[#FF5500]"
             >
               <option value="all">All 8 Franchises</option>
               {FRANCHISES_DATA.map((f) => (
@@ -202,7 +195,7 @@ export const AdminDashboard: React.FC = () => {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search by candidate name, application ID, or district..."
-            className="w-full pl-12 pr-4 py-2.5 rounded-xl bg-[var(--kreeda-surface)] border border-black/10 dark:border-white/10 text-[var(--kreeda-text-primary)] placeholder-[var(--kreeda-text-muted)] text-sm focus:outline-none focus:border-[#FF5500]"
+            className="w-full pl-12 pr-4 py-2.5 rounded-none bg-[var(--kreeda-surface)] border border-black/10 dark:border-white/10 text-[var(--kreeda-text-primary)] placeholder-[var(--kreeda-text-muted)] text-sm focus:outline-none focus:border-[#FF5500]"
           />
         </div>
 
@@ -212,7 +205,7 @@ export const AdminDashboard: React.FC = () => {
               <button
                 key={st}
                 onClick={() => setStatusFilter(st)}
-                className={`px-3 py-1.5 rounded-lg text-xs font-bold transition ${
+                className={`px-3 py-1.5 rounded-none text-xs font-bold transition ${
                   statusFilter === st
                     ? 'bg-[#FF8A00] text-[#070B14] font-black'
                     : 'text-slate-300 hover:text-white bg-white/5'
@@ -259,12 +252,12 @@ export const AdminDashboard: React.FC = () => {
                       {app.assignedFranchiseName}
                     </td>
                     <td className="p-4 whitespace-nowrap">
-                      <span className="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-xs font-semibold">
+                      <span className="px-2.5 py-1 rounded-none bg-white/5 border border-white/10 text-xs font-semibold">
                         {app.primaryRole}
                       </span>
                     </td>
                     <td className="p-4 whitespace-nowrap">
-                      <span className={`px-3 py-1 rounded-full text-xs font-black uppercase font-bebas tracking-wider ${
+                      <span className={`px-3 py-1 rounded-none text-xs font-black uppercase font-bebas tracking-wider ${
                         app.status === 'SHORTLISTED' ? 'bg-[#F59E0B]/20 text-[#F59E0B] border border-[#F59E0B]/30' :
                         app.status === 'TRIAL_SCHEDULED' ? 'bg-[#FF5500]/20 text-[#FF5500] border border-[#FF5500]/40' :
                         app.status === 'VERIFIED' ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30' :
@@ -277,7 +270,7 @@ export const AdminDashboard: React.FC = () => {
                       {app.status !== 'TRIAL_SCHEDULED' && (
                         <button
                           onClick={() => updatePlayerStatus(app.applicationId, 'TRIAL_SCHEDULED')}
-                          className="px-3 py-1.5 rounded-xl bg-[#FF5500]/15 hover:bg-[#FF5500]/25 border border-[#FF5500]/30 text-[#FF5500] text-xs font-bold transition btn-tactile"
+                          className="px-3 py-1.5 rounded-none bg-[#FF5500]/15 hover:bg-[#FF5500]/25 border border-[#FF5500]/30 text-[#FF5500] text-xs font-bold transition btn-tactile"
                         >
                           Schedule Trial
                         </button>
@@ -285,7 +278,7 @@ export const AdminDashboard: React.FC = () => {
                       {app.status !== 'SHORTLISTED' && (
                         <button
                           onClick={() => updatePlayerStatus(app.applicationId, 'SHORTLISTED')}
-                          className="px-3 py-1.5 rounded-xl bg-[#F59E0B]/15 hover:bg-[#F59E0B]/25 border border-[#F59E0B]/30 text-[#F59E0B] text-xs font-bold transition btn-tactile"
+                          className="px-3 py-1.5 rounded-none bg-[#F59E0B]/15 hover:bg-[#F59E0B]/25 border border-[#F59E0B]/30 text-[#F59E0B] text-xs font-bold transition btn-tactile"
                         >
                           Shortlist
                         </button>
@@ -293,7 +286,7 @@ export const AdminDashboard: React.FC = () => {
                       {app.status !== 'REJECTED' && (
                         <button
                           onClick={() => updatePlayerStatus(app.applicationId, 'REJECTED')}
-                          className="px-3 py-1.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-rose-300 text-xs font-bold transition btn-tactile"
+                          className="px-3 py-1.5 rounded-none bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-rose-300 text-xs font-bold transition btn-tactile"
                         >
                           Reject
                         </button>
@@ -344,7 +337,7 @@ export const AdminDashboard: React.FC = () => {
                       {inf.contentNiche}
                     </td>
                     <td className="p-4 whitespace-nowrap">
-                      <span className={`px-3 py-1 rounded-full text-xs font-black uppercase font-bebas tracking-wider ${
+                      <span className={`px-3 py-1 rounded-none text-xs font-black uppercase font-bebas tracking-wider ${
                         inf.status === 'SELECTED' ? 'bg-[#FF8A00]/25 text-[#FFFCC9] border border-[#FF8A00]/40' :
                         inf.status === 'VERIFIED' ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30' :
                         'bg-slate-500/20 text-slate-300'
@@ -356,7 +349,7 @@ export const AdminDashboard: React.FC = () => {
                       {inf.status !== 'SELECTED' && (
                         <button
                           onClick={() => updateInfluencerStatus(inf.applicationId, 'SELECTED')}
-                          className="px-3 py-1.5 rounded-xl bg-gradient-to-r from-[#FF8A00] to-[#F4B738] text-[#070B14] text-xs font-black uppercase font-bebas tracking-wider transition btn-tactile"
+                          className="px-3 py-1.5 rounded-none bg-gradient-to-r from-[#FF8A00] to-[#F4B738] text-[#070B14] text-xs font-black uppercase font-bebas tracking-wider transition btn-tactile"
                         >
                           Accredit
                         </button>
@@ -364,7 +357,7 @@ export const AdminDashboard: React.FC = () => {
                       {inf.status !== 'REJECTED' && (
                         <button
                           onClick={() => updateInfluencerStatus(inf.applicationId, 'REJECTED')}
-                          className="px-3 py-1.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-rose-300 text-xs font-bold transition btn-tactile"
+                          className="px-3 py-1.5 rounded-none bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-rose-300 text-xs font-bold transition btn-tactile"
                         >
                           Decline
                         </button>
@@ -415,7 +408,7 @@ export const AdminDashboard: React.FC = () => {
                       ₹{tkt.totalAmount}
                     </td>
                     <td className="p-4 whitespace-nowrap">
-                      <span className={`px-3 py-1 rounded-full text-xs font-black uppercase font-bebas tracking-wider ${
+                      <span className={`px-3 py-1 rounded-none text-xs font-black uppercase font-bebas tracking-wider ${
                         tkt.status === 'VALID' ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30' :
                         tkt.status === 'SCANNED_ENTERED' ? 'bg-[#FF5500]/20 text-[#FF5500] border border-[#FF5500]/30' :
                         'bg-rose-500/20 text-rose-400'

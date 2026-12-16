@@ -30,8 +30,8 @@
   }
 
   html.light {
-    /* Exact Light Mode Tokens from Kreeda App & 5-Color Official Palette */
-    --kreeda-bg: #FEF9E6;
+    /* Exact Light Mode Tokens from Kreeda Official Palette */
+    --kreeda-bg: #F8F9FC;
     --kreeda-surface: #FFFFFF;
     --kreeda-surface-elevated: #FFFDF7;
     --kreeda-text-primary: #0F172A;
@@ -76,59 +76,29 @@
     transition: background-color 0.25s ease, color 0.25s ease;
   }
 
-  /* Custom sports scrollbar */
-  ::-webkit-scrollbar {
-    width: 7px;
-    height: 7px;
+  /* Hide native scrollbars globally while preserving scrollability */
+  html,
+  body,
+  * {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
   }
 
-  ::-webkit-scrollbar-track {
-    background: var(--kreeda-bg);
-  }
-
-  ::-webkit-scrollbar-thumb {
-    background: var(--kreeda-surface-elevated);
-    border-radius: 9999px;
-  }
-
-  ::-webkit-scrollbar-thumb:hover {
-    background: var(--kreeda-orange);
+  *::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
   }
 }
 
 @layer components {
-  /* Full screen edge-to-edge container */
-  .screen-container {
-    width: 100%;
-    padding-left: 1rem;
-    padding-right: 1rem;
-  }
-  @media (min-width: 640px) {
-    .screen-container {
-      padding-left: 2rem;
-      padding-right: 2rem;
-    }
-  }
-  @media (min-width: 1024px) {
-    .screen-container {
-      padding-left: 3rem;
-      padding-right: 3rem;
-    }
-  }
-  @media (min-width: 1440px) {
-    .screen-container {
-      padding-left: 4.5rem;
-      padding-right: 4.5rem;
-    }
-  }
-
-  /* Kreeda Soft Low-Opacity Glass Surface */
+  /* Kreeda Soft Low-Opacity Glass Surface (0px sharp geometry) */
   .glass-card {
     background: var(--kreeda-card-bg);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
     border: 1px solid var(--kreeda-card-border);
-    border-radius: 1rem;
+    border-radius: 0;
     color: var(--kreeda-text-primary);
     transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
   }
@@ -138,7 +108,7 @@
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
     border: 1px solid var(--kreeda-card-border);
-    border-radius: 1rem;
+    border-radius: 0;
     color: var(--kreeda-text-primary);
     transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
   }

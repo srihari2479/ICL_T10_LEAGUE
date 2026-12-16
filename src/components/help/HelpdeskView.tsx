@@ -68,7 +68,7 @@ export const HelpdeskView: React.FC = () => {
               <button
                 key={cat}
                 onClick={() => setSelectedCategory(cat)}
-                className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition btn-tactile ${
+                className={`px-4 py-2 rounded-none text-xs sm:text-sm font-bold whitespace-nowrap transition btn-tactile ${
                   selectedCategory === cat
                     ? 'bg-gradient-to-r from-[#FF5500] to-[#FF661A] text-white font-black shadow-orange-glow'
                     : 'text-[var(--kreeda-text-secondary)] hover:text-[var(--kreeda-text-primary)] bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10'
@@ -96,7 +96,7 @@ export const HelpdeskView: React.FC = () => {
                     className="w-full p-5 text-left flex items-center justify-between gap-4 text-sm sm:text-base font-bold text-[var(--kreeda-text-primary)] hover:text-[#FF5500] transition"
                   >
                     <span className="flex-1 leading-snug">{faq.question}</span>
-                    <span className="p-1.5 rounded-lg bg-black/5 dark:bg-white/5 text-[#FF5500] flex-shrink-0">
+                    <span className="p-1.5 rounded-none bg-black/5 dark:bg-white/5 text-[#FF5500] flex-shrink-0">
                       {isOpen ? <ChevronUp className="w-5 h-5" /> : <ChevronDown className="w-5 h-5" />}
                     </span>
                   </button>
@@ -113,7 +113,7 @@ export const HelpdeskView: React.FC = () => {
 
           {/* Anti-Corruption & Ethics Official Security Card */}
           <div className="glass-card p-5 sm:p-6 border-2 border-[#F59E0B]/35 bg-[var(--kreeda-surface)] flex items-start gap-4 text-xs sm:text-sm shadow-sm dark:shadow-tactile">
-            <div className="p-2.5 rounded-xl bg-[#FF5500]/10 border border-[#FF5500]/25 flex-shrink-0">
+            <div className="p-2.5 rounded-none bg-[#FF5500]/10 border border-[#FF5500]/25 flex-shrink-0">
               <ShieldAlert className="w-5 h-5 text-[#FF5500]" />
             </div>
             <div className="space-y-1">
@@ -150,7 +150,7 @@ export const HelpdeskView: React.FC = () => {
                   value={supportName}
                   onChange={(e) => setSupportName(e.target.value)}
                   placeholder="e.g. Murali Krishna"
-                  className="w-full px-4 py-3 rounded-2xl bg-[var(--kreeda-surface)] border border-black/10 dark:border-white/10 text-[var(--kreeda-text-primary)] placeholder-[var(--kreeda-text-muted)] text-sm focus:outline-none focus:border-[#FF5500]"
+                  className="w-full px-4 py-3 rounded-none bg-[var(--kreeda-surface)] border border-black/10 dark:border-white/10 text-[var(--kreeda-text-primary)] placeholder-[var(--kreeda-text-muted)] text-sm focus:outline-none focus:border-[#FF5500]"
                   required
                 />
               </div>
@@ -164,7 +164,7 @@ export const HelpdeskView: React.FC = () => {
                   value={supportEmail}
                   onChange={(e) => setSupportEmail(e.target.value)}
                   placeholder="murali@gmail.com"
-                  className="w-full px-4 py-3 rounded-2xl bg-[var(--kreeda-surface)] border border-black/10 dark:border-white/10 text-[var(--kreeda-text-primary)] placeholder-[var(--kreeda-text-muted)] text-sm focus:outline-none focus:border-[#FF5500]"
+                  className="w-full px-4 py-3 rounded-none bg-[var(--kreeda-surface)] border border-black/10 dark:border-white/10 text-[var(--kreeda-text-primary)] placeholder-[var(--kreeda-text-muted)] text-sm focus:outline-none focus:border-[#FF5500]"
                   required
                 />
               </div>
@@ -176,7 +176,7 @@ export const HelpdeskView: React.FC = () => {
                 <select
                   value={supportSubject}
                   onChange={(e) => setSupportSubject(e.target.value)}
-                  className="w-full px-4 py-3 rounded-2xl bg-[var(--kreeda-surface)] border border-black/10 dark:border-white/10 text-[var(--kreeda-text-primary)] text-sm focus:outline-none focus:border-[#FF5500]"
+                  className="w-full px-4 py-3 rounded-none bg-[var(--kreeda-surface)] border border-black/10 dark:border-white/10 text-[var(--kreeda-text-primary)] text-sm focus:outline-none focus:border-[#FF5500]"
                 >
                   <option value="Player Registration Query">Player Trials &amp; Catchment Verification</option>
                   <option value="Influencer Accreditation">Creator / Influencer Portal</option>
@@ -194,7 +194,7 @@ export const HelpdeskView: React.FC = () => {
                   value={supportMessage}
                   onChange={(e) => setSupportMessage(e.target.value)}
                   placeholder="Describe your issue or inquiry..."
-                  className="w-full px-4 py-3 rounded-2xl bg-[var(--kreeda-surface)] border border-black/10 dark:border-white/10 text-[var(--kreeda-text-primary)] placeholder-[var(--kreeda-text-muted)] text-sm focus:outline-none focus:border-[#FF5500]"
+                  className="w-full px-4 py-3 rounded-none bg-[var(--kreeda-surface)] border border-black/10 dark:border-white/10 text-[var(--kreeda-text-primary)] placeholder-[var(--kreeda-text-muted)] text-sm focus:outline-none focus:border-[#FF5500]"
                   required
                 />
               </div>
@@ -202,7 +202,7 @@ export const HelpdeskView: React.FC = () => {
               <button
                 type="submit"
                 disabled={submitted}
-                className="w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-[#FF5500] to-[#FF661A] hover:brightness-110 text-white font-bebas text-lg tracking-wider uppercase font-black flex items-center justify-center gap-2.5 transition active:scale-95 shadow-orange-glow btn-tactile"
+                className="w-full py-3.5 px-6 rounded-none bg-gradient-to-r from-[#FF5500] to-[#FF661A] hover:brightness-110 text-white font-bebas text-lg tracking-wider uppercase font-black flex items-center justify-center gap-2.5 transition active:scale-95 shadow-orange-glow btn-tactile"
               >
                 {submitted ? (
                   <CheckCircle2 className="w-5 h-5 text-white" />

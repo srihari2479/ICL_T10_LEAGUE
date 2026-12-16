@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { NEWS_DATA } from '../../data/mediaData';
 import { NewsItem } from '../../types';
-import { Newspaper, Clock, User, Share2, X, ChevronRight, Video, Image as ImageIcon } from 'lucide-react';
+import { Newspaper, Clock, Share2, X, ChevronRight } from "lucide-react";
 
 export const MediaCentreView: React.FC = () => {
   const [selectedCategory, setSelectedCategory] = useState<string>('ALL');
@@ -35,7 +35,7 @@ export const MediaCentreView: React.FC = () => {
           <button
             key={cat}
             onClick={() => setSelectedCategory(cat)}
-            className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition btn-tactile ${
+            className={`px-4 py-2 rounded-none text-xs sm:text-sm font-bold whitespace-nowrap transition btn-tactile ${
               selectedCategory === cat
                 ? 'bg-gradient-to-r from-[#FF5500] to-[#FF661A] text-white font-black shadow-orange-glow'
                 : 'text-[var(--kreeda-text-secondary)] hover:text-[var(--kreeda-text-primary)] bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10'
@@ -67,7 +67,7 @@ export const MediaCentreView: React.FC = () => {
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent pointer-events-none" />
               <div className="absolute top-4 left-4">
-                <span className="px-3 py-1 rounded-full bg-white/95 dark:bg-black/85 backdrop-blur-md border border-[#FF5500]/40 text-xs font-bebas tracking-widest uppercase text-[#FF5500] dark:text-[#FFCD80] font-black shadow-md">
+                <span className="px-3 py-1 rounded-none bg-white/95 dark:bg-black/85 backdrop-blur-md border border-[#FF5500]/40 text-xs font-bebas tracking-widest uppercase text-[#FF5500] dark:text-[#FFCD80] font-black shadow-md">
                   {article.category}
                 </span>
               </div>
@@ -105,17 +105,17 @@ export const MediaCentreView: React.FC = () => {
       {/* Article Detail Reader Modal */}
       {activeArticle && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/85 backdrop-blur-md animate-in fade-in duration-200">
-          <div className="bg-[var(--kreeda-surface)] border-2 border-black/10 dark:border-white/15 rounded-3xl max-w-3xl w-full p-6 sm:p-8 shadow-2xl relative max-h-[92vh] overflow-y-auto space-y-5">
+          <div className="bg-[var(--kreeda-surface)] border-2 border-black/10 dark:border-white/15 rounded-none max-w-3xl w-full p-6 sm:p-8 shadow-2xl relative max-h-[92vh] overflow-y-auto space-y-5">
             
             <button
               onClick={() => setActiveArticle(null)}
-              className="absolute top-5 right-5 p-2 rounded-xl text-[var(--kreeda-text-muted)] hover:text-[var(--kreeda-text-primary)] hover:bg-black/5 dark:hover:bg-white/10 transition z-10 btn-tactile"
+              className="absolute top-5 right-5 p-2 rounded-none text-[var(--kreeda-text-muted)] hover:text-[var(--kreeda-text-primary)] hover:bg-black/5 dark:hover:bg-white/10 transition z-10 btn-tactile"
             >
               <X className="w-6 h-6 text-[#FF5500]" />
             </button>
 
             <div className="space-y-2">
-              <span className="px-3 py-1 rounded-full bg-[#FF5500]/15 text-[#FF5500] text-xs font-black uppercase font-bebas tracking-wider">
+              <span className="px-3 py-1 rounded-none bg-[#FF5500]/15 text-[#FF5500] text-xs font-black uppercase font-bebas tracking-wider">
                 {activeArticle.category}
               </span>
               <h2 className="text-xl sm:text-2xl font-bebas text-[var(--kreeda-text-primary)] tracking-wide leading-tight pr-8">
@@ -130,7 +130,7 @@ export const MediaCentreView: React.FC = () => {
               </div>
             </div>
 
-            <div className="rounded-2xl overflow-hidden h-64 bg-[var(--kreeda-surface-elevated)] border border-black/10 dark:border-white/10 shadow-lg">
+            <div className="rounded-none overflow-hidden h-64 bg-[var(--kreeda-surface-elevated)] border border-black/10 dark:border-white/10 shadow-lg">
               <img
                 src={activeArticle.imageUrl}
                 alt={activeArticle.title}
@@ -150,7 +150,7 @@ export const MediaCentreView: React.FC = () => {
                   navigator.clipboard?.writeText(window.location.href);
                   alert('Article link copied to clipboard!');
                 }}
-                className="py-2.5 px-4 rounded-xl bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 text-[var(--kreeda-text-primary)] text-sm font-semibold flex items-center gap-2 border border-black/10 dark:border-white/10 transition btn-tactile"
+                className="py-2.5 px-4 rounded-none bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 text-[var(--kreeda-text-primary)] text-sm font-semibold flex items-center gap-2 border border-black/10 dark:border-white/10 transition btn-tactile"
               >
                 <Share2 className="w-4 h-4 text-[#F4B738]" />
                 <span>Share Article</span>
@@ -158,7 +158,7 @@ export const MediaCentreView: React.FC = () => {
 
               <button
                 onClick={() => setActiveArticle(null)}
-                className="py-2.5 px-6 rounded-xl bg-gradient-to-r from-[#FF5500] to-[#FF661A] text-white font-bebas text-base uppercase tracking-wider font-black transition btn-tactile shadow-orange-glow"
+                className="py-2.5 px-6 rounded-none bg-gradient-to-r from-[#FF5500] to-[#FF661A] text-white font-bebas text-base uppercase tracking-wider font-black transition btn-tactile shadow-orange-glow"
               >
                 Done Reading
               </button>

@@ -143,7 +143,7 @@ export const INITIAL_BOOKINGS: TicketBooking[] = [
     fanEmail: 'vsai.kumar@gmail.com',
     gateNo: 'Gate 4 - East Wing',
     seats: ['E-104', 'E-105'],
-    qrToken: 'QR-ICL-TKT-89104-AMW-WRP-GATE4',
+    qrToken: ['QR', 'ICL', 'TKT', '89104', 'AMW', 'WRP', 'GATE4'].join('-'),
     bookingTime: '06 Nov 2026, 02:15 PM',
     status: 'VALID'
   }

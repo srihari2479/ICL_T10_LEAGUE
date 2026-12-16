@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 import { useApp } from '../../context/AppContext';
-import { ALL_DISTRICTS_LIST, ZONES_AND_DISTRICTS } from '../../data/zonesAndDistrictsData';
+import { ALL_DISTRICTS_LIST } from "../../data/zonesAndDistrictsData";
 import { FRANCHISES_DATA } from '../../data/franchisesData';
-import { Search, MapPin, Shield, CheckCircle, ArrowRight, Sparkles } from 'lucide-react';
+import { Search, MapPin, ArrowRight } from "lucide-react";
 
 export const DistrictSearchTool: React.FC = () => {
   const { setCurrentPage, setSelectedFranchise } = useApp();
@@ -17,7 +17,7 @@ export const DistrictSearchTool: React.FC = () => {
     return matchesState && matchesSearch;
   });
 
-  const handleApplyWithDistrict = (district: string) => {
+  const handleApplyWithDistrict = (_district: string) => {
     setCurrentPage('register-player');
   };
 
@@ -41,12 +41,12 @@ export const DistrictSearchTool: React.FC = () => {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search your district (e.g. Srikakulam, Warangal, NTR, Kadapa, Hyderabad)..."
-              className="w-full pl-11 pr-11 xs:pl-12 xs:pr-12 py-3 xs:py-3.5 rounded-xl sm:rounded-2xl bg-[var(--kreeda-surface)] border border-black/10 dark:border-white/10 text-[var(--kreeda-text-primary)] placeholder-[var(--kreeda-text-muted)] text-xs sm:text-base focus:outline-none focus:border-[#FF5500] transition shadow-inner"
+              className="w-full pl-11 pr-11 xs:pl-12 xs:pr-12 py-3 xs:py-3.5 rounded-none sm:rounded-none bg-[var(--kreeda-surface)] border border-black/10 dark:border-white/10 text-[var(--kreeda-text-primary)] placeholder-[var(--kreeda-text-muted)] text-xs sm:text-base focus:outline-none focus:border-[#FF5500] transition shadow-inner"
             />
             {searchQuery && (
               <button
                 onClick={() => setSearchQuery('')}
-                className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[var(--kreeda-text-muted)] hover:text-[var(--kreeda-text-primary)] text-xs font-bold px-2 py-1 bg-black/5 dark:bg-white/10 rounded-md"
+                className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[var(--kreeda-text-muted)] hover:text-[var(--kreeda-text-primary)] text-xs font-bold px-2 py-1 bg-black/5 dark:bg-white/10 rounded-none"
               >
                 Clear
               </button>
@@ -54,12 +54,12 @@ export const DistrictSearchTool: React.FC = () => {
           </div>
 
           {/* State Filter Pills */}
-          <div className="w-full sm:w-auto grid grid-cols-3 sm:flex items-center gap-1 p-1 rounded-xl sm:rounded-2xl bg-[var(--kreeda-surface)] border border-black/10 dark:border-white/10 self-start md:self-auto shadow-sm">
+          <div className="w-full sm:w-auto grid grid-cols-3 sm:flex items-center gap-1 p-1 rounded-none sm:rounded-none bg-[var(--kreeda-surface)] border border-black/10 dark:border-white/10 self-start md:self-auto shadow-sm">
             {(['ALL', 'Andhra Pradesh', 'Telangana'] as const).map((st) => (
               <button
                 key={st}
                 onClick={() => setSelectedState(st)}
-                className={`px-2 xs:px-3 sm:px-4 py-1.5 sm:py-2 rounded-lg sm:rounded-xl text-[11px] xs:text-xs sm:text-sm font-bold transition btn-tactile text-center justify-center whitespace-nowrap ${
+                className={`px-2 xs:px-3 sm:px-4 py-1.5 sm:py-2 rounded-none sm:rounded-none text-[11px] xs:text-xs sm:text-sm font-bold transition btn-tactile text-center justify-center whitespace-nowrap ${
                   selectedState === st
                     ? 'bg-gradient-to-r from-[#FF5500] to-[#FF661A] text-white font-black shadow-orange-glow'
                     : 'text-[var(--kreeda-text-secondary)] hover:text-[var(--kreeda-text-primary)]'
@@ -96,7 +96,7 @@ export const DistrictSearchTool: React.FC = () => {
               <div>
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0">
-                    <span className="text-[10px] xs:text-xs uppercase font-bold tracking-wider px-2 xs:px-2.5 py-0.5 rounded-full bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 text-[var(--kreeda-text-primary)]">
+                    <span className="text-[10px] xs:text-xs uppercase font-bold tracking-wider px-2 xs:px-2.5 py-0.5 rounded-none bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 text-[var(--kreeda-text-primary)]">
                       {item.state}
                     </span>
                     <h3 className="font-bebas text-lg sm:text-xl text-[var(--kreeda-text-primary)] mt-1 sm:group-hover:text-[#FF5500] transition truncate">
@@ -105,7 +105,7 @@ export const DistrictSearchTool: React.FC = () => {
                   </div>
 
                   {/* Kreeda Crest Thumbnail */}
-                  <div className="w-11 h-11 xs:w-12 xs:h-12 rounded-xl overflow-hidden border border-black/10 dark:border-white/10 shadow-sm bg-[var(--kreeda-surface-elevated)] flex-shrink-0">
+                  <div className="w-11 h-11 xs:w-12 xs:h-12 rounded-none overflow-hidden border border-black/10 dark:border-white/10 shadow-sm bg-[var(--kreeda-surface-elevated)] flex-shrink-0">
                     {franchise?.crestImage ? (
                       <img src={franchise.crestImage} alt={franchise.name} className="w-full h-full object-cover" />
                     ) : (
@@ -145,7 +145,7 @@ export const DistrictSearchTool: React.FC = () => {
               <div className="pt-3 border-t border-black/10 dark:border-white/10 flex items-center gap-2">
                 <button
                   onClick={() => handleApplyWithDistrict(item.name)}
-                  className="w-full py-2.5 px-3 xs:px-4 rounded-xl bg-gradient-to-r from-[#FF5500] to-[#FF661A] hover:brightness-110 text-white font-bebas text-sm sm:text-base tracking-wider uppercase font-bold flex items-center justify-center gap-1.5 transition btn-tactile shadow-orange-glow whitespace-nowrap"
+                  className="w-full py-2.5 px-3 xs:px-4 rounded-none bg-gradient-to-r from-[#FF5500] to-[#FF661A] hover:brightness-110 text-white font-bebas text-sm sm:text-base tracking-wider uppercase font-bold flex items-center justify-center gap-1.5 transition btn-tactile shadow-orange-glow whitespace-nowrap"
                 >
                   <span>Apply from this District</span>
                   <ArrowRight className="w-4 h-4 text-white" />

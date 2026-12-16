@@ -1,17 +1,6 @@
 import React from 'react';
 import { useApp } from '../../context/AppContext';
-import { 
-  Trophy, 
-  ShieldCheck, 
-  Timer, 
-  MapPin, 
-  Users, 
-  Award, 
-  CheckCircle2, 
-  FileText,
-  ExternalLink,
-  Sparkles
-} from 'lucide-react';
+import { Trophy, ExternalLink } from "lucide-react";
 
 export const AboutLeagueView: React.FC = () => {
   const { setCurrentPage, openKreedaBoundaryModal } = useApp();
@@ -44,7 +33,7 @@ export const AboutLeagueView: React.FC = () => {
         </div>
 
         <div className="lg:col-span-4 flex justify-center">
-          <div className="w-64 h-64 rounded-3xl overflow-hidden border-2 border-black/10 dark:border-white/15 shadow-sm dark:shadow-orange-glow bg-[var(--kreeda-surface-elevated)] p-4 flex items-center justify-center relative group">
+          <div className="w-64 h-64 rounded-none overflow-hidden border-2 border-black/10 dark:border-white/15 shadow-sm dark:shadow-orange-glow bg-[var(--kreeda-surface-elevated)] p-4 flex items-center justify-center relative group">
             <img 
               src="/assets/trophy.png?v=4" 
               alt="ICL T10 Official Championship Silverware" 
@@ -102,7 +91,7 @@ export const AboutLeagueView: React.FC = () => {
               className="glass-card p-5 space-y-2 border-2 border-black/10 dark:border-white/10 hover:border-[#FF5500]/40 transition shadow-sm dark:shadow-tactile"
             >
               <div className="flex items-center gap-3">
-                <span className="w-8 h-8 rounded-xl bg-gradient-to-r from-[#FF5500] to-[#FF661A] text-white font-bebas text-base flex items-center justify-center font-black">
+                <span className="w-8 h-8 rounded-none bg-gradient-to-r from-[#FF5500] to-[#FF661A] text-white font-bebas text-base flex items-center justify-center font-black">
                   {idx + 1}
                 </span>
                 <span className="font-bebas text-xl text-[var(--kreeda-text-primary)] tracking-wide">{rule.title}</span>
@@ -132,7 +121,7 @@ export const AboutLeagueView: React.FC = () => {
 
           <button
             onClick={() => openKreedaBoundaryModal()}
-            className="py-2.5 sm:py-3 px-4 sm:px-5 rounded-xl bg-gradient-to-r from-[#FF5500] to-[#FF661A] text-white font-bold text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-2 transition self-stretch sm:self-auto flex-shrink-0 shadow-orange-glow btn-tactile whitespace-nowrap"
+            className="py-2.5 sm:py-3 px-4 sm:px-5 rounded-none bg-gradient-to-r from-[#FF5500] to-[#FF661A] text-white font-bold text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-2 transition self-stretch sm:self-auto flex-shrink-0 shadow-orange-glow btn-tactile whitespace-nowrap"
           >
             <span>Read Architecture Boundary</span>
             <ExternalLink className="w-4 h-4 text-white" />
@@ -144,14 +133,14 @@ export const AboutLeagueView: React.FC = () => {
       <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 pb-4">
         <button
           onClick={() => setCurrentPage('register-player')}
-          className="w-full sm:w-auto py-3.5 px-6 sm:px-7 rounded-xl sm:rounded-2xl bg-gradient-to-r from-[#FF5500] to-[#FF661A] hover:brightness-110 text-white font-bebas text-base sm:text-lg tracking-wider uppercase font-black transition shadow-orange-glow btn-tactile text-center justify-center"
+          className="w-full sm:w-auto py-3.5 px-6 sm:px-7 rounded-none sm:rounded-none bg-gradient-to-r from-[#FF5500] to-[#FF661A] hover:brightness-110 text-white font-bebas text-base sm:text-lg tracking-wider uppercase font-black transition shadow-orange-glow btn-tactile text-center justify-center"
         >
           Enroll for Player Trials
         </button>
 
         <button
           onClick={() => setCurrentPage('zones')}
-          className="w-full sm:w-auto py-3.5 px-5 sm:px-6 rounded-xl sm:rounded-2xl bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/15 text-[var(--kreeda-text-primary)] font-bold text-xs sm:text-sm border border-black/10 dark:border-white/10 transition btn-tactile text-center justify-center"
+          className="w-full sm:w-auto py-3.5 px-5 sm:px-6 rounded-none sm:rounded-none bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/15 text-[var(--kreeda-text-primary)] font-bold text-xs sm:text-sm border border-black/10 dark:border-white/10 transition btn-tactile text-center justify-center"
         >
           Explore Catchment Map
         </button>

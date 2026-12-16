@@ -1,7 +1,7 @@
 import React from 'react';
 import { useApp } from '../../context/AppContext';
 import { PARTNERS_DATA } from '../../data/sponsorsData';
-import { Award, ChevronRight, Handshake } from 'lucide-react';
+import { Award, ChevronRight } from "lucide-react";
 
 export const SponsorsStrip: React.FC = () => {
   const { setCurrentPage, theme } = useApp();
@@ -36,7 +36,7 @@ export const SponsorsStrip: React.FC = () => {
               <div
                 key={partner.id}
                 onClick={() => setCurrentPage('sponsors')}
-                className="glass-card-interactive px-2.5 py-3.5 sm:px-3 sm:py-4 min-h-[150px] text-center flex flex-col items-center justify-between cursor-pointer group shadow-sm dark:shadow-tactile border border-black/10 dark:border-white/10 rounded-xl hover:border-[#FF5500]/50 transition-all duration-200"
+                className="glass-card-interactive px-2.5 py-3.5 sm:px-3 sm:py-4 min-h-[150px] text-center flex flex-col items-center justify-between cursor-pointer group shadow-sm dark:shadow-tactile border border-black/10 dark:border-white/10 rounded-none hover:border-[#FF5500]/50 transition-all duration-200"
               >
                 <div className="h-12 sm:h-14 flex items-center justify-center w-full px-1">
                   {partner.logoDarkUrl ? (

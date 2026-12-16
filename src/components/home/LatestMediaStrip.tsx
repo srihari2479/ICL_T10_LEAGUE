@@ -1,7 +1,7 @@
 import React from 'react';
 import { useApp } from '../../context/AppContext';
 import { NEWS_DATA } from '../../data/mediaData';
-import { Newspaper, ChevronRight, Clock, User } from 'lucide-react';
+import { Newspaper, ChevronRight, Clock } from "lucide-react";
 
 export const LatestMediaStrip: React.FC = () => {
   const { setCurrentPage } = useApp();
@@ -53,7 +53,7 @@ export const LatestMediaStrip: React.FC = () => {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent pointer-events-none" />
                 <div className="absolute top-3.5 left-3.5">
-                  <span className="px-2.5 py-1 rounded-full bg-white/95 dark:bg-black/85 backdrop-blur-md border border-[#FF5500]/40 text-[10px] font-bold tracking-widest uppercase text-[#FF5500] dark:text-[#FFCD80] shadow-md">
+                  <span className="px-2.5 py-1 rounded-none bg-white/95 dark:bg-black/85 backdrop-blur-md border border-[#FF5500]/40 text-[10px] font-bold tracking-widest uppercase text-[#FF5500] dark:text-[#FFCD80] shadow-md">
                     {article.category}
                   </span>
                 </div>

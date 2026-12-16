@@ -79,8 +79,8 @@ export const PrizePoolSection: React.FC = () => {
       className="py-12 sm:py-16 lg:py-20 w-full px-4 sm:px-8 lg:px-12 xl:px-16 border-b border-black/10 dark:border-white/10 bg-gradient-to-b from-[var(--kreeda-bg)] via-[var(--kreeda-surface)]/50 to-[var(--kreeda-bg)] relative overflow-hidden transition-colors duration-200"
     >
       {/* Background Ambient Lighting Halos (Hardware accelerated) */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[350px] sm:w-[650px] h-[250px] sm:h-[350px] bg-gradient-to-r from-amber-500/15 via-[#FF5500]/15 to-transparent blur-3xl pointer-events-none rounded-full transform-gpu" />
-      <div className="absolute -top-12 right-6 sm:right-10 w-64 sm:w-96 h-64 sm:h-96 bg-amber-500/10 blur-3xl pointer-events-none rounded-full transform-gpu" />
+      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[350px] sm:w-[650px] h-[250px] sm:h-[350px] bg-gradient-to-r from-amber-500/15 via-[#FF5500]/15 to-transparent blur-3xl pointer-events-none rounded-none transform-gpu" />
+      <div className="absolute -top-12 right-6 sm:right-10 w-64 sm:w-96 h-64 sm:h-96 bg-amber-500/10 blur-3xl pointer-events-none rounded-none transform-gpu" />
 
       <div className="w-full max-w-7xl mx-auto space-y-8 sm:space-y-12 relative z-10">
         
@@ -88,7 +88,7 @@ export const PrizePoolSection: React.FC = () => {
         <div className="text-center max-w-3xl mx-auto space-y-3 sm:space-y-4">
           
           {/* Eyebrow Pill */}
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/15 border border-amber-500/35 text-amber-600 dark:text-amber-400 shadow-sm backdrop-blur-md">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-none bg-amber-500/15 border border-amber-500/35 text-amber-600 dark:text-amber-400 shadow-sm backdrop-blur-md">
             <Sparkles className="w-3.5 h-3.5 text-[#F59E0B] animate-pulse flex-shrink-0" />
             <span className="text-[10px] sm:text-xs font-black uppercase tracking-widest">
               HISTORIC REGIONAL CRICKETING PURSE
@@ -118,7 +118,7 @@ export const PrizePoolSection: React.FC = () => {
             return (
               <div
                 key={prize.id}
-                className={`glass-card p-5 sm:p-6 rounded-2xl sm:rounded-3xl border-2 ${prize.cardBorder} flex flex-col justify-between transition-all duration-300 relative group overflow-hidden shadow-sm dark:shadow-tactile hover:-translate-y-1`}
+                className={`glass-card p-5 sm:p-6 rounded-none sm:rounded-none border-2 ${prize.cardBorder} flex flex-col justify-between transition-all duration-300 relative group overflow-hidden shadow-sm dark:shadow-tactile hover:-translate-y-1`}
                 style={{
                   boxShadow: prize.isHero 
                     ? `0 10px 30px -10px ${prize.glowColor}` 
@@ -130,7 +130,7 @@ export const PrizePoolSection: React.FC = () => {
 
                 {/* Subtle Card Background Accent Glow */}
                 <div 
-                  className="absolute -top-16 -right-16 w-36 h-36 rounded-full blur-2xl pointer-events-none opacity-30 group-hover:opacity-70 transition-opacity duration-300"
+                  className="absolute -top-16 -right-16 w-36 h-36 rounded-none blur-2xl pointer-events-none opacity-30 group-hover:opacity-70 transition-opacity duration-300"
                   style={{ backgroundColor: prize.glowColor }}
                 />
 
@@ -138,11 +138,11 @@ export const PrizePoolSection: React.FC = () => {
                   
                   {/* Card Header: Icon + Category Badge */}
                   <div className="flex items-center justify-between gap-2">
-                    <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 flex items-center justify-center flex-shrink-0 shadow-inner group-hover:scale-105 transition-transform duration-200">
+                    <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-none sm:rounded-none bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 flex items-center justify-center flex-shrink-0 shadow-inner group-hover:scale-105 transition-transform duration-200">
                       <Icon className="w-5 h-5 sm:w-6 sm:h-6 text-[var(--kreeda-text-primary)]" />
                     </div>
 
-                    <span className={`text-[10px] sm:text-[10.5px] font-black tracking-wider uppercase px-2.5 py-1 rounded-full border ${prize.badgeBg} truncate`}>
+                    <span className={`text-[10px] sm:text-[10.5px] font-black tracking-wider uppercase px-2.5 py-1 rounded-none border ${prize.badgeBg} truncate`}>
                       {prize.badge}
                     </span>
                   </div>
@@ -195,7 +195,7 @@ export const PrizePoolSection: React.FC = () => {
         </div>
 
         {/* Visual Allocation Bar (Pro Sports Graphic) */}
-        <div className="glass-card p-4 sm:p-6 rounded-2xl sm:rounded-3xl border border-black/10 dark:border-white/10 shadow-sm dark:shadow-tactile space-y-3">
+        <div className="glass-card p-4 sm:p-6 rounded-none sm:rounded-none border border-black/10 dark:border-white/10 shadow-sm dark:shadow-tactile space-y-3">
           
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-2 text-xs">
             <div className="flex items-center gap-2">
@@ -210,7 +210,7 @@ export const PrizePoolSection: React.FC = () => {
           </div>
 
           {/* Allocation Progress Meter */}
-          <div className="w-full h-3 sm:h-3.5 rounded-full overflow-hidden bg-black/10 dark:bg-white/10 flex p-0.5 gap-0.5 shadow-inner">
+          <div className="w-full h-3 sm:h-3.5 rounded-none overflow-hidden bg-black/10 dark:bg-white/10 flex p-0.5 gap-0.5 shadow-inner">
             <div 
               style={{ width: '50%' }} 
               className="h-full rounded-l-full bg-gradient-to-r from-amber-400 to-yellow-500 transition-all duration-300" 
@@ -236,19 +236,19 @@ export const PrizePoolSection: React.FC = () => {
           {/* Labels under the bar */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1 text-[10.5px] sm:text-[11px] font-semibold text-[var(--kreeda-text-secondary)]">
             <div className="flex items-center gap-1.5">
-              <span className="w-2.5 h-2.5 rounded-full bg-amber-400 flex-shrink-0" />
+              <span className="w-2.5 h-2.5 rounded-none bg-amber-400 flex-shrink-0" />
               <span>Winners: <strong>₹50L</strong> (50%)</span>
             </div>
             <div className="flex items-center gap-1.5">
-              <span className="w-2.5 h-2.5 rounded-full bg-slate-300 flex-shrink-0" />
+              <span className="w-2.5 h-2.5 rounded-none bg-slate-300 flex-shrink-0" />
               <span>Runners: <strong>₹25L</strong> (25%)</span>
             </div>
             <div className="flex items-center gap-1.5">
-              <span className="w-2.5 h-2.5 rounded-full bg-[#FF5500] flex-shrink-0" />
+              <span className="w-2.5 h-2.5 rounded-none bg-[#FF5500] flex-shrink-0" />
               <span>Matches: <strong>₹15L</strong> (15%)</span>
             </div>
             <div className="flex items-center gap-1.5">
-              <span className="w-2.5 h-2.5 rounded-full bg-purple-400 flex-shrink-0" />
+              <span className="w-2.5 h-2.5 rounded-none bg-purple-400 flex-shrink-0" />
               <span>MVP: <strong>₹10L</strong> (10%)</span>
             </div>
           </div>

@@ -3,7 +3,7 @@ import { useApp } from '../../context/AppContext';
 import { FIXTURES_DATA, STAND_CATEGORIES } from '../../data/fixturesData';
 import { FRANCHISES_DATA } from '../../data/franchisesData';
 import { TicketBooking } from '../../types';
-import confetti from 'canvas-confetti';
+import { triggerCelebration } from '../../utils/celebrate';
 import { CheckCircle2, Printer } from 'lucide-react';
 
 export const TicketBookingWizard: React.FC = () => {
@@ -25,7 +25,7 @@ export const TicketBookingWizard: React.FC = () => {
 
   const [fanName, setFanName] = useState('');
   const [fanMobile, setFanMobile] = useState('');
-  const [fanEmail, setFanEmail] = useState('');
+  const [fanEmail, _setFanEmail] = useState('');
 
   const currentMatch = FIXTURES_DATA.find((m) => m.id === activeMatchId) || openMatches[0] || FIXTURES_DATA[1];
   const team1 = FRANCHISES_DATA.find((f) => f.id === currentMatch.team1Id);
@@ -72,10 +72,7 @@ export const TicketBookingWizard: React.FC = () => {
     };
 
     addTicketBooking(newBooking);
-
-    try {
-      confetti({ particleCount: 90, spread: 75, origin: { y: 0.6 } });
-    } catch (e) {}
+    triggerCelebration(90, 75);
   };
 
   // If booking confirmed, render official E-Ticket
@@ -85,7 +82,7 @@ export const TicketBookingWizard: React.FC = () => {
         <div className="glass-card p-6 sm:p-10 border-2 border-black/10 dark:border-white/10 relative overflow-hidden space-y-6 shadow-xl">
           
           <div className="text-center space-y-1.5">
-            <div className="w-14 h-14 rounded-2xl bg-emerald-500/15 text-emerald-500 flex items-center justify-center mx-auto mb-2 border border-emerald-500/30">
+            <div className="w-14 h-14 rounded-none bg-emerald-500/15 text-emerald-500 flex items-center justify-center mx-auto mb-2 border border-emerald-500/30">
               <CheckCircle2 className="w-7 h-7" />
             </div>
             <h2 className="text-2xl sm:text-3xl font-bebas text-[var(--kreeda-text-primary)] tracking-wide">
@@ -97,7 +94,7 @@ export const TicketBookingWizard: React.FC = () => {
           </div>
 
           {/* E-Ticket Card Layout */}
-          <div className="bg-[var(--kreeda-surface)] border-2 border-black/10 dark:border-white/15 rounded-3xl p-6 relative overflow-hidden space-y-5 shadow-lg">
+          <div className="bg-[var(--kreeda-surface)] border-2 border-black/10 dark:border-white/15 rounded-none p-6 relative overflow-hidden space-y-5 shadow-lg">
             
             <div className="flex items-center justify-between pb-4 border-b border-black/10 dark:border-white/10">
               <div>
@@ -108,7 +105,7 @@ export const TicketBookingWizard: React.FC = () => {
                   {latestConfirmedBooking.team1Short} vs {latestConfirmedBooking.team2Short}
                 </div>
               </div>
-              <span className="px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-600 dark:text-emerald-400 text-xs font-black uppercase font-bebas tracking-wider">
+              <span className="px-3 py-1 rounded-none bg-emerald-500/15 border border-emerald-500/30 text-emerald-600 dark:text-emerald-400 text-xs font-black uppercase font-bebas tracking-wider">
                 {latestConfirmedBooking.status}
               </span>
             </div>
@@ -143,7 +140,7 @@ export const TicketBookingWizard: React.FC = () => {
 
             {/* QR Code Container */}
             <div className="pt-4 border-t border-dashed border-black/10 dark:border-white/15 flex flex-col items-center justify-center space-y-3">
-              <div className="p-4 bg-white rounded-2xl shadow-md border border-black/10">
+              <div className="p-4 bg-white rounded-none shadow-md border border-black/10">
                 <svg className="w-32 h-32 text-black" viewBox="0 0 100 100" fill="currentColor">
                   <rect x="5" y="5" width="28" height="28" fill="none" stroke="currentColor" strokeWidth="4" />
                   <rect x="11" y="11" width="16" height="16" />
@@ -181,7 +178,7 @@ export const TicketBookingWizard: React.FC = () => {
           <div className="flex flex-col sm:flex-row gap-3 pt-2">
             <button
               onClick={() => window.print()}
-              className="flex-1 py-3 px-5 rounded-2xl bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/15 text-[var(--kreeda-text-primary)] font-bold text-xs sm:text-sm flex items-center justify-center gap-2 border border-black/10 dark:border-white/15 transition btn-tactile"
+              className="flex-1 py-3 px-5 rounded-none bg-black/5 dark:bg-white/10 hover:bg-black/10 dark:hover:bg-white/15 text-[var(--kreeda-text-primary)] font-bold text-xs sm:text-sm flex items-center justify-center gap-2 border border-black/10 dark:border-white/15 transition btn-tactile"
             >
               <Printer className="w-4 h-4 text-[#FF5500]" />
               <span>Print / Save E-Ticket</span>
@@ -189,7 +186,7 @@ export const TicketBookingWizard: React.FC = () => {
 
             <button
               onClick={() => setLatestConfirmedBooking(null)}
-              className="py-3 px-6 rounded-2xl bg-gradient-to-r from-[#FF5500] to-[#FF661A] text-white font-bebas text-base uppercase tracking-wider font-black transition btn-tactile shadow-orange-glow"
+              className="py-3 px-6 rounded-none bg-gradient-to-r from-[#FF5500] to-[#FF661A] text-white font-bebas text-base uppercase tracking-wider font-black transition btn-tactile shadow-orange-glow"
             >
               Book Another Match
             </button>
@@ -243,7 +240,7 @@ export const TicketBookingWizard: React.FC = () => {
                   <div
                     key={match.id}
                     onClick={() => setActiveMatchId(match.id)}
-                    className={`p-3.5 sm:p-4 rounded-xl border-2 cursor-pointer flex items-center justify-between gap-4 transition-all duration-200 ${
+                    className={`p-3.5 sm:p-4 rounded-none border-2 cursor-pointer flex items-center justify-between gap-4 transition-all duration-200 ${
                       isSelected
                         ? 'bg-[#FF5500]/10 border-[#FF5500] ring-2 ring-[#FF5500]/20 shadow-sm'
                         : 'bg-black/[0.02] dark:bg-white/[0.02] border-black/10 dark:border-white/10 hover:border-[#FF5500]/40'
@@ -251,7 +248,7 @@ export const TicketBookingWizard: React.FC = () => {
                   >
                     <div className="flex items-center gap-3 min-w-0">
                       {/* Match Badge */}
-                      <div className={`w-9 h-9 rounded-lg flex items-center justify-center font-bold text-xs uppercase flex-shrink-0 ${
+                      <div className={`w-9 h-9 rounded-none flex items-center justify-center font-bold text-xs uppercase flex-shrink-0 ${
                         isSelected 
                           ? 'bg-[#FF5500] text-white' 
                           : 'bg-black/5 dark:bg-white/5 text-[var(--kreeda-text-secondary)] border border-black/10 dark:border-white/10'
@@ -299,7 +296,7 @@ export const TicketBookingWizard: React.FC = () => {
                   <div
                     key={stand.id}
                     onClick={() => setSelectedStandId(stand.id)}
-                    className={`p-4 rounded-xl border-2 cursor-pointer flex flex-col justify-between transition-all duration-200 ${
+                    className={`p-4 rounded-none border-2 cursor-pointer flex flex-col justify-between transition-all duration-200 ${
                       isSelected
                         ? 'bg-[#FF5500]/10 border-[#FF5500] ring-2 ring-[#FF5500]/20 shadow-sm'
                         : 'bg-black/[0.02] dark:bg-white/[0.02] border-black/10 dark:border-white/10 hover:border-[#FF5500]/40'
@@ -348,7 +345,7 @@ export const TicketBookingWizard: React.FC = () => {
                   key={num}
                   type="button"
                   onClick={() => setQuantity(num)}
-                  className={`h-10 sm:w-10 sm:h-10 rounded-xl font-bold text-sm transition border btn-tactile flex items-center justify-center ${
+                  className={`h-10 sm:w-10 sm:h-10 rounded-none font-bold text-sm transition border btn-tactile flex items-center justify-center ${
                     quantity === num
                       ? 'bg-gradient-to-r from-[#FF5500] to-[#FF661A] text-white border-transparent shadow-orange-glow font-black'
                       : 'bg-black/5 dark:bg-white/5 border-black/10 dark:border-white/10 text-[var(--kreeda-text-primary)] hover:bg-black/10'
@@ -420,7 +417,7 @@ export const TicketBookingWizard: React.FC = () => {
                   value={fanName}
                   onChange={(e) => setFanName(e.target.value)}
                   placeholder="e.g. Anand Varma"
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-[var(--kreeda-surface-elevated)] border border-black/10 dark:border-white/10 text-[var(--kreeda-text-primary)] placeholder-[var(--kreeda-text-muted)] text-xs sm:text-sm focus:outline-none focus:border-[#FF5500]"
+                  className="w-full px-3.5 py-2.5 rounded-none bg-[var(--kreeda-surface-elevated)] border border-black/10 dark:border-white/10 text-[var(--kreeda-text-primary)] placeholder-[var(--kreeda-text-muted)] text-xs sm:text-sm focus:outline-none focus:border-[#FF5500]"
                   required
                 />
               </div>
@@ -434,14 +431,14 @@ export const TicketBookingWizard: React.FC = () => {
                   value={fanMobile}
                   onChange={(e) => setFanMobile(e.target.value)}
                   placeholder="98490 12345"
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-[var(--kreeda-surface-elevated)] border border-black/10 dark:border-white/10 text-[var(--kreeda-text-primary)] placeholder-[var(--kreeda-text-muted)] text-xs sm:text-sm focus:outline-none focus:border-[#FF5500]"
+                  className="w-full px-3.5 py-2.5 rounded-none bg-[var(--kreeda-surface-elevated)] border border-black/10 dark:border-white/10 text-[var(--kreeda-text-primary)] placeholder-[var(--kreeda-text-muted)] text-xs sm:text-sm focus:outline-none focus:border-[#FF5500]"
                   required
                 />
               </div>
 
               <button
                 type="submit"
-                className="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-[#FF5500] to-[#FF661A] hover:brightness-110 text-white font-black text-xs sm:text-sm uppercase tracking-wider shadow-orange-glow transition btn-tactile text-center"
+                className="w-full py-3 px-4 rounded-none bg-gradient-to-r from-[#FF5500] to-[#FF661A] hover:brightness-110 text-white font-black text-xs sm:text-sm uppercase tracking-wider shadow-orange-glow transition btn-tactile text-center"
               >
                 Confirm Booking &amp; Get E-Ticket
               </button>
