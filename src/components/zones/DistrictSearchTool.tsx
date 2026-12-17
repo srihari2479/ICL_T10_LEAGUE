@@ -133,8 +133,8 @@ export const DistrictSearchTool: React.FC = () => {
                   </div>
 
                   <div className="flex items-center justify-between gap-2 text-[11px] xs:text-xs">
-                    <span className="text-[var(--kreeda-text-secondary)] font-semibold flex-shrink-0">Selection Hub:</span>
-                    <span className="text-[#FF5500] dark:text-[#F59E0B] font-black flex items-center justify-end gap-1 text-right flex-shrink-0">
+                    <span className="text-[var(--kreeda-text-secondary)] font-semibold flex-shrink-0 whitespace-nowrap">Selection Hub:</span>
+                    <span className="text-[#FF5500] dark:text-[#F59E0B] font-black flex items-center justify-end gap-1 text-right min-w-0 break-words">
                       <MapPin className="w-3.5 h-3.5 text-[#FF5500]" />
                       {item.hub}
                     </span>
