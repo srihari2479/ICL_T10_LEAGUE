@@ -52,12 +52,12 @@ export const FixturesView: React.FC = () => {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 rounded-none bg-[var(--kreeda-surface)] border border-black/10 dark:border-white/10 shadow-sm">
         
         {/* Stage Filter Pills */}
-        <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+        <div className="flex flex-wrap items-center gap-1.5">
           {['ALL', 'League Match', 'Semi-Final', 'Grand Finale'].map((stage) => (
             <button
               key={stage}
               onClick={() => setSelectedStage(stage)}
-              className={`px-3 sm:px-4 py-1.5 rounded-none text-xs sm:text-sm font-bold whitespace-nowrap transition btn-tactile ${
+              className={`px-3 sm:px-4 py-2 rounded-none text-xs sm:text-sm font-bold whitespace-nowrap transition btn-tactile ${
                 selectedStage === stage
                   ? 'bg-gradient-to-r from-[#FF5500] to-[#FF661A] text-white font-black shadow-orange-glow'
                   : 'text-[var(--kreeda-text-secondary)] hover:text-[var(--kreeda-text-primary)] hover:bg-black/5 dark:hover:bg-white/5'
@@ -153,12 +153,12 @@ export const FixturesView: React.FC = () => {
                         <div className="font-bebas text-sm xs:text-base sm:text-xl tracking-wider text-[#FF5500] leading-none whitespace-nowrap">
                           {match.team1Score.split(' ')[0]} <span className="text-[var(--kreeda-text-muted)] text-[10px] xs:text-xs font-sans font-normal">vs</span> {match.team2Score.split(' ')[0]}
                         </div>
-                        <div className="text-[9px] xs:text-[10px] text-[var(--kreeda-text-muted)] font-mono">
+                        <div className="text-[10px] text-[var(--kreeda-text-muted)] font-mono">
                           {match.team1Score.split(' ')[1] || ''} • {match.team2Score.split(' ')[1] || ''}
                         </div>
                       </div>
                     ) : (
-                      <span className="w-6 h-6 xs:w-7 xs:h-7 rounded-none bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 flex items-center justify-center text-[9px] xs:text-[10px] font-black text-[#FF5500] shadow-sm">
+                      <span className="w-6 h-6 xs:w-7 xs:h-7 rounded-none bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 flex items-center justify-center text-[10px] font-black text-[#FF5500] shadow-sm">
                         VS
                       </span>
                     )}

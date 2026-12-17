@@ -50,7 +50,7 @@ export const HeroSection: React.FC = () => {
               SEASON 1 LAUNCH
             </span>
             <span className="text-white/40">•</span>
-            <span className="text-slate-200 font-bold text-[9px] xs:text-[10px] sm:text-xs uppercase tracking-wider whitespace-nowrap truncate">
+            <span className="text-slate-200 font-bold text-[10px] sm:text-xs uppercase tracking-wider whitespace-nowrap truncate">
               Andhra Pradesh &amp; Telangana
             </span>
           </div>
@@ -188,19 +188,19 @@ export const HeroSection: React.FC = () => {
               <div className="grid grid-cols-4 gap-1.5 sm:gap-2 text-center">
                 <div className="py-1 px-1.5 sm:py-1.5 sm:px-2 rounded-none bg-white/10 border border-white/15 backdrop-blur-sm">
                   <div className="font-bebas text-lg sm:text-2xl text-[#FF5500] leading-none">{timeLeft.days}</div>
-                  <span className="text-[8px] sm:text-[9px] uppercase font-bold text-slate-300 tracking-wider">Days</span>
+                  <span className="text-[10px] uppercase font-bold text-slate-300 tracking-wider">Days</span>
                 </div>
                 <div className="py-1 px-1.5 sm:py-1.5 sm:px-2 rounded-none bg-white/10 border border-white/15 backdrop-blur-sm">
                   <div className="font-bebas text-lg sm:text-2xl text-white leading-none">{timeLeft.hours}</div>
-                  <span className="text-[8px] sm:text-[9px] uppercase font-bold text-slate-300 tracking-wider">Hours</span>
+                  <span className="text-[10px] uppercase font-bold text-slate-300 tracking-wider">Hours</span>
                 </div>
                 <div className="py-1 px-1.5 sm:py-1.5 sm:px-2 rounded-none bg-white/10 border border-white/15 backdrop-blur-sm">
                   <div className="font-bebas text-lg sm:text-2xl text-white leading-none">{timeLeft.minutes}</div>
-                  <span className="text-[8px] sm:text-[9px] uppercase font-bold text-slate-300 tracking-wider">Mins</span>
+                  <span className="text-[10px] uppercase font-bold text-slate-300 tracking-wider">Mins</span>
                 </div>
                 <div className="py-1 px-1.5 sm:py-1.5 sm:px-2 rounded-none bg-white/10 border border-white/15 backdrop-blur-sm">
                   <div className="font-bebas text-lg sm:text-2xl text-amber-400 leading-none">{timeLeft.seconds}</div>
-                  <span className="text-[8px] sm:text-[9px] uppercase font-bold text-slate-300 tracking-wider">Secs</span>
+                  <span className="text-[10px] uppercase font-bold text-slate-300 tracking-wider">Secs</span>
                 </div>
               </div>
 

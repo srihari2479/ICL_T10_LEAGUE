@@ -104,12 +104,12 @@ export const UpcomingFixturesStrip: React.FC = () => {
                           <div className="font-bebas text-sm xs:text-base sm:text-xl tracking-wider text-[#FF5500] leading-none whitespace-nowrap">
                             {match.team1Score.split(' ')[0]} <span className="text-[var(--kreeda-text-muted)] text-[10px] xs:text-xs font-sans font-normal">vs</span> {match.team2Score.split(' ')[0]}
                           </div>
-                          <div className="text-[9px] xs:text-[10px] text-[var(--kreeda-text-muted)] font-mono">
+                          <div className="text-[10px] text-[var(--kreeda-text-muted)] font-mono">
                             {match.team1Score.split(' ')[1] || ''} • {match.team2Score.split(' ')[1] || ''}
                           </div>
                         </div>
                       ) : (
-                        <span className="w-6 h-6 xs:w-7 xs:h-7 rounded-none bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 flex items-center justify-center text-[9px] xs:text-[10px] font-black text-[#FF5500] shadow-sm">
+                        <span className="w-6 h-6 xs:w-7 xs:h-7 rounded-none bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 flex items-center justify-center text-[10px] font-black text-[#FF5500] shadow-sm">
                           VS
                         </span>
                       )}
