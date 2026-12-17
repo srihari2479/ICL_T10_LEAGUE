@@ -33,12 +33,19 @@ export const AboutLeagueView: React.FC = () => {
         </div>
 
         <div className="lg:col-span-4 flex justify-center">
-          <div className="w-64 h-64 rounded-none overflow-hidden border-2 border-black/10 dark:border-white/15 shadow-sm dark:shadow-orange-glow bg-[var(--kreeda-surface-elevated)] p-4 flex items-center justify-center relative group">
-            <img 
-              src="/assets/icl/banners/trophy-about-page.webp" 
-              alt="ICL T10 Official Championship Silverware" 
-              className="h-full object-contain filter drop-shadow-2xl group-hover:scale-105 transition-transform duration-300"
-            />
+          <div className="keep-dark relative w-72 sm:w-80 flex flex-col items-center group">
+            <div aria-hidden="true" className="absolute -inset-6 bg-[radial-gradient(circle_at_center,rgba(245,158,11,0.38)_0%,rgba(255,85,0,0.16)_45%,transparent_72%)] blur-xl animate-pulse-subtle pointer-events-none" />
+            <div className="relative w-full overflow-hidden rounded-none border-2 border-[#F59E0B]/60 bg-gradient-to-b from-[#1A243D] via-[#0A0F1D] to-[#0A0F1D] shadow-orange-glow px-4 pt-6 pb-4 flex flex-col items-center">
+              <img
+                src="/assets/icl/banners/trophy-about-page.webp"
+                alt="ICL T10 Official Championship Silverware"
+                className="h-60 sm:h-64 object-contain drop-shadow-[0_18px_30px_rgba(245,158,11,0.45)] group-hover:scale-105 transition-transform duration-500"
+              />
+              <div className="mt-3 w-full text-center border-t border-white/15 pt-3">
+                <div className="font-bebas text-xl tracking-widest text-[#FBBF24] keep-color">ICL WINGED GOLD TROPHY</div>
+                <div className="text-[11px] font-bold uppercase tracking-widest text-slate-200">₹1 Crore Prize Pool · Season 1</div>
+              </div>
+            </div>
           </div>
         </div>
       </div>

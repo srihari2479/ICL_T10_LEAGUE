@@ -53,7 +53,7 @@ export const SponsorsView: React.FC = () => {
       {PARTNERS_DATA.filter((p) => p.tier === 'Title Partner').map((titlePartner) => (
         <div 
           key={titlePartner.id}
-          className="glass-card p-8 sm:p-10 border-2 border-black/10 dark:border-white/10 relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-8 shadow-xl"
+          className="glass-card p-8 sm:p-10 border-2 border-[#FF5500]/40 relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-8 shadow-xl bg-[radial-gradient(ellipse_at_top_right,rgba(255,85,0,0.14),transparent_60%)]"
         >
           <div className="space-y-3 text-center md:text-left">
             <span className="px-4 py-1.5 rounded-none bg-[#FF5500]/15 border border-[#FF5500]/30 text-[#FF5500] font-bebas text-base uppercase tracking-widest inline-block font-bold">
@@ -72,7 +72,7 @@ export const SponsorsView: React.FC = () => {
               <img 
                 src={theme === 'dark' ? titlePartner.logoDarkUrl : (titlePartner.logoUrl || titlePartner.logoDarkUrl)} 
                 alt={titlePartner.name} 
-                className="h-14 sm:h-16 w-auto max-w-[240px] object-contain drop-shadow-md" 
+                className="h-16 sm:h-20 w-auto max-w-[300px] object-contain drop-shadow-md" 
               />
             ) : (
               <span className="text-4xl sm:text-5xl">{titlePartner.logo}</span>
@@ -101,16 +101,16 @@ export const SponsorsView: React.FC = () => {
             return (
               <div
                 key={partner.id}
-                className="glass-card-interactive p-6 flex flex-col justify-between space-y-4 border-2 border-black/10 dark:border-white/10 transition-all duration-200 shadow-sm dark:shadow-tactile"
+                className="glass-card-interactive p-6 flex flex-col justify-between space-y-4 border-2 border-black/10 dark:border-white/10 border-t-4 border-t-[#FF5500] transition-all duration-200 shadow-md hover:shadow-orange-glow"
               >
                 <div className="space-y-3">
                   <div className="flex items-start justify-between gap-3">
                     {partner.logoDarkUrl ? (
-                      <div className="h-12 flex items-center">
+                      <div className="h-16 flex items-center">
                         <img 
                           src={theme === 'dark' ? partner.logoDarkUrl : (partner.logoUrl || partner.logoDarkUrl)} 
                           alt={partner.name} 
-                          className="h-10 max-h-10 max-w-[170px] w-auto object-contain drop-shadow-sm" 
+                          className="h-12 max-h-12 max-w-[190px] w-auto object-contain drop-shadow-sm" 
                         />
                       </div>
                     ) : (
@@ -169,7 +169,7 @@ export const SponsorsView: React.FC = () => {
               </p>
             </div>
             <div className="hidden lg:flex justify-end">
-              <img src="/assets/icl/branding/icl-t10-logo-color-dark.png" alt="ICL T10" className="h-40 w-auto object-contain" />
+              <img src="/assets/icl/branding/icl-t10-logo-color-dark.png" alt="ICL T10" className="h-28 w-auto object-contain" />
             </div>
           </div>
         </div>
