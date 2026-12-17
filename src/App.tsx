@@ -30,6 +30,7 @@ import { MediaCentreView } from './components/media/MediaCentreView';
 import { SponsorsView } from './components/sponsors/SponsorsView';
 import { HelpdeskView } from './components/help/HelpdeskView';
 import { AdminDashboard } from './components/admin/AdminDashboard';
+import { LegalView } from './components/legal/LegalView';
 
 const HomePage: React.FC = () => (
   <>
@@ -71,6 +72,7 @@ const MainContent: React.FC = () => {
         <Route path="/partners" element={<Navigate to="/sponsors" replace />} />
         <Route path="/help" element={<HelpdeskView />} />
         <Route path="/contact" element={<Navigate to="/help" replace />} />
+        <Route path="/legal/:slug" element={<LegalView />} />
         <Route path="/admin" element={<AdminDashboard />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>

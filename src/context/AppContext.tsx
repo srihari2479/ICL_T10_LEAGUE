@@ -27,7 +27,8 @@ export type NavigationPage =
   | 'media'
   | 'sponsors'
   | 'help'
-  | 'admin';
+  | 'admin'
+  | 'legal';
 
 export const ROUTE_MAP: Record<string, NavigationPage> = {
   '/': 'home',
@@ -69,6 +70,7 @@ export const PAGE_TO_ROUTE: Record<NavigationPage, string> = {
   'sponsors': '/sponsors',
   'help': '/help',
   'admin': '/admin',
+  'legal': '/legal/privacy',
 };
 
 export type AdminRole = 'SUPER_ADMIN' | 'FRANCHISE_MANAGER' | 'VERIFICATION_OFFICER';
@@ -140,7 +142,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const navigate = useNavigate();
 
   // Active page automatically derived from the browser URL path
-  const currentPage: NavigationPage = ROUTE_MAP[location.pathname.toLowerCase()] || 'home';
+  const currentPage: NavigationPage = location.pathname.toLowerCase().startsWith('/legal/')
+    ? 'legal'
+    : ROUTE_MAP[location.pathname.toLowerCase()] || 'home';
 
   const setCurrentPage = (page: NavigationPage) => {
     const targetRoute = PAGE_TO_ROUTE[page] || '/';

@@ -1,10 +1,12 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { useApp } from '../../context/AppContext';
 import { FRANCHISES_DATA } from '../../data/franchisesData';
 import { Shield, ExternalLink, Mail, MapPin } from 'lucide-react';
 
 export const Footer: React.FC = () => {
+  const { pathname } = useLocation();
+  const showClosingCta = !['/register-player', '/register', '/register-influencer', '/creators', '/tickets', '/box-office', '/tracker', '/track', '/admin'].includes(pathname.toLowerCase());
   const { theme, setCurrentPage, setSelectedFranchise, openKreedaBoundaryModal } = useApp();
   const iclFooterLogo =
     theme === 'light'
@@ -22,6 +24,34 @@ export const Footer: React.FC = () => {
   return (
     <footer className="w-full bg-white dark:bg-[#0A1128] border-t border-black/10 dark:border-white/10 text-slate-700 dark:text-slate-300 text-sm mt-auto shadow-2xl relative z-10 transition-colors duration-200">
       
+      {/* Closing CTA band (hidden on task pages so forms stay focused) */}
+      {showClosingCta && (
+      <div
+        className="keep-dark relative overflow-hidden bg-[#0A0F1D] text-white border-b border-white/10"
+        style={{ backgroundImage: "url('/assets/icl/banners/closing-cta-bg.webp')", backgroundSize: 'cover', backgroundPosition: 'center' }}
+      >
+        <div className="absolute inset-0 bg-[#0A0F1D]/55" />
+        <div className="relative px-4 sm:px-8 lg:px-12 xl:px-16 py-8 sm:py-10 flex flex-col md:flex-row items-center justify-between gap-5 text-center md:text-left">
+          <div>
+            <div className="text-white font-bebas text-2xl sm:text-4xl tracking-wide">
+              LET&apos;S BUILD <span className="text-[#FF5500]">ICL T10</span> TOGETHER
+            </div>
+            <p className="text-xs sm:text-sm text-slate-200 mt-1 max-w-xl">
+              Trial for a franchise jersey, partner with a city club, or book your stadium night. Season 1 starts here.
+            </p>
+          </div>
+          <div className="flex flex-col xs:flex-row gap-3 w-full md:w-auto">
+            <Link to="/register-player" className="px-5 py-3 bg-[#FF5500] hover:bg-[#FF661A] text-white font-bebas tracking-wider text-base text-center transition">
+              Register for Trials
+            </Link>
+            <Link to="/sponsors" className="px-5 py-3 border border-white/40 hover:border-[#FF5500] hover:text-[#FF5500] font-bebas tracking-wider text-base text-center transition">
+              Partner With Us
+            </Link>
+          </div>
+        </div>
+      </div>
+      )}
+
       {/* Top Banner: Responsible Tournament & Kreeda Boundary */}
       <div className="footer-top-banner border-b border-black/10 dark:border-white/10 bg-[#F8F9FC] dark:bg-[#070D1F] py-3.5 sm:py-5 px-2.5 xs:px-4 sm:px-8 lg:px-12 xl:px-16 transition-colors duration-200">
         <div className="w-full flex flex-col md:flex-row items-center justify-between gap-3 sm:gap-4 text-center md:text-left">
@@ -172,6 +202,12 @@ export const Footer: React.FC = () => {
           <div>
             &copy; 2026 ICL T10 Official Digital Platform. All rights reserved.
           </div>
+          <nav aria-label="Legal" className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
+            <Link to="/legal/privacy" className="hover:text-[#FF5500] transition">Privacy</Link>
+            <Link to="/legal/cookies" className="hover:text-[#FF5500] transition">Cookies</Link>
+            <Link to="/legal/disclaimer" className="hover:text-[#FF5500] transition">Disclaimer</Link>
+            <Link to="/legal/refunds" className="hover:text-[#FF5500] transition">Refunds</Link>
+          </nav>
           <div className="flex items-center gap-2">
             <span>Powered by Kreeda Match Technologies</span>
             <span className="text-[#FF5500] font-black">#ICLT10</span>
