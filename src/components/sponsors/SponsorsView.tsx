@@ -149,6 +149,46 @@ export const SponsorsView: React.FC = () => {
         </div>
       </div>
 
+      {/* Sponsorship Tiers */}
+      <section className="space-y-5" aria-labelledby="sponsor-tiers-heading">
+        <div className="keep-dark relative overflow-hidden border border-black/10 dark:border-white/10 bg-[#0A0F1D]">
+          <img
+            src="/assets/icl/banners/league-sponsorship-bg.webp"
+            alt=""
+            aria-hidden="true"
+            className="absolute inset-0 w-full h-full object-cover opacity-60"
+          />
+          <div className="relative grid grid-cols-1 lg:grid-cols-2 items-center gap-6 p-5 sm:p-8">
+            <div className="space-y-3 text-white">
+              <div className="text-xs font-bold uppercase tracking-widest text-[#FF5500]">Season 1 Sponsorship</div>
+              <h2 id="sponsor-tiers-heading" className="font-bebas text-3xl sm:text-5xl tracking-wide leading-none">
+                FOUR TIERS. ONE <span className="text-[#FF5500]">LEAGUE</span> STAGE.
+              </h2>
+              <p className="text-sm text-slate-200 max-w-lg leading-relaxed">
+                From title rights to category partnerships, every tier places your brand on jerseys, stadium boards and broadcast graphics across Andhra Pradesh and Telangana.
+              </p>
+            </div>
+            <div className="hidden lg:flex justify-end">
+              <img src="/assets/icl/branding/icl-t10-logo-color-dark.png" alt="ICL T10" className="h-40 w-auto object-contain" />
+            </div>
+          </div>
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {[
+            ['Title Sponsor', 'Naming rights, chest jersey placement and the lead position on every broadcast graphic.'],
+            ['Powered By & Presenting', 'Presenting rights on key properties plus stadium LED and sightscreen inventory.'],
+            ['Associate Sponsor', 'Sleeve and back-of-shirt branding with matchday activation rights.'],
+            ['Category & Media Partners', 'Exclusive category presence and co-branded content across league channels.'],
+          ].map(([t, d], i) => (
+            <div key={t} className="border border-black/10 dark:border-white/10 bg-[var(--kreeda-surface)] p-4 border-t-4 border-t-[#FF5500]">
+              <div className="font-bebas text-3xl text-[#FF5500] leading-none">0{i + 1}</div>
+              <div className="font-bebas text-xl tracking-wide text-[var(--kreeda-text-primary)] mt-1">{t}</div>
+              <p className="text-xs text-[var(--kreeda-text-secondary)] leading-relaxed mt-1">{d}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
       {/* Commercial Kit & Franchise Assets Gallery */}
       <div className="space-y-5">
         <div className="text-2xl font-bebas text-[var(--kreeda-text-primary)] tracking-wider uppercase">
@@ -170,7 +210,7 @@ export const SponsorsView: React.FC = () => {
             <img
               src="/assets/icl/banners/on-every-jarsey.webp"
               alt="Team Kit & LED Jersey Placement"
-              className="w-full aspect-[4/3] object-cover"
+              className="w-full aspect-[4/3] object-contain bg-[#0A0F1D]"
             />
             <div className="p-4 border-t border-black/10 dark:border-white/10">
               <div className="font-bebas text-lg text-[#FF5500] tracking-wider">CHEST &amp; SLEEVE JERSEY RIGHTS</div>
