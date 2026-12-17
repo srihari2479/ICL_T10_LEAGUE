@@ -66,7 +66,7 @@ export const TeamsView: React.FC = () => {
 
               <div className="space-y-3.5">
                 {/* Team Top Row */}
-                <div className="flex items-start justify-between gap-3">
+                <div className="flex flex-col xs:flex-row xs:items-start justify-between gap-2 xs:gap-3">
                   <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
                     <div className="w-12 h-12 xs:w-14 xs:h-14 sm:w-16 sm:h-16 rounded-none overflow-hidden border-2 border-black/10 dark:border-white/10 shadow-lg bg-[var(--kreeda-surface-elevated)] flex-shrink-0">
                       {team.crestImage ? (
@@ -81,18 +81,18 @@ export const TeamsView: React.FC = () => {
                       <span className="text-[10px] xs:text-[11px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-none bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 text-[var(--kreeda-text-primary)]">
                         {team.state}
                       </span>
-                      <h2 className="font-bebas text-lg xs:text-xl sm:text-2xl text-[var(--kreeda-text-primary)] mt-1 leading-tight truncate">
+                      <h2 className="font-bebas text-lg xs:text-xl sm:text-2xl text-[var(--kreeda-text-primary)] mt-1 leading-tight break-words">
                         {team.name}
                       </h2>
-                      <div className="text-[11px] xs:text-xs text-[#FF5500] italic font-semibold mt-0.5 truncate">
+                      <div className="text-[11px] xs:text-xs text-[#FF5500] italic font-semibold mt-0.5 break-words">
                         "{team.tagline}"
                       </div>
                     </div>
                   </div>
 
-                  <div className="text-right flex-shrink-0">
-                    <span className="text-[10px] xs:text-[11px] text-[var(--kreeda-text-muted)] block font-medium">Regional Hub</span>
-                    <span className="text-xs sm:text-sm font-bold text-[#F59E0B] flex items-center justify-end gap-1 mt-0.5">
+                  <div className="xs:text-right flex-shrink-0 flex xs:block items-center gap-2">
+                    <span className="text-[10px] xs:text-[11px] text-[var(--kreeda-text-muted)] block font-medium">Regional Hub:</span>
+                    <span className="text-xs sm:text-sm font-bold text-[#F59E0B] flex items-center xs:justify-end gap-1 xs:mt-0.5">
                       <MapPin className="w-3.5 h-3.5 text-[#FF5500]" />
                       {team.hub}
                     </span>
