@@ -44,13 +44,13 @@ export const HeroSection: React.FC = () => {
         
         {/* Floating Season 1 Pill Badge - Clean, Single Line Glass Strip */}
         <div className="flex justify-center lg:justify-start">
-          <div className="inline-flex items-center gap-1.5 xs:gap-2 px-2.5 xs:px-3 sm:px-4 py-1 sm:py-1.5 rounded-none bg-black/40 backdrop-blur-xl border border-amber-500/40 shadow-lg text-white max-w-full">
+          <div className="inline-flex items-center gap-1.5 xs:gap-2 px-2.5 xs:px-3 sm:px-4 py-1 sm:py-1.5 rounded-none bg-black/60 backdrop-blur-xl border border-amber-500/50 shadow-lg text-white max-w-full">
             <span className="flex h-1.5 w-1.5 xs:h-2 xs:w-2 rounded-none bg-[#FF5500] animate-ping flex-shrink-0" />
             <span className="text-[#FF5500] font-bebas text-[11px] xs:text-xs sm:text-base tracking-wider xs:tracking-widest uppercase whitespace-nowrap">
               SEASON 1 LAUNCH
             </span>
             <span className="text-white/40">•</span>
-            <span className="text-slate-200 font-bold text-[10px] sm:text-xs uppercase tracking-wider whitespace-nowrap truncate">
+            <span className="text-slate-200 font-bold text-[10px] sm:text-xs uppercase tracking-wider xs:whitespace-nowrap">
               Andhra Pradesh &amp; Telangana
             </span>
           </div>
@@ -63,7 +63,7 @@ export const HeroSection: React.FC = () => {
           <div className="lg:col-span-7 space-y-4 sm:space-y-6 text-center lg:text-left">
             
             <div className="space-y-2 sm:space-y-3">
-              <div className="inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-none bg-[#FF5500]/20 border border-[#FF5500]/40 text-[#FF661A] font-bold text-[11px] sm:text-xs uppercase tracking-widest backdrop-blur-md">
+              <div className="inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-none bg-black/55 border border-[#FF5500]/60 text-[#FF8A4D] font-bold text-[11px] sm:text-xs uppercase tracking-widest backdrop-blur-md">
                 <Flame className="w-3.5 h-3.5 text-[#FF5500]" />
                 <span>T10 TELUGU CHAMPIONSHIP</span>
               </div>
