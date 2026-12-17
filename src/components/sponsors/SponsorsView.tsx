@@ -149,6 +149,48 @@ export const SponsorsView: React.FC = () => {
         </div>
       </div>
 
+      {/* Commercial Kit & Franchise Assets Gallery */}
+      <div className="space-y-5">
+        <div className="text-2xl font-bebas text-[var(--kreeda-text-primary)] tracking-wider uppercase">
+          STADIUM INVENTORY &amp; JERSEY PLACEMENT SHOWCASE
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="rounded-none border border-black/10 dark:border-white/10 bg-[var(--kreeda-surface)] overflow-hidden">
+            <img
+              src="/assets/icl/banners/stadium-floating.png"
+              alt="Isometric Stadium Commercial Inventory"
+              className="w-full aspect-[4/3] object-contain bg-[#F8F9FC] dark:bg-[#0A0F1D] p-3"
+            />
+            <div className="p-4 border-t border-black/10 dark:border-white/10">
+              <div className="font-bebas text-lg text-[#FF5500] tracking-wider">STADIUM &amp; PERIMETER LED</div>
+              <p className="text-xs text-[var(--kreeda-text-secondary)]">High-visibility digital sightscreens, dugout boards, and fan hospitality tents.</p>
+            </div>
+          </div>
+          <div className="rounded-none border border-black/10 dark:border-white/10 bg-[var(--kreeda-surface)] overflow-hidden">
+            <img
+              src="/assets/icl/banners/on-every-jarsey.webp"
+              alt="Team Kit & LED Jersey Placement"
+              className="w-full aspect-[4/3] object-cover"
+            />
+            <div className="p-4 border-t border-black/10 dark:border-white/10">
+              <div className="font-bebas text-lg text-[#FF5500] tracking-wider">CHEST &amp; SLEEVE JERSEY RIGHTS</div>
+              <p className="text-xs text-[var(--kreeda-text-secondary)]">Primary apparel branding across all regional franchise orange kits.</p>
+            </div>
+          </div>
+          <div className="rounded-none border border-black/10 dark:border-white/10 bg-[var(--kreeda-surface)] overflow-hidden">
+            <img
+              src="/assets/icl/franchises/jersey-image.webp"
+              alt="ICL T10 Matchday Apparel Suite"
+              className="w-full aspect-[4/3] object-cover"
+            />
+            <div className="p-4 border-t border-black/10 dark:border-white/10">
+              <div className="font-bebas text-lg text-[#FF5500] tracking-wider">OFFICIAL APPAREL &amp; GEAR</div>
+              <p className="text-xs text-[var(--kreeda-text-secondary)]">Co-branded training tops, caps, bats, pads, and matchday equipment.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
       {/* Download Commercial Deck Strip */}
       <div className="p-7 rounded-none bg-[var(--kreeda-surface)] border-2 border-black/10 dark:border-white/10 flex flex-col md:flex-row items-center justify-between gap-6 shadow-sm dark:shadow-tactile">
         <div className="space-y-1.5 text-center md:text-left">

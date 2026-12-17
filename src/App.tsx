@@ -14,6 +14,7 @@ import { FranchiseGrid } from './components/home/FranchiseGrid';
 import { GatewaysBanner } from './components/home/GatewaysBanner';
 import { UpcomingFixturesStrip } from './components/home/UpcomingFixturesStrip';
 import { LatestMediaStrip } from './components/home/LatestMediaStrip';
+import { LeagueShowcaseStrip } from './components/home/LeagueShowcaseStrip';
 import { SponsorsStrip } from './components/home/SponsorsStrip';
 
 import { AboutLeagueView } from './components/about/AboutLeagueView';
@@ -37,6 +38,7 @@ const HomePage: React.FC = () => (
     <PrizePoolSection />
     <GatewaysBanner />
     <FranchiseGrid />
+    <LeagueShowcaseStrip />
     <UpcomingFixturesStrip />
     <LatestMediaStrip />
     <SponsorsStrip />

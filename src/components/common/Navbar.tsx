@@ -12,8 +12,14 @@ import {
 export const Navbar: React.FC = () => {
   const { 
     currentPage, 
+    theme,
     openKreedaBoundaryModal
   } = useApp();
+
+  const iclLogoSrc =
+    theme === 'light'
+      ? '/assets/icl/branding/icl-t10-header-light.png'
+      : '/assets/icl/branding/icl-t10-header-dark.png';
 
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [registerDropdownOpen, setRegisterDropdownOpen] = useState(false);
@@ -93,9 +99,9 @@ export const Navbar: React.FC = () => {
             aria-label="ICL T10 Home"
           >
             <img 
-              src="/assets/icl_logo.png" 
+              src={iclLogoSrc} 
               alt="ICL T10 Official League" 
-              className="h-9 xs:h-10 sm:h-12 w-auto object-contain group-hover:scale-105 transition-transform duration-200"
+              className="h-8 xs:h-9 sm:h-10 w-auto object-contain group-hover:scale-105 transition-transform duration-200"
             />
           </Link>
 

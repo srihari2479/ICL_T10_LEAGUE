@@ -52,6 +52,36 @@ export const ZonesView: React.FC = () => {
         </div>
       </div>
 
+      {/* Regional Stadium Hubs Visual Strip */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div className="rounded-none border border-black/10 dark:border-white/10 bg-[var(--kreeda-surface)] overflow-hidden">
+          <img
+            src="/assets/icl/venues/city-stadium.png"
+            alt="Telangana Cricket Hub — Hyderabad"
+            className="w-full aspect-[16/9] object-cover"
+          />
+          <div className="p-4 border-t border-black/10 dark:border-white/10 flex items-center justify-between">
+            <div>
+              <div className="text-[11px] font-bold uppercase tracking-widest text-[#FF5500]">TELANGANA HUB</div>
+              <div className="font-bebas text-xl text-[var(--kreeda-text-primary)]">HYDERABAD &amp; METROPOLITAN CIRCUITS</div>
+            </div>
+          </div>
+        </div>
+        <div className="rounded-none border border-black/10 dark:border-white/10 bg-[var(--kreeda-surface)] overflow-hidden">
+          <img
+            src="/assets/icl/venues/krishna-river.png"
+            alt="Andhra Pradesh Cricket Hub — Amaravati"
+            className="w-full aspect-[16/9] object-cover"
+          />
+          <div className="p-4 border-t border-black/10 dark:border-white/10 flex items-center justify-between">
+            <div>
+              <div className="text-[11px] font-bold uppercase tracking-widest text-[#F59E0B]">ANDHRA PRADESH HUB</div>
+              <div className="font-bebas text-xl text-[var(--kreeda-text-primary)]">AMARAVATI · VIJAYAWADA · COASTAL BELT</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
       {/* Render selected view */}
       {activeTab === 'SEARCH' ? <DistrictSearchTool /> : <ZoneCatchmentMatrix />}
 

@@ -5,7 +5,11 @@ import { FRANCHISES_DATA } from '../../data/franchisesData';
 import { Shield, ExternalLink, Mail, MapPin } from 'lucide-react';
 
 export const Footer: React.FC = () => {
-  const { setCurrentPage, setSelectedFranchise, openKreedaBoundaryModal } = useApp();
+  const { theme, setCurrentPage, setSelectedFranchise, openKreedaBoundaryModal } = useApp();
+  const iclFooterLogo =
+    theme === 'light'
+      ? '/assets/icl/branding/icl-t10-logo-color-light.png'
+      : '/assets/icl/branding/icl-t10-logo-color-dark.png';
 
   const handleFranchiseClick = (franchiseId: string) => {
     const f = FRANCHISES_DATA.find((item) => item.id === franchiseId);
@@ -45,9 +49,9 @@ export const Footer: React.FC = () => {
         <div className="lg:col-span-2 space-y-4">
           <Link to="/" className="inline-block group focus:outline-none">
             <img 
-              src="/assets/icl_logo.png" 
+              src={iclFooterLogo} 
               alt="ICL T10 Official League Logo" 
-              className="h-12 sm:h-14 w-auto object-contain group-hover:scale-105 transition-transform duration-200"
+              className="h-14 sm:h-16 w-auto object-contain group-hover:scale-105 transition-transform duration-200"
             />
           </Link>
 
