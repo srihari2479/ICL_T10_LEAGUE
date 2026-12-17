@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useApp } from '../../context/AppContext';
 import { FRANCHISES_DATA } from '../../data/franchisesData';
 import { Shield, MapPin, Users, UserPlus } from "lucide-react";
+import { FranchiseOwnershipSection } from './FranchiseOwnershipSection';
 
 export const TeamsView: React.FC = () => {
   const { setSelectedFranchise, setCurrentPage } = useApp();
@@ -164,6 +165,8 @@ export const TeamsView: React.FC = () => {
           );
         })}
       </div>
+
+      <FranchiseOwnershipSection />
 
     </div>
   );
