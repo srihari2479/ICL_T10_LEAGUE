@@ -207,11 +207,21 @@ export const SponsorsView: React.FC = () => {
             </div>
           </div>
           <div className="rounded-none border border-black/10 dark:border-white/10 bg-[var(--kreeda-surface)] overflow-hidden">
-            <img
-              src="/assets/icl/banners/on-every-jarsey.webp"
-              alt="Team Kit & LED Jersey Placement"
-              className="w-full aspect-[4/3] object-contain bg-[#0A0F1D]"
-            />
+            {/* Fill the space above/below with the banner's own edge colours so the image reads as one continuous scene */}
+            <div
+              className="w-full aspect-[4/3] flex items-center"
+              style={{ background: 'linear-gradient(180deg, rgb(30,27,30) 0%, rgb(30,27,30) 50%, rgb(31,28,33) 50%, rgb(31,28,33) 100%)' }}
+            >
+              <img
+                src="/assets/icl/banners/on-every-jarsey.webp"
+                alt="Team Kit & LED Jersey Placement"
+                className="w-full h-auto block"
+                style={{
+                  WebkitMaskImage: 'linear-gradient(180deg, transparent 0%, #000 7%, #000 93%, transparent 100%)',
+                  maskImage: 'linear-gradient(180deg, transparent 0%, #000 7%, #000 93%, transparent 100%)',
+                }}
+              />
+            </div>
             <div className="p-4 border-t border-black/10 dark:border-white/10">
               <div className="font-bebas text-lg text-[#FF5500] tracking-wider">CHEST &amp; SLEEVE JERSEY RIGHTS</div>
               <p className="text-xs text-[var(--kreeda-text-secondary)]">Primary apparel branding across all regional franchise orange kits.</p>
