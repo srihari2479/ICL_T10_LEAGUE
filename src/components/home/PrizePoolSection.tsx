@@ -34,7 +34,7 @@ export const PrizePoolSection: React.FC = () => {
       accentBar: 'from-slate-200 to-slate-400',
       cardBorder: 'border-slate-300 dark:border-slate-700 hover:border-slate-400 dark:hover:border-slate-500',
       badgeBg: 'bg-slate-500/15 text-slate-700 dark:text-slate-300 border-slate-500/30',
-      amountGradient: 'from-slate-100 via-white to-slate-300 dark:from-white dark:via-slate-200 dark:to-slate-400',
+      amountGradient: 'from-slate-500 via-slate-600 to-slate-500 dark:from-white dark:via-slate-200 dark:to-slate-400',
       isHero: false,
     },
     {

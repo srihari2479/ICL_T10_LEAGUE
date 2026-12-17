@@ -31,26 +31,26 @@
 
   html.light {
     /* Exact Light Mode Tokens from Kreeda Official Palette */
-    --kreeda-bg: #F8F9FC;
+    --kreeda-bg: #F3F5F9;
     --kreeda-surface: #FFFFFF;
     --kreeda-surface-elevated: #FFFDF7;
-    --kreeda-text-primary: #0F172A;
-    --kreeda-text-secondary: #334155;
-    --kreeda-text-muted: #64748B;
-    --kreeda-border: rgba(15, 23, 42, 0.14);
-    --kreeda-border-subtle: rgba(15, 23, 42, 0.08);
+    --kreeda-text-primary: #0D2B60;
+    --kreeda-text-secondary: #424B5E;
+    --kreeda-text-muted: #5E6A80;
+    --kreeda-border: rgba(13, 43, 96, 0.16);
+    --kreeda-border-subtle: rgba(13, 43, 96, 0.09);
     --kreeda-active-pill: #FFF2EC;
     --kreeda-nav-bg: rgba(255, 255, 255, 0.98);
     --kreeda-ticker-bg: #FFFFFF;
     --kreeda-card-bg: #FFFFFF;
-    --kreeda-card-border: rgba(15, 23, 42, 0.10);
+    --kreeda-card-border: rgba(13, 43, 96, 0.12);
     --kreeda-orange: #FF5500;
     --kreeda-orange-light: #FF661A;
     --kreeda-pass-gold: #F59E0B;
     --kreeda-live-red: #EF4444;
     --kreeda-pitch-green: #10B981;
     --kreeda-footer-bg: #FFFFFF;
-    --kreeda-footer-top: #F8F9FC;
+    --kreeda-footer-top: #F3F5F9;
     --kreeda-footer-bottom: #F1F4F9;
     --kreeda-footer-border: rgba(15, 23, 42, 0.08);
   }
@@ -442,4 +442,63 @@ html.light .bg-emerald-600 * {
 
 .animate-stadium-pan {
   animation: stadium-pan 32s ease-in-out infinite alternate;
+}
+
+@keyframes icl-marquee {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
+}
+
+.animate-icl-marquee {
+  display: flex;
+  width: max-content;
+  animation: icl-marquee 26s linear infinite;
+}
+
+.animate-icl-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* ==========================================================================
+   keep-dark: photo / broadcast panels stay dark in light theme
+   (opts out of the global light-theme colour inversions above)
+   ========================================================================== */
+html.light:not(#_) .keep-dark {
+  background-color: #0A0F1D !important;
+  color: #FFFFFF !important;
+}
+html.light:not(#_) .keep-dark .text-white {
+  color: #FFFFFF !important;
+}
+html.light:not(#_) .keep-dark :is(h1, h2, h3, h4):not(.text-transparent):not(.keep-color) {
+  color: #FFFFFF !important;
+}
+html.light:not(#_) .keep-dark .text-slate-200,
+html.light:not(#_) .keep-dark .text-slate-300 {
+  color: #E2E8F0 !important;
+}
+html.light:not(#_) .keep-dark .text-\[\#FFCD80\] {
+  color: #FFCD80 !important;
+}
+html.light:not(#_) .keep-dark .bg-white\/10,
+html.light:not(#_) .keep-dark .bg-white\/5 {
+  background-color: rgba(255, 255, 255, 0.1) !important;
+  color: #FFFFFF !important;
+}
+html.light:not(#_) .keep-dark .border-white\/10,
+html.light:not(#_) .keep-dark .border-white\/15,
+html.light:not(#_) .keep-dark .border-white\/20 {
+  border-color: rgba(255, 255, 255, 0.16) !important;
+}
+html.light:not(#_) footer .keep-dark a {
+  color: #FFFFFF !important;
+}
+html.light:not(#_) footer .keep-dark a:hover {
+  color: #FF5500 !important;
+}
+html.light:not(#_) footer .keep-dark a.bg-\[\#FF5500\]:hover {
+  color: #FFFFFF !important;
+}
+html.light:not(#_) .keep-dark .keep-color {
+  color: #FBBF24 !important;
 }

@@ -35,7 +35,7 @@ export const HeroSection: React.FC = () => {
   }, []);
 
   return (
-    <section className="relative overflow-hidden w-full pt-4 sm:pt-8 pb-10 sm:pb-20 px-4 sm:px-8 lg:px-12 xl:px-16 border-b border-black/10 dark:border-white/10 min-h-[580px] lg:min-h-[620px] flex items-center">
+    <section className="keep-dark relative overflow-hidden w-full pt-4 sm:pt-8 pb-10 sm:pb-20 px-4 sm:px-8 lg:px-12 xl:px-16 border-b border-black/10 dark:border-white/10 min-h-[580px] lg:min-h-[620px] flex items-center">
       
       {/* High-Visibility Live Stadium Scenery Video/Motion Backdrop */}
       <StadiumHeroScenery />
