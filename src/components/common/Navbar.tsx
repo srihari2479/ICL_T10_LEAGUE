@@ -201,7 +201,7 @@ export const Navbar: React.FC = () => {
               {/* Light / Dark theme toggle */}
               <button
                 onClick={(e) => toggleTheme(e)}
-                className="hidden xs:inline-flex p-2.5 rounded-none bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 text-[var(--kreeda-text-primary)] border border-black/10 dark:border-white/15 transition btn-tactile"
+                className="hidden sm:inline-flex p-2.5 rounded-none bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 text-[var(--kreeda-text-primary)] border border-black/10 dark:border-white/15 transition btn-tactile"
                 aria-label={theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme'}
                 title={theme === 'light' ? 'Dark theme' : 'Light theme'}
               >
@@ -211,7 +211,7 @@ export const Navbar: React.FC = () => {
               {/* Admin Desk Link Button */}
               <Link
                 to="/admin"
-                className="hidden xs:inline-flex p-2.5 rounded-none bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 text-emerald-600 dark:text-emerald-400 border border-black/10 dark:border-white/15 transition btn-tactile"
+                className="hidden sm:inline-flex p-2.5 rounded-none bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 text-emerald-600 dark:text-emerald-400 border border-black/10 dark:border-white/15 transition btn-tactile"
                 title="Admin & Operations Center"
               >
                 <ShieldCheck className="w-4 h-4" />
@@ -223,7 +223,7 @@ export const Navbar: React.FC = () => {
                 className="lg:hidden p-2.5 rounded-none bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 text-[var(--kreeda-text-primary)] border border-black/10 dark:border-white/15"
                 aria-label="Toggle navigation menu"
               >
-                {mobileMenuOpen ? <X className="w-5 h-5 text-[#FF5500]" /> : <Menu className="w-5 h-5" />}
+                <Menu className="w-5 h-5" />
               </button>
 
             </div>
@@ -231,61 +231,92 @@ export const Navbar: React.FC = () => {
           </div>
         </div>
 
-        {/* Mobile Navigation Drawer */}
-        {mobileMenuOpen && (
-          <div className="lg:hidden bg-[var(--kreeda-surface)] border-b border-black/10 dark:border-white/15 px-4 xs:px-6 py-4 space-y-1.5 animate-in max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain slide-in-from-top-2 duration-200">
-            {navLinks.map((item) => {
-              const isActive = currentPage === item.page;
-              return (
-                <Link
-                  key={item.page}
-                  to={item.path}
-                  onClick={() => setMobileMenuOpen(false)}
-                  className={`w-full text-left px-4 py-2.5 rounded-none text-sm font-bold transition-colors duration-150 flex items-center justify-between border outline-none focus:outline-none ring-0 select-none ${
-                    isActive
-                      ? 'bg-[#FF5500]/10 text-[#FF5500] font-black border-[#FF5500]/30'
-                      : 'border-transparent text-[var(--kreeda-text-secondary)] hover:text-[var(--kreeda-text-primary)] hover:bg-black/5 dark:hover:bg-white/5'
-                  }`}
-                >
-                  <span>{item.label}</span>
-                  {isActive && <ChevronRight className="w-4 h-4 text-[#FF5500]" />}
-                </Link>
-              );
-            })}
+        {/* Mobile drawer (right side panel) */}
+      </header>
 
-            <div className="pt-3 border-t border-black/10 dark:border-white/10 flex flex-col gap-2">
-              <Link
-                to="/register-player"
-                onClick={() => setMobileMenuOpen(false)}
-                className="w-full py-2.5 px-4 rounded-none bg-gradient-to-r from-[#FF5500] to-[#FF661A] text-white font-bold text-xs uppercase tracking-wider text-center shadow-orange-glow block"
-              >
-                Player Registration
-              </Link>
+      {mobileMenuOpen && (
+        <div className="lg:hidden fixed inset-0 z-[60]" role="dialog" aria-modal="true" aria-label="Navigation menu">
+          <div
+            className="absolute inset-0 bg-black/60 backdrop-blur-sm"
+            onClick={() => setMobileMenuOpen(false)}
+          />
+          <aside className="keep-dark absolute right-0 top-0 h-full w-[88%] max-w-[340px] bg-[#011347] border-l border-white/10 shadow-2xl flex flex-col animate-in slide-in-from-right duration-200">
+            <div className="flex items-center justify-between px-5 h-16 flex-shrink-0">
+              <img
+                src="/assets/icl/branding/icl-t10-header-dark.png"
+                alt="ICL T10"
+                className="h-8 w-auto object-contain"
+              />
               <button
-                onClick={(e) => toggleTheme(e)}
-                className="xs:hidden w-full py-2.5 px-4 rounded-none text-[var(--kreeda-text-primary)] border border-black/10 dark:border-white/15 font-bold text-xs uppercase tracking-wider text-center flex items-center justify-center gap-2"
-              >
-                {theme === 'light' ? <Moon className="w-4 h-4" /> : <Sun className="w-4 h-4 text-[#F59E0B]" />}
-                {theme === 'light' ? 'Switch to Dark Theme' : 'Switch to Light Theme'}
-              </button>
-              <Link
-                to="/admin"
                 onClick={() => setMobileMenuOpen(false)}
-                className="xs:hidden w-full py-2.5 px-4 rounded-none text-emerald-600 dark:text-emerald-400 border border-black/10 dark:border-white/15 font-bold text-xs uppercase tracking-wider text-center flex items-center justify-center gap-2"
+                className="w-10 h-10 flex items-center justify-center border border-white/60 text-white rounded-lg hover:bg-white/10 transition"
+                aria-label="Close navigation menu"
               >
-                <ShieldCheck className="w-4 h-4" /> Admin &amp; Operations
-              </Link>
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            <nav className="flex-1 overflow-y-auto overscroll-contain px-5 pb-4">
+              {navLinks.map((item) => {
+                const isActive = currentPage === item.page;
+                return (
+                  <Link
+                    key={item.page}
+                    to={item.path}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="flex items-center justify-between py-3 border-b border-white/10 uppercase text-sm font-bold tracking-wide"
+                  >
+                    <span
+                      className={
+                        isActive
+                          ? 'text-[#F28B00] border-b-2 border-[#F28B00] pb-0.5'
+                          : 'text-white'
+                      }
+                    >
+                      {item.label}
+                    </span>
+                    <ChevronRight className={`w-4 h-4 ${isActive ? 'text-[#F28B00]' : 'text-white/40'}`} />
+                  </Link>
+                );
+              })}
+
+              <div className="flex items-center gap-2 pt-4">
+                <button
+                  onClick={(e) => toggleTheme(e)}
+                  className="flex-1 py-2.5 px-2 border border-white/25 text-white text-[11px] font-bold uppercase tracking-wide whitespace-nowrap flex items-center justify-center gap-2 rounded-lg"
+                >
+                  {theme === 'light' ? <Moon className="w-4 h-4" /> : <Sun className="w-4 h-4 text-[#F59E0B]" />}
+                  {theme === 'light' ? 'Dark Theme' : 'Light Theme'}
+                </button>
+                <Link
+                  to="/admin"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="flex-1 py-2.5 px-2 border border-white/25 text-emerald-400 text-[11px] font-bold uppercase tracking-wide whitespace-nowrap flex items-center justify-center gap-2 rounded-lg"
+                >
+                  <ShieldCheck className="w-4 h-4" /> Admin
+                </Link>
+              </div>
+            </nav>
+
+            <div className="px-5 pt-3 pb-5 space-y-2.5 flex-shrink-0 border-t border-white/10">
               <Link
                 to="/register-influencer"
                 onClick={() => setMobileMenuOpen(false)}
-                className="w-full py-2.5 px-4 rounded-none bg-black/5 dark:bg-white/5 text-[var(--kreeda-text-primary)] border border-black/10 dark:border-white/15 font-bold text-xs uppercase tracking-wider text-center block"
+                className="block w-full py-2.5 rounded-full border-2 border-white text-white text-center font-bold text-sm"
               >
                 Creator &amp; Influencer Portal
               </Link>
+              <Link
+                to="/register-player"
+                onClick={() => setMobileMenuOpen(false)}
+                className="block w-full py-2.5 rounded-full bg-[#F28B00] text-[#011347] text-center font-bold text-sm"
+              >
+                Register for Trials
+              </Link>
             </div>
-          </div>
-        )}
-      </header>
+          </aside>
+        </div>
+      )}
     </>
   );
 };
