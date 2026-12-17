@@ -60,8 +60,8 @@ export const InfluencerRegistrationWizard: React.FC = () => {
 
   if (submittedApp) {
     return (
-      <div className="w-full py-12 px-4 sm:px-8 max-w-3xl mx-auto">
-        <div className="glass-card p-8 border-2 border-black/10 dark:border-white/15 relative overflow-hidden space-y-6 shadow-xl">
+      <div className="w-full py-8 xs:py-12 px-3 xs:px-4 sm:px-8 max-w-3xl mx-auto">
+        <div className="glass-card p-4 xs:p-8 border-2 border-black/10 dark:border-white/15 relative overflow-hidden space-y-6 shadow-xl">
           <div className="text-center space-y-2">
             <div className="w-16 h-16 rounded-none bg-[#FF5500]/15 border border-[#FF5500]/30 text-[#FF5500] flex items-center justify-center mx-auto shadow-sm">
               <CheckCircle2 className="w-10 h-10" />
@@ -74,8 +74,8 @@ export const InfluencerRegistrationWizard: React.FC = () => {
             </p>
           </div>
 
-          <div className="p-6 rounded-none bg-[var(--kreeda-surface)] border border-black/10 dark:border-white/10 space-y-4">
-            <div className="flex items-center justify-between pb-3 border-b border-black/10 dark:border-white/10">
+          <div className="p-4 xs:p-6 rounded-none bg-[var(--kreeda-surface)] border border-black/10 dark:border-white/10 space-y-4">
+            <div className="flex flex-col-reverse xs:flex-row xs:items-center justify-between gap-3 pb-3 border-b border-black/10 dark:border-white/10">
               <div>
                 <span className="text-xs uppercase font-bold text-[var(--kreeda-text-muted)]">Creator Tracking ID</span>
                 <div className="font-bebas text-2xl text-[#FF5500] tracking-wider mt-0.5">
@@ -87,7 +87,7 @@ export const InfluencerRegistrationWizard: React.FC = () => {
               </span>
             </div>
 
-            <div className="grid grid-cols-2 gap-4 text-sm">
+            <div className="grid grid-cols-1 xs:grid-cols-2 gap-3 xs:gap-4 text-sm">
               <div>
                 <span className="text-xs text-[var(--kreeda-text-muted)] block font-medium">Creator / Channel Name</span>
                 <span className="font-bold text-[var(--kreeda-text-primary)] text-base">{submittedApp.fullName}</span>

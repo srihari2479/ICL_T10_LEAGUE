@@ -135,8 +135,8 @@ export const PlayerRegistrationWizard: React.FC = () => {
 
   if (submittedApp) {
     return (
-      <div className="w-full py-12 px-4 sm:px-8 max-w-3xl mx-auto">
-        <div className="glass-card p-8 border-2 border-emerald-500/50 relative overflow-hidden space-y-6 shadow-2xl">
+      <div className="w-full py-8 xs:py-12 px-3 xs:px-4 sm:px-8 max-w-3xl mx-auto">
+        <div className="glass-card p-4 xs:p-8 border-2 border-emerald-500/50 relative overflow-hidden space-y-6 shadow-2xl">
           <div className="text-center space-y-2">
             <div className="w-16 h-16 rounded-none bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 flex items-center justify-center mx-auto shadow-lg shadow-emerald-500/20">
               <CheckCircle2 className="w-10 h-10" />
@@ -150,8 +150,8 @@ export const PlayerRegistrationWizard: React.FC = () => {
           </div>
 
           {/* Official Acknowledgment Slip Card with Crest */}
-          <div className="p-6 rounded-none bg-[var(--kreeda-surface)] border border-[#FF5500]/30 space-y-4">
-            <div className="flex items-center justify-between pb-3 border-b border-black/10 dark:border-white/10">
+          <div className="p-4 xs:p-6 rounded-none bg-[var(--kreeda-surface)] border border-[#FF5500]/30 space-y-4">
+            <div className="flex flex-col-reverse xs:flex-row xs:items-center justify-between gap-3 pb-3 border-b border-black/10 dark:border-white/10">
               <div>
                 <span className="text-xs uppercase font-bold text-[var(--kreeda-text-muted)]">Application Tracking Number</span>
                 <div className="font-bebas text-2xl text-[#FF5500] tracking-wider mt-0.5">
@@ -169,7 +169,7 @@ export const PlayerRegistrationWizard: React.FC = () => {
               </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-4 text-sm">
+            <div className="grid grid-cols-1 xs:grid-cols-2 gap-3 xs:gap-4 text-sm">
               <div>
                 <span className="text-xs text-[var(--kreeda-text-muted)] block font-medium">Applicant Name</span>
                 <span className="font-bold text-[var(--kreeda-text-primary)] text-base">{submittedApp.fullName}</span>
@@ -465,8 +465,8 @@ export const PlayerRegistrationWizard: React.FC = () => {
                   <span>Assigned Regional Franchise (DPR Table 19 &amp; 20)</span>
                 </div>
 
-                <div className="flex items-center justify-between gap-4">
-                  <div className="flex items-center gap-3.5">
+                <div className="flex flex-col xs:flex-row xs:items-center justify-between gap-3 xs:gap-4">
+                  <div className="flex items-center gap-3.5 min-w-0">
                     {assignedTeam?.crestImage && (
                       <div className="w-14 h-14 rounded-none overflow-hidden border border-white/20 shadow-md flex-shrink-0">
                         <img src={assignedTeam.crestImage} alt="Crest" className="w-full h-full object-cover" />
@@ -482,7 +482,7 @@ export const PlayerRegistrationWizard: React.FC = () => {
                     </div>
                   </div>
 
-                  <div className="text-right">
+                  <div className="xs:text-right">
                     <span className="text-xs text-[var(--kreeda-text-muted)] block font-medium">Trial Hub</span>
                     <span className="text-sm sm:text-base font-bold text-[#FF5500]">{catchment.hub}</span>
                   </div>
