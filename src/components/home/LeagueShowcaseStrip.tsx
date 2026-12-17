@@ -33,18 +33,38 @@ const SEASON_PILLARS = [
   },
 ];
 
-const CITY_JERSEYS = [
-  { city: 'Hyderabad', img: '/assets/icl/team_sponsorship/hyderabad.png' },
-  { city: 'Visakhapatnam', img: '/assets/icl/team_sponsorship/visakhapatnam.png' },
-  { city: 'Vijayawada', img: '/assets/icl/team_sponsorship/vijayawada.png' },
-  { city: 'Warangal', img: '/assets/icl/team_sponsorship/warangal.png' },
-  { city: 'Guntur', img: '/assets/icl/team_sponsorship/guntur.png' },
-  { city: 'Tirupati', img: '/assets/icl/team_sponsorship/tirupati.png' },
+const OWNERSHIP_BENEFITS = [
+  {
+    icon: '/assets/icl/icons/trophy.webp',
+    title: 'Championship Prestige',
+    desc: 'Compete for the ₹1 Cr prize pool & ICL Winged Gold Trophy.',
+  },
+  {
+    icon: '/assets/icl/icons/wallet.webp',
+    title: 'Structured Purse',
+    desc: 'Transparent auction draft wallet & salary cap governance.',
+  },
+  {
+    icon: '/assets/icl/icons/star.webp',
+    title: 'Creator & Star Reach',
+    desc: 'Dedicated franchise digital creators & matchday spotlight.',
+  },
+  {
+    icon: '/assets/icl/icons/location.webp',
+    title: 'Regional Catchment',
+    desc: 'Dedicated scouting pipeline from 45+ mapped Telugu districts.',
+  },
 ];
+
+const CITY_JERSEYS = [
+  'Hyderabad', 'Visakhapatnam', 'Vijayawada', 'Warangal', 'Guntur', 'Tirupati',
+  'Amaravati', 'Karimnagar', 'Khammam', 'Nalgonda', 'Nizamabad',
+].map((city) => ({ city, img: `/assets/icl/team_sponsorship/${city.toLowerCase()}.png` }))
+  .concat([{ city: 'Your City', img: '/assets/icl/team_sponsorship/your-city.png' }]);
 
 export const LeagueShowcaseStrip: React.FC = () => {
   return (
-    <section className="py-12 sm:py-16 w-full px-4 sm:px-8 lg:px-12 xl:px-16 border-b border-black/10 dark:border-white/10 bg-[var(--kreeda-bg)] transition-colors duration-200">
+    <section className="relative overflow-hidden py-12 sm:py-16 w-full px-4 sm:px-8 lg:px-12 xl:px-16 border-b border-black/10 dark:border-white/10 bg-[var(--kreeda-bg)] transition-colors duration-200">
       <div className="max-w-7xl mx-auto space-y-10">
         {/* Section Header */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-black/10 dark:border-white/10 pb-4">
@@ -97,6 +117,26 @@ export const LeagueShowcaseStrip: React.FC = () => {
           ))}
         </div>
 
+        {/* 4 Ownership & League Value Icons Strip (mirrored from tat10 own-franchise benefits) */}
+        <div className="keep-dark relative overflow-hidden rounded-none border border-black/10 dark:border-white/10 bg-[#0A0F1D] text-white p-6 sm:p-8">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 opacity-20 bg-cover bg-center"
+            style={{ backgroundImage: "url('/assets/icl/banners/own-cricket-franchise-bg.webp')" }}
+          />
+          <div className="relative grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {OWNERSHIP_BENEFITS.map((b) => (
+              <div key={b.title} className="flex items-start gap-3.5 border border-white/10 bg-white/[0.04] p-4 rounded-none">
+                <img src={b.icon} alt={b.title} className="w-10 h-10 object-contain shrink-0" />
+                <div>
+                  <div className="font-bebas text-lg tracking-wide text-[#FBBF24]">{b.title}</div>
+                  <p className="text-xs text-slate-300 leading-relaxed mt-0.5">{b.desc}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
         {/* Official Orange Regional Kits Strip */}
         <div className="rounded-none border border-black/10 dark:border-white/10 bg-[var(--kreeda-surface)] p-5 sm:p-6 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
@@ -112,12 +152,12 @@ export const LeagueShowcaseStrip: React.FC = () => {
               to="/teams"
               className="text-xs font-bold uppercase tracking-wider text-[var(--kreeda-text-secondary)] hover:text-[#FF5500] flex items-center gap-1"
             >
-              <span>View Franchises</span>
+              <span>View All 8 Franchises</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>
 
-          <div className="grid grid-cols-2 xs:grid-cols-3 lg:grid-cols-6 gap-3.5">
+          <div className="grid grid-cols-2 xs:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3.5">
             {CITY_JERSEYS.map((kit) => (
               <div
                 key={kit.city}
@@ -126,7 +166,7 @@ export const LeagueShowcaseStrip: React.FC = () => {
                 <img
                   src={kit.img}
                   alt={`ICL T10 ${kit.city} Jersey`}
-                  className="h-28 sm:h-32 w-auto object-contain"
+                  className="h-32 sm:h-36 w-auto object-contain"
                 />
                 <span className="font-bebas text-base tracking-wider text-[var(--kreeda-text-primary)] uppercase">
                   {kit.city}
