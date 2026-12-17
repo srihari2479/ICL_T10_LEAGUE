@@ -12,8 +12,7 @@ import {
 } from "lucide-react";
 
 export const HeroSection: React.FC = () => {
-  const { theme } = useApp();
-  const isLight = theme === 'light';
+  const { theme: _theme } = useApp();
 
   const [timeLeft, setTimeLeft] = useState({
     days: 15,
@@ -36,7 +35,7 @@ export const HeroSection: React.FC = () => {
   }, []);
 
   return (
-    <section className={`${isLight ? '' : 'keep-dark'} hero-lite relative overflow-hidden w-full pt-4 sm:pt-8 pb-10 sm:pb-20 px-4 sm:px-8 lg:px-12 xl:px-16 border-b border-black/10 dark:border-white/10 min-h-[580px] lg:min-h-[620px] flex items-center`}>
+    <section className="keep-dark relative overflow-hidden w-full pt-4 sm:pt-8 pb-10 sm:pb-20 px-4 sm:px-8 lg:px-12 xl:px-16 border-b border-black/10 dark:border-white/10 min-h-[580px] lg:min-h-[620px] flex items-center">
       
       {/* High-Visibility Live Stadium Scenery Video/Motion Backdrop */}
       <StadiumHeroScenery />
@@ -45,13 +44,13 @@ export const HeroSection: React.FC = () => {
         
         {/* Floating Season 1 Pill Badge - Clean, Single Line Glass Strip */}
         <div className="flex justify-center lg:justify-start">
-          <div className="inline-flex items-center gap-1.5 xs:gap-2 px-2.5 xs:px-3 sm:px-4 py-1 sm:py-1.5 hero-glass rounded-none bg-black/40 backdrop-blur-xl border border-amber-500/40 shadow-lg text-white max-w-full">
+          <div className="inline-flex items-center gap-1.5 xs:gap-2 px-2.5 xs:px-3 sm:px-4 py-1 sm:py-1.5 rounded-none bg-black/40 backdrop-blur-xl border border-amber-500/40 shadow-lg text-white max-w-full">
             <span className="flex h-1.5 w-1.5 xs:h-2 xs:w-2 rounded-none bg-[#FF5500] animate-ping flex-shrink-0" />
             <span className="text-[#FF5500] font-bebas text-[11px] xs:text-xs sm:text-base tracking-wider xs:tracking-widest uppercase whitespace-nowrap">
               SEASON 1 LAUNCH
             </span>
             <span className="text-white/40">•</span>
-            <span className="text-slate-200 font-bold text-[10px] sm:text-xs uppercase tracking-wider xs:whitespace-nowrap">
+            <span className="text-slate-200 font-bold text-[10px] sm:text-xs uppercase tracking-wider whitespace-nowrap truncate">
               Andhra Pradesh &amp; Telangana
             </span>
           </div>
@@ -69,7 +68,7 @@ export const HeroSection: React.FC = () => {
                 <span>T10 TELUGU CHAMPIONSHIP</span>
               </div>
 
-              <h1 className="text-3xl xs:text-4xl sm:text-5xl md:text-6xl lg:text-7xl hero-title font-bebas tracking-wide text-white drop-shadow-[0_4px_24px_rgba(0,0,0,0.85)] leading-[0.98]">
+              <h1 className="text-3xl xs:text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bebas tracking-wide text-white drop-shadow-[0_4px_24px_rgba(0,0,0,0.85)] leading-[0.98]">
                 THE BATTLE FOR <br />
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FF5500] via-[#FF7733] to-[#F59E0B] drop-shadow-sm">
                   TELUGU CRICKET
@@ -79,7 +78,7 @@ export const HeroSection: React.FC = () => {
                 </span>
               </h1>
 
-              <p className="text-xs sm:text-base md:text-lg hero-copy text-slate-100 max-w-2xl mx-auto lg:mx-0 font-medium leading-relaxed drop-shadow-[0_2px_12px_rgba(0,0,0,0.85)] pt-0.5">
+              <p className="text-xs sm:text-base md:text-lg text-slate-100 max-w-2xl mx-auto lg:mx-0 font-medium leading-relaxed drop-shadow-[0_2px_12px_rgba(0,0,0,0.85)] pt-0.5">
                 8 Regional Franchises. 45+ Catchment Districts. 10 Explosive Overs. The official grassroots-to-floodlights cricket league uniting millions of Telugu fans.
               </p>
             </div>
@@ -97,7 +96,7 @@ export const HeroSection: React.FC = () => {
               <div className="grid grid-cols-2 gap-2 w-full sm:flex sm:w-auto sm:items-center sm:gap-3 flex-shrink-0">
                 <Link
                   to="/tickets"
-                  className="h-11 sm:h-12 px-2.5 xs:px-4 sm:px-5 hero-glass rounded-none bg-black/40 hover:bg-black/60 backdrop-blur-xl border border-white/25 text-white font-bold text-[11px] xs:text-xs sm:text-sm flex items-center justify-center gap-1 xs:gap-1.5 shadow-lg btn-tactile transition-all whitespace-nowrap"
+                  className="h-11 sm:h-12 px-2.5 xs:px-4 sm:px-5 rounded-none bg-black/40 hover:bg-black/60 backdrop-blur-xl border border-white/25 text-white font-bold text-[11px] xs:text-xs sm:text-sm flex items-center justify-center gap-1 xs:gap-1.5 shadow-lg btn-tactile transition-all whitespace-nowrap"
                 >
                   <Ticket className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#FF5500] flex-shrink-0" />
                   <span className="whitespace-nowrap">Tickets</span>
@@ -105,7 +104,7 @@ export const HeroSection: React.FC = () => {
 
                 <Link
                   to="/districts"
-                  className="h-11 sm:h-12 px-2 xs:px-4 sm:px-5 hero-glass hero-glass-accent rounded-none bg-black/30 hover:bg-[#FF5500]/20 backdrop-blur-md border border-[#FF5500]/40 text-[#FFCD80] font-bold text-[11px] xs:text-xs sm:text-sm flex items-center justify-center gap-1 transition btn-tactile whitespace-nowrap"
+                  className="h-11 sm:h-12 px-2 xs:px-4 sm:px-5 rounded-none bg-black/30 hover:bg-[#FF5500]/20 backdrop-blur-md border border-[#FF5500]/40 text-[#FFCD80] font-bold text-[11px] xs:text-xs sm:text-sm flex items-center justify-center gap-1 transition btn-tactile whitespace-nowrap"
                 >
                   <MapPin className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#FF5500] flex-shrink-0" />
                   <span className="whitespace-nowrap">My District</span>
@@ -115,7 +114,7 @@ export const HeroSection: React.FC = () => {
             </div>
 
             {/* Key Assurance Badges */}
-            <div className="pt-1 flex flex-wrap items-center justify-center lg:justify-start gap-x-3.5 gap-y-1 text-[10.5px] sm:text-xs hero-copy text-slate-200 font-semibold drop-shadow-[0_2px_6px_rgba(0,0,0,0.8)]">
+            <div className="pt-1 flex flex-wrap items-center justify-center lg:justify-start gap-x-3.5 gap-y-1 text-[10.5px] sm:text-xs text-slate-200 font-semibold drop-shadow-[0_2px_6px_rgba(0,0,0,0.8)]">
               <span className="flex items-center gap-1.5">
                 <span className="w-1.5 h-1.5 rounded-none bg-[#10B981] shadow-[0_0_8px_#10B981] flex-shrink-0" />
                 <span>District Catchment Routing</span>
@@ -141,7 +140,7 @@ export const HeroSection: React.FC = () => {
             {/* Single Official Championship Trophy & ₹1 Crore Prize Pool Badge with Continuous Glowing Border & Light Blink Animation */}
             <a 
               href="#prize-pool"
-              className="trophy-badge-glow hero-glass mb-2 px-3 sm:px-4 py-1 sm:py-1.5 rounded-none bg-black/60 backdrop-blur-xl border-2 flex items-center gap-2 transition-all duration-300 hover:scale-105 active:scale-95 group cursor-pointer max-w-full"
+              className="trophy-badge-glow mb-2 px-3 sm:px-4 py-1 sm:py-1.5 rounded-none bg-black/60 backdrop-blur-xl border-2 flex items-center gap-2 transition-all duration-300 hover:scale-105 active:scale-95 group cursor-pointer max-w-full"
             >
               <span className="relative flex h-2 w-2 flex-shrink-0">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-none bg-amber-400 opacity-80" />
@@ -166,7 +165,7 @@ export const HeroSection: React.FC = () => {
               <img 
                 src="/assets/trophy.png?v=4" 
                 alt="ICL T10 Official Championship Silverware" 
-                className="w-auto h-48 xs:h-56 sm:h-72 md:h-84 lg:h-92 object-contain filter drop-shadow-[0_20px_40px_rgba(0,0,0,0.7)] hero-trophy group-hover:scale-105 transition-transform duration-500 relative z-10" 
+                className="w-auto h-48 xs:h-56 sm:h-72 md:h-84 lg:h-92 object-contain filter drop-shadow-[0_20px_40px_rgba(0,0,0,0.7)] group-hover:scale-105 transition-transform duration-500 relative z-10" 
               />
 
               {/* Broadcast Stage Soft Contact Shadow & Ground Glow */}
@@ -175,7 +174,7 @@ export const HeroSection: React.FC = () => {
             </div>
 
             {/* Container-less Floating Telemetry Countdown Bar */}
-            <div className="w-full max-w-xs sm:max-w-md mt-1.5 sm:mt-2 p-2.5 sm:p-3.5 hero-glass rounded-none bg-black/50 backdrop-blur-xl border border-white/20 shadow-2xl space-y-1.5 sm:space-y-2">
+            <div className="w-full max-w-xs sm:max-w-md mt-1.5 sm:mt-2 p-2.5 sm:p-3.5 rounded-none bg-black/50 backdrop-blur-xl border border-white/20 shadow-2xl space-y-1.5 sm:space-y-2">
               
               <div className="flex items-center justify-between text-[11px] sm:text-xs font-bold uppercase tracking-wider text-slate-300 px-1">
                 <span className="flex items-center gap-1.5 text-amber-400">
@@ -187,19 +186,19 @@ export const HeroSection: React.FC = () => {
 
               {/* 4 Sleek Telemetry Cells */}
               <div className="grid grid-cols-4 gap-1.5 sm:gap-2 text-center">
-                <div className="py-1 px-1.5 sm:py-1.5 sm:px-2 hero-cell rounded-none bg-white/10 border border-white/15 backdrop-blur-sm">
+                <div className="py-1 px-1.5 sm:py-1.5 sm:px-2 rounded-none bg-white/10 border border-white/15 backdrop-blur-sm">
                   <div className="font-bebas text-lg sm:text-2xl text-[#FF5500] leading-none">{timeLeft.days}</div>
                   <span className="text-[10px] uppercase font-bold text-slate-300 tracking-wider">Days</span>
                 </div>
-                <div className="py-1 px-1.5 sm:py-1.5 sm:px-2 hero-cell rounded-none bg-white/10 border border-white/15 backdrop-blur-sm">
+                <div className="py-1 px-1.5 sm:py-1.5 sm:px-2 rounded-none bg-white/10 border border-white/15 backdrop-blur-sm">
                   <div className="font-bebas text-lg sm:text-2xl text-white leading-none">{timeLeft.hours}</div>
                   <span className="text-[10px] uppercase font-bold text-slate-300 tracking-wider">Hours</span>
                 </div>
-                <div className="py-1 px-1.5 sm:py-1.5 sm:px-2 hero-cell rounded-none bg-white/10 border border-white/15 backdrop-blur-sm">
+                <div className="py-1 px-1.5 sm:py-1.5 sm:px-2 rounded-none bg-white/10 border border-white/15 backdrop-blur-sm">
                   <div className="font-bebas text-lg sm:text-2xl text-white leading-none">{timeLeft.minutes}</div>
                   <span className="text-[10px] uppercase font-bold text-slate-300 tracking-wider">Mins</span>
                 </div>
-                <div className="py-1 px-1.5 sm:py-1.5 sm:px-2 hero-cell rounded-none bg-white/10 border border-white/15 backdrop-blur-sm">
+                <div className="py-1 px-1.5 sm:py-1.5 sm:px-2 rounded-none bg-white/10 border border-white/15 backdrop-blur-sm">
                   <div className="font-bebas text-lg sm:text-2xl text-amber-400 leading-none">{timeLeft.seconds}</div>
                   <span className="text-[10px] uppercase font-bold text-slate-300 tracking-wider">Secs</span>
                 </div>
