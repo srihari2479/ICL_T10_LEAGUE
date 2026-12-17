@@ -1,3 +1,4 @@
+import { flushSync } from 'react-dom';
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { 
@@ -177,25 +178,33 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   const toggleTheme = (event?: React.MouseEvent) => {
     const nextTheme = theme === 'dark' ? 'light' : 'dark';
+    const root = document.documentElement;
 
-    // Kreeda App Circular Wave Reveal Animation
-    if (typeof document !== 'undefined' && 'startViewTransition' in document) {
-      const x = event ? event.clientX : window.innerWidth - 60;
-      const y = event ? event.clientY : 60;
+    // Apply the theme class synchronously so the browser snapshots the final state.
+    const apply = () => {
+      flushSync(() => setThemeState(nextTheme));
+      root.classList.toggle('light', nextTheme === 'light');
+      root.classList.toggle('dark', nextTheme === 'dark');
+    };
+
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    type ViewTransitionDocument = Document & {
+      startViewTransition?: (cb: () => void) => { ready: Promise<void> };
+    };
+    const vtDoc = document as ViewTransitionDocument;
+
+    if (!reduceMotion && typeof vtDoc.startViewTransition === 'function') {
+      // Circular reveal from the clicked button, identical in both directions.
+      const rect = (event?.currentTarget as HTMLElement | undefined)?.getBoundingClientRect?.();
+      const x = rect ? rect.left + rect.width / 2 : window.innerWidth - 60;
+      const y = rect ? rect.top + rect.height / 2 : 60;
       const endRadius = Math.hypot(
         Math.max(x, window.innerWidth - x),
         Math.max(y, window.innerHeight - y)
       );
-
-      type ViewTransitionDocument = Document & {
-        startViewTransition?: (cb: () => void) => { ready?: Promise<void> };
-      };
-      const transition = (document as ViewTransitionDocument).startViewTransition?.(() => {
-        setThemeState(nextTheme);
-      });
-
-      transition?.ready?.then(() => {
-        document.documentElement.animate(
+      const transition = vtDoc.startViewTransition(apply);
+      transition.ready.then(() => {
+        root.animate(
           {
             clipPath: [
               `circle(0px at ${x}px ${y}px)`,
@@ -203,14 +212,17 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
             ],
           },
           {
-            duration: 850,
-            easing: 'cubic-bezier(0.25, 1, 0.5, 1)',
+            duration: 650,
+            easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
             pseudoElement: '::view-transition-new(root)',
           }
         );
-      });
+      }).catch(() => {});
     } else {
-      setThemeState(nextTheme);
+      // Fallback: short, cheap cross-fade of colours.
+      root.classList.add('theme-switching');
+      apply();
+      window.setTimeout(() => root.classList.remove('theme-switching'), 450);
     }
   };
 
