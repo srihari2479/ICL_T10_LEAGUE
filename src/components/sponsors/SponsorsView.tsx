@@ -67,12 +67,12 @@ export const SponsorsView: React.FC = () => {
             </p>
           </div>
 
-          <div className="flex flex-col items-center gap-4">
+          <div className="flex flex-col items-center gap-4 max-w-full min-w-0">
             {titlePartner.logoDarkUrl ? (
               <img 
                 src={theme === 'dark' ? titlePartner.logoDarkUrl : (titlePartner.logoUrl || titlePartner.logoDarkUrl)} 
                 alt={titlePartner.name} 
-                className="h-16 sm:h-20 w-auto max-w-[300px] object-contain drop-shadow-md" 
+                className="h-16 sm:h-20 w-auto max-w-full sm:max-w-[300px] object-contain drop-shadow-md" 
               />
             ) : (
               <span className="text-4xl sm:text-5xl">{titlePartner.logo}</span>
@@ -106,11 +106,11 @@ export const SponsorsView: React.FC = () => {
                 <div className="space-y-3">
                   <div className="flex flex-wrap items-start justify-between gap-x-3 gap-y-2">
                     {partner.logoDarkUrl ? (
-                      <div className="h-16 flex items-center">
+                      <div className="h-16 flex items-center min-w-0 max-w-full">
                         <img 
                           src={theme === 'dark' ? partner.logoDarkUrl : (partner.logoUrl || partner.logoDarkUrl)} 
                           alt={partner.name} 
-                          className="h-12 max-h-12 max-w-[170px] xs:max-w-[190px] w-auto object-contain drop-shadow-sm" 
+                          className="h-12 max-h-12 max-w-full w-auto object-contain drop-shadow-sm" 
                         />
                       </div>
                     ) : (

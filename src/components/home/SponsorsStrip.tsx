@@ -52,7 +52,7 @@ export const SponsorsStrip: React.FC = () => {
                     <p className="text-xs sm:text-sm text-[var(--kreeda-text-secondary)] max-w-xl">{title.tagline}</p>
                   </div>
                   {logoFor(title) && (
-                    <img src={logoFor(title)} alt={title.name} className="h-14 sm:h-20 w-auto max-w-[280px] object-contain group-hover:scale-105 transition-transform duration-200" />
+                    <img src={logoFor(title)} alt={title.name} className="h-14 sm:h-20 w-auto max-w-full sm:max-w-[280px] object-contain group-hover:scale-105 transition-transform duration-200" />
                   )}
                 </button>
               )}
@@ -64,9 +64,9 @@ export const SponsorsStrip: React.FC = () => {
                     onClick={() => setCurrentPage('sponsors')}
                     className="glass-card-interactive px-3 py-4 min-h-[170px] text-center flex flex-col items-center justify-between cursor-pointer group shadow-md border border-black/10 dark:border-white/10 border-t-4 border-t-[#FF5500] rounded-none hover:border-[#FF5500]/60 hover:shadow-orange-glow transition-all duration-200"
                   >
-                    <div className="h-16 flex items-center justify-center w-full px-1">
+                    <div className="h-16 flex items-center justify-center w-full px-1 overflow-hidden">
                       {logoFor(partner) ? (
-                        <img src={logoFor(partner)} alt={partner.name} className="h-12 max-h-12 max-w-[170px] w-auto object-contain group-hover:scale-110 transition-transform duration-200" />
+                        <img src={logoFor(partner)} alt={partner.name} className="h-12 max-h-12 max-w-full w-auto object-contain group-hover:scale-105 transition-transform duration-200" />
                       ) : (
                         <span className="text-3xl">{partner.logo}</span>
                       )}
