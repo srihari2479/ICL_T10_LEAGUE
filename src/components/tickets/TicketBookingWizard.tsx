@@ -240,7 +240,7 @@ export const TicketBookingWizard: React.FC = () => {
                   <div
                     key={match.id}
                     onClick={() => setActiveMatchId(match.id)}
-                    className={`p-3.5 sm:p-4 rounded-none border-2 cursor-pointer flex items-center justify-between gap-4 transition-all duration-200 ${
+                    className={`p-3.5 sm:p-4 rounded-none border-2 cursor-pointer flex flex-col xs:flex-row xs:items-center justify-between gap-2 xs:gap-4 transition-all duration-200 ${
                       isSelected
                         ? 'bg-[#FF5500]/10 border-[#FF5500] ring-2 ring-[#FF5500]/20 shadow-sm'
                         : 'bg-black/[0.02] dark:bg-white/[0.02] border-black/10 dark:border-white/10 hover:border-[#FF5500]/40'
@@ -257,16 +257,16 @@ export const TicketBookingWizard: React.FC = () => {
                       </div>
 
                       <div className="min-w-0">
-                        <div className="font-bold text-xs sm:text-sm text-[var(--kreeda-text-primary)] truncate leading-snug">
+                        <div className="font-bold text-xs sm:text-sm text-[var(--kreeda-text-primary)] leading-snug break-words">
                           {t1?.name} vs {t2?.name}
                         </div>
-                        <div className="text-[11px] text-[var(--kreeda-text-muted)] truncate">
+                        <div className="text-[11px] text-[var(--kreeda-text-muted)] break-words">
                           {match.date} • {match.venue}
                         </div>
                       </div>
                     </div>
 
-                    <div className="text-right flex-shrink-0">
+                    <div className="xs:text-right flex-shrink-0 flex xs:block items-center justify-between gap-2 pl-12 xs:pl-0">
                       <span className="text-xs sm:text-sm font-extrabold text-[#FF5500] block">
                         ₹249 onwards
                       </span>
@@ -316,11 +316,11 @@ export const TicketBookingWizard: React.FC = () => {
                       </p>
                     </div>
 
-                    <div className="mt-3 pt-2.5 border-t border-black/10 dark:border-white/10 flex items-center justify-between text-[11px]">
+                    <div className="mt-3 pt-2.5 border-t border-black/10 dark:border-white/10 flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 text-[11px]">
                       <span className="text-emerald-600 dark:text-emerald-400 font-bold">
                         {stand.availableSeats} Seats Left
                       </span>
-                      <span className="text-[var(--kreeda-text-muted)] truncate max-w-[130px]">
+                      <span className="text-[var(--kreeda-text-muted)] break-words max-w-full">
                         {stand.perks[0]}
                       </span>
                     </div>
