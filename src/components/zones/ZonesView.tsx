@@ -60,7 +60,8 @@ export const ZonesView: React.FC = () => {
             alt="Telangana Cricket Hub — Hyderabad"
             className="w-full aspect-[16/9] object-cover"
           />
-          <div className="p-4 border-t border-black/10 dark:border-white/10 flex items-center justify-between">
+          <div className="relative p-4 border-t border-black/10 dark:border-white/10 flex items-center justify-between overflow-hidden">
+            <img src="/assets/icl/venues/charminar.png" alt="" aria-hidden="true" className="absolute right-3 bottom-0 h-20 opacity-25 dark:opacity-30 pointer-events-none" />
             <div>
               <div className="text-[11px] font-bold uppercase tracking-widest text-[#FF5500]">TELANGANA HUB</div>
               <div className="font-bebas text-xl text-[var(--kreeda-text-primary)]">HYDERABAD &amp; METROPOLITAN CIRCUITS</div>
@@ -73,7 +74,8 @@ export const ZonesView: React.FC = () => {
             alt="Andhra Pradesh Cricket Hub — Amaravati"
             className="w-full aspect-[16/9] object-cover"
           />
-          <div className="p-4 border-t border-black/10 dark:border-white/10 flex items-center justify-between">
+          <div className="relative p-4 border-t border-black/10 dark:border-white/10 flex items-center justify-between overflow-hidden">
+            <img src="/assets/icl/venues/buddha.png" alt="" aria-hidden="true" className="absolute right-3 bottom-0 h-20 opacity-25 dark:opacity-30 pointer-events-none" />
             <div>
               <div className="text-[11px] font-bold uppercase tracking-widest text-[#F59E0B]">ANDHRA PRADESH HUB</div>
               <div className="font-bebas text-xl text-[var(--kreeda-text-primary)]">AMARAVATI · VIJAYAWADA · COASTAL BELT</div>
