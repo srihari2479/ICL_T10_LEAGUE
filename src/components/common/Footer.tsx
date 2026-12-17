@@ -106,12 +106,12 @@ export const Footer: React.FC = () => {
           <div className="font-bebas text-lg uppercase tracking-wider mb-4 text-[#FF5500]">
             8 FRANCHISES
           </div>
-          <ul className="space-y-2.5 text-xs sm:text-sm font-semibold">
+          <ul className="space-y-1 text-xs sm:text-sm font-semibold">
             {FRANCHISES_DATA.map((f) => (
               <li key={f.id}>
                 <button
                   onClick={() => handleFranchiseClick(f.id)}
-                  className="hover:text-[#FF5500] dark:hover:text-[#F59E0B] transition text-left flex items-center gap-2 text-slate-700 dark:text-slate-300"
+                  className="py-1 hover:text-[#FF5500] dark:hover:text-[#F59E0B] transition text-left flex items-center gap-2 text-slate-700 dark:text-slate-300"
                 >
                   <span className="w-1.5 h-1.5 rounded-none bg-[#FF5500]" />
                   <span>{f.name} ({f.hub})</span>
@@ -126,34 +126,34 @@ export const Footer: React.FC = () => {
           <div className="font-bebas text-lg uppercase tracking-wider mb-4 text-[#D97706] dark:text-[#F59E0B]">
             OFFICIAL PORTALS
           </div>
-          <ul className="space-y-2.5 text-xs sm:text-sm font-semibold">
+          <ul className="space-y-1 text-xs sm:text-sm font-semibold">
             <li>
-              <button onClick={() => setCurrentPage('register-player')} className="hover:text-[#FF5500] dark:hover:text-white transition text-slate-700 dark:text-slate-300">
+              <button onClick={() => setCurrentPage('register-player')} className="py-1 hover:text-[#FF5500] dark:hover:text-white transition text-slate-700 dark:text-slate-300">
                 Player Registration &amp; Trials
               </button>
             </li>
             <li>
-              <button onClick={() => setCurrentPage('register-influencer')} className="hover:text-[#FF5500] dark:hover:text-white transition text-slate-700 dark:text-slate-300">
+              <button onClick={() => setCurrentPage('register-influencer')} className="py-1 hover:text-[#FF5500] dark:hover:text-white transition text-slate-700 dark:text-slate-300">
                 Creator &amp; Influencer Hub
               </button>
             </li>
             <li>
-              <button onClick={() => setCurrentPage('tracker')} className="hover:text-[#FF5500] dark:hover:text-white transition text-slate-700 dark:text-slate-300">
+              <button onClick={() => setCurrentPage('tracker')} className="py-1 hover:text-[#FF5500] dark:hover:text-white transition text-slate-700 dark:text-slate-300">
                 Application Status Tracker
               </button>
             </li>
             <li>
-              <button onClick={() => setCurrentPage('zones')} className="hover:text-[#FF5500] dark:hover:text-white transition text-slate-700 dark:text-slate-300">
+              <button onClick={() => setCurrentPage('zones')} className="py-1 hover:text-[#FF5500] dark:hover:text-white transition text-slate-700 dark:text-slate-300">
                 Districts &amp; Catchment Finder
               </button>
             </li>
             <li>
-              <button onClick={() => setCurrentPage('tickets')} className="hover:text-[#FF5500] dark:hover:text-white transition text-slate-700 dark:text-slate-300">
+              <button onClick={() => setCurrentPage('tickets')} className="py-1 hover:text-[#FF5500] dark:hover:text-white transition text-slate-700 dark:text-slate-300">
                 Box Office Tickets &amp; QR Entry
               </button>
             </li>
             <li>
-              <button onClick={() => setCurrentPage('admin')} className="text-emerald-700 dark:text-emerald-400 font-bold transition hover:underline">
+              <button onClick={() => setCurrentPage('admin')} className="py-1 text-emerald-700 dark:text-emerald-400 font-bold transition hover:underline">
                 Admin Scrutiny Console
               </button>
             </li>
@@ -165,29 +165,29 @@ export const Footer: React.FC = () => {
           <div className="font-bebas text-lg uppercase tracking-wider mb-4 text-[#C2410C] dark:text-[#FF661A]">
             GOVERNANCE &amp; LEGAL
           </div>
-          <ul className="space-y-2.5 text-xs sm:text-sm font-semibold">
+          <ul className="space-y-1 text-xs sm:text-sm font-semibold">
             <li>
-              <button onClick={() => setCurrentPage('about')} className="hover:text-[#FF5500] dark:hover:text-white transition text-slate-700 dark:text-slate-300">
+              <button onClick={() => setCurrentPage('about')} className="py-1 hover:text-[#FF5500] dark:hover:text-white transition text-slate-700 dark:text-slate-300">
                 Tournament Governance &amp; Rules
               </button>
             </li>
             <li>
-              <button onClick={() => setCurrentPage('help')} className="hover:text-[#FF5500] dark:hover:text-white transition text-slate-700 dark:text-slate-300">
+              <button onClick={() => setCurrentPage('help')} className="py-1 hover:text-[#FF5500] dark:hover:text-white transition text-slate-700 dark:text-slate-300">
                 Anti-Corruption &amp; Integrity Code
               </button>
             </li>
             <li>
-              <button onClick={() => setCurrentPage('help')} className="hover:text-[#FF5500] dark:hover:text-white transition text-slate-700 dark:text-slate-300">
+              <button onClick={() => setCurrentPage('help')} className="py-1 hover:text-[#FF5500] dark:hover:text-white transition text-slate-700 dark:text-slate-300">
                 Grievance Redressal Cell
               </button>
             </li>
             <li>
-              <button onClick={() => setCurrentPage('help')} className="hover:text-[#FF5500] dark:hover:text-white transition text-slate-700 dark:text-slate-300">
+              <button onClick={() => setCurrentPage('help')} className="py-1 hover:text-[#FF5500] dark:hover:text-white transition text-slate-700 dark:text-slate-300">
                 Player Eligibility Master Matrix
               </button>
             </li>
             <li>
-              <button onClick={() => setCurrentPage('sponsors')} className="hover:text-[#FF5500] dark:hover:text-white transition text-slate-700 dark:text-slate-300">
+              <button onClick={() => setCurrentPage('sponsors')} className="py-1 hover:text-[#FF5500] dark:hover:text-white transition text-slate-700 dark:text-slate-300">
                 Commercial Partnerships
               </button>
             </li>
@@ -203,10 +203,10 @@ export const Footer: React.FC = () => {
             &copy; 2026 ICL T10 Official Digital Platform. All rights reserved.
           </div>
           <nav aria-label="Legal" className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
-            <Link to="/legal/privacy" className="hover:text-[#FF5500] transition">Privacy</Link>
-            <Link to="/legal/cookies" className="hover:text-[#FF5500] transition">Cookies</Link>
-            <Link to="/legal/disclaimer" className="hover:text-[#FF5500] transition">Disclaimer</Link>
-            <Link to="/legal/refunds" className="hover:text-[#FF5500] transition">Refunds</Link>
+            <Link to="/legal/privacy" className="hover:text-[#FF5500] transition py-2 inline-block">Privacy</Link>
+            <Link to="/legal/cookies" className="hover:text-[#FF5500] transition py-2 inline-block">Cookies</Link>
+            <Link to="/legal/disclaimer" className="hover:text-[#FF5500] transition py-2 inline-block">Disclaimer</Link>
+            <Link to="/legal/refunds" className="hover:text-[#FF5500] transition py-2 inline-block">Refunds</Link>
           </nav>
           <div className="flex items-center gap-2">
             <span>Powered by Kreeda Match Technologies</span>
