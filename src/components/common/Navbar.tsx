@@ -6,13 +6,16 @@ import {
   X, 
   ExternalLink,
   ChevronRight,
-  ShieldCheck
+  ShieldCheck,
+  Sun,
+  Moon
 } from 'lucide-react';
 
 export const Navbar: React.FC = () => {
   const { 
     currentPage, 
     theme,
+    toggleTheme,
     openKreedaBoundaryModal
   } = useApp();
 
@@ -195,6 +198,16 @@ export const Navbar: React.FC = () => {
             {/* Utility Divider & Controls */}
             <div className="flex items-center gap-1 xs:gap-1.5 pl-1.5 xs:pl-2 border-l border-black/10 dark:border-white/10">
               
+              {/* Light / Dark theme toggle */}
+              <button
+                onClick={(e) => toggleTheme(e)}
+                className="hidden xs:inline-flex p-2.5 rounded-none bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 text-[var(--kreeda-text-primary)] border border-black/10 dark:border-white/15 transition btn-tactile"
+                aria-label={theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme'}
+                title={theme === 'light' ? 'Dark theme' : 'Light theme'}
+              >
+                {theme === 'light' ? <Moon className="w-4 h-4" /> : <Sun className="w-4 h-4 text-[#F59E0B]" />}
+              </button>
+
               {/* Admin Desk Link Button */}
               <Link
                 to="/admin"
@@ -248,6 +261,13 @@ export const Navbar: React.FC = () => {
               >
                 Player Registration
               </Link>
+              <button
+                onClick={(e) => toggleTheme(e)}
+                className="xs:hidden w-full py-2.5 px-4 rounded-none text-[var(--kreeda-text-primary)] border border-black/10 dark:border-white/15 font-bold text-xs uppercase tracking-wider text-center flex items-center justify-center gap-2"
+              >
+                {theme === 'light' ? <Moon className="w-4 h-4" /> : <Sun className="w-4 h-4 text-[#F59E0B]" />}
+                {theme === 'light' ? 'Switch to Dark Theme' : 'Switch to Light Theme'}
+              </button>
               <Link
                 to="/admin"
                 onClick={() => setMobileMenuOpen(false)}
