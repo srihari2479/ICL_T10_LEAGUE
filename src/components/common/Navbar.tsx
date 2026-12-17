@@ -70,7 +70,7 @@ export const Navbar: React.FC = () => {
                 title: 'Kreeda App Match Center',
                 message: 'Official ball-by-ball commentary, points table & player telemetry are served via official Kreeda App infrastructure.'
               })}
-              className="text-[#FF5500] hover:text-[#FF661A] flex items-center gap-1 transition"
+              className="text-[#FF5500] hover:text-[#FF661A] flex items-center gap-1 transition py-2"
             >
               <span>Kreeda Match Hub</span>
               <ExternalLink className="w-3 h-3 text-[#FF5500]" />
@@ -80,7 +80,7 @@ export const Navbar: React.FC = () => {
 
             <Link 
               to="/tracker"
-              className="text-[var(--kreeda-text-secondary)] hover:text-[#FF5500] transition"
+              className="text-[var(--kreeda-text-secondary)] hover:text-[#FF5500] transition py-2 inline-block"
             >
               Track Application
             </Link>
@@ -132,7 +132,7 @@ export const Navbar: React.FC = () => {
             <div className="relative">
               <button
                 onClick={() => setRegisterDropdownOpen(!registerDropdownOpen)}
-                className="px-3 xs:px-4 py-1.5 xs:py-2 rounded-none bg-gradient-to-r from-[#FF5500] to-[#FF661A] hover:brightness-110 text-white font-black text-[11px] xs:text-xs sm:text-sm uppercase tracking-wider shadow-orange-glow transition btn-tactile whitespace-nowrap"
+                className="px-2.5 xs:px-4 py-2.5 rounded-none bg-gradient-to-r from-[#FF5500] to-[#FF661A] hover:brightness-110 text-white font-black text-[11px] xs:text-xs sm:text-sm uppercase tracking-wider shadow-orange-glow transition btn-tactile whitespace-nowrap"
               >
                 Join League
               </button>
@@ -193,12 +193,12 @@ export const Navbar: React.FC = () => {
             </div>
 
             {/* Utility Divider & Controls */}
-            <div className="flex items-center gap-1.5 pl-2 border-l border-black/10 dark:border-white/10">
+            <div className="flex items-center gap-1 xs:gap-1.5 pl-1.5 xs:pl-2 border-l border-black/10 dark:border-white/10">
               
               {/* Admin Desk Link Button */}
               <Link
                 to="/admin"
-                className="p-2 rounded-none bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 text-emerald-600 dark:text-emerald-400 border border-black/10 dark:border-white/15 transition btn-tactile"
+                className="hidden xs:inline-flex p-2.5 rounded-none bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 text-emerald-600 dark:text-emerald-400 border border-black/10 dark:border-white/15 transition btn-tactile"
                 title="Admin & Operations Center"
               >
                 <ShieldCheck className="w-4 h-4" />
@@ -207,7 +207,7 @@ export const Navbar: React.FC = () => {
               {/* Mobile Hamburger Button */}
               <button
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                className="lg:hidden p-2 rounded-none bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 text-[var(--kreeda-text-primary)] border border-black/10 dark:border-white/15"
+                className="lg:hidden p-2.5 rounded-none bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 text-[var(--kreeda-text-primary)] border border-black/10 dark:border-white/15"
                 aria-label="Toggle navigation menu"
               >
                 {mobileMenuOpen ? <X className="w-5 h-5 text-[#FF5500]" /> : <Menu className="w-5 h-5" />}
@@ -220,7 +220,7 @@ export const Navbar: React.FC = () => {
 
         {/* Mobile Navigation Drawer */}
         {mobileMenuOpen && (
-          <div className="lg:hidden bg-[var(--kreeda-surface)] border-b border-black/10 dark:border-white/15 px-6 py-5 space-y-2 animate-in slide-in-from-top-2 duration-200">
+          <div className="lg:hidden bg-[var(--kreeda-surface)] border-b border-black/10 dark:border-white/15 px-4 xs:px-6 py-4 space-y-1.5 animate-in max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain slide-in-from-top-2 duration-200">
             {navLinks.map((item) => {
               const isActive = currentPage === item.page;
               return (
@@ -247,6 +247,13 @@ export const Navbar: React.FC = () => {
                 className="w-full py-2.5 px-4 rounded-none bg-gradient-to-r from-[#FF5500] to-[#FF661A] text-white font-bold text-xs uppercase tracking-wider text-center shadow-orange-glow block"
               >
                 Player Registration
+              </Link>
+              <Link
+                to="/admin"
+                onClick={() => setMobileMenuOpen(false)}
+                className="xs:hidden w-full py-2.5 px-4 rounded-none text-emerald-600 dark:text-emerald-400 border border-black/10 dark:border-white/15 font-bold text-xs uppercase tracking-wider text-center flex items-center justify-center gap-2"
+              >
+                <ShieldCheck className="w-4 h-4" /> Admin &amp; Operations
               </Link>
               <Link
                 to="/register-influencer"
