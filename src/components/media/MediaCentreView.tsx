@@ -30,7 +30,7 @@ export const MediaCentreView: React.FC = () => {
       </div>
 
       {/* Filter Tabs */}
-      <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+      <div className="flex flex-wrap items-center gap-2">
         {['ALL', 'Official', 'Squads', 'Matches', 'Franchise'].map((cat) => (
           <button
             key={cat}

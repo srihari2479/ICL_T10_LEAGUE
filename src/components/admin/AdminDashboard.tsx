@@ -131,10 +131,10 @@ export const AdminDashboard: React.FC = () => {
 
       {/* Tabs Switcher: Players vs Influencers vs Tickets */}
       <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
-        <div className="flex items-center gap-2 p-1.5 rounded-none bg-[var(--kreeda-surface)] border border-black/10 dark:border-white/10 shadow-sm">
+        <div className="flex flex-wrap items-center gap-2 p-1.5 w-full sm:w-auto rounded-none bg-[var(--kreeda-surface)] border border-black/10 dark:border-white/10 shadow-sm">
           <button
             onClick={() => setActiveTab('PLAYERS')}
-            className={`px-4 py-2.5 rounded-none text-xs sm:text-sm font-bold transition btn-tactile ${
+            className={`flex-1 sm:flex-none px-3 xs:px-4 py-2.5 rounded-none text-xs sm:text-sm font-bold transition btn-tactile ${
               activeTab === 'PLAYERS'
                 ? 'bg-gradient-to-r from-[#FF5500] to-[#FF661A] text-white font-black shadow-orange-glow'
                 : 'text-[var(--kreeda-text-secondary)] hover:text-[var(--kreeda-text-primary)]'
@@ -145,7 +145,7 @@ export const AdminDashboard: React.FC = () => {
 
           <button
             onClick={() => setActiveTab('INFLUENCERS')}
-            className={`px-4 py-2.5 rounded-none text-xs sm:text-sm font-bold transition btn-tactile ${
+            className={`flex-1 sm:flex-none px-3 xs:px-4 py-2.5 rounded-none text-xs sm:text-sm font-bold transition btn-tactile ${
               activeTab === 'INFLUENCERS'
                 ? 'bg-gradient-to-r from-[#FF5500] to-[#FF661A] text-white font-black shadow-orange-glow'
                 : 'text-[var(--kreeda-text-secondary)] hover:text-[var(--kreeda-text-primary)]'
@@ -156,7 +156,7 @@ export const AdminDashboard: React.FC = () => {
 
           <button
             onClick={() => setActiveTab('TICKETS')}
-            className={`px-4 py-2.5 rounded-none text-xs sm:text-sm font-bold transition btn-tactile ${
+            className={`flex-1 sm:flex-none px-3 xs:px-4 py-2.5 rounded-none text-xs sm:text-sm font-bold transition btn-tactile ${
               activeTab === 'TICKETS'
                 ? 'bg-gradient-to-r from-[#FF5500] to-[#FF661A] text-white font-black shadow-orange-glow'
                 : 'text-[var(--kreeda-text-secondary)] hover:text-[var(--kreeda-text-primary)]'
@@ -168,12 +168,12 @@ export const AdminDashboard: React.FC = () => {
 
         {/* Franchise Filter (if Super Admin or Manager) */}
         {activeTab === 'PLAYERS' && (
-          <div className="flex items-center gap-2.5 text-sm">
+          <div className="flex flex-wrap items-center gap-2.5 text-sm w-full sm:w-auto">
             <span className="text-slate-400 font-medium">Franchise Filter:</span>
             <select
               value={selectedFranchiseFilter}
               onChange={(e) => setSelectedFranchiseFilter(e.target.value)}
-              className="px-4 py-2 rounded-none bg-[var(--kreeda-surface)] border border-black/10 dark:border-white/15 text-[var(--kreeda-text-primary)] text-sm focus:outline-none focus:border-[#FF5500]"
+              className="flex-1 min-w-0 sm:flex-none px-4 py-2 rounded-none bg-[var(--kreeda-surface)] border border-black/10 dark:border-white/15 text-[var(--kreeda-text-primary)] text-sm focus:outline-none focus:border-[#FF5500]"
             >
               <option value="all">All 8 Franchises</option>
               {FRANCHISES_DATA.map((f) => (
@@ -200,12 +200,12 @@ export const AdminDashboard: React.FC = () => {
         </div>
 
         {activeTab === 'PLAYERS' && (
-          <div className="flex items-center gap-2 overflow-x-auto no-scrollbar w-full sm:w-auto">
+          <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
             {['ALL', 'UNDER_REVIEW', 'VERIFIED', 'TRIAL_SCHEDULED', 'SHORTLISTED'].map((st) => (
               <button
                 key={st}
                 onClick={() => setStatusFilter(st)}
-                className={`px-3 py-1.5 rounded-none text-xs font-bold transition ${
+                className={`px-3 py-2 rounded-none text-xs font-bold transition ${
                   statusFilter === st
                     ? 'bg-[#FF8A00] text-[#070B14] font-black'
                     : 'text-slate-300 hover:text-white bg-white/5'

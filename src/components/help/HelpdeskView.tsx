@@ -63,7 +63,7 @@ export const HelpdeskView: React.FC = () => {
         <div className="lg:col-span-8 space-y-5">
           
           {/* Category Filter Pills */}
-          <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+          <div className="flex flex-wrap items-center gap-2">
             {['ALL', 'Registrations', 'Catchments & Franchises', 'Tickets', 'Kreeda App'].map((cat) => (
               <button
                 key={cat}
