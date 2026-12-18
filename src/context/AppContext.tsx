@@ -18,6 +18,9 @@ import {
 export type NavigationPage = 
   | 'home'
   | 'about'
+  | 'league'
+  | 'players'
+  | 'franchise'
   | 'teams'
   | 'zones'
   | 'fixtures'
@@ -34,6 +37,9 @@ export type NavigationPage =
 export const ROUTE_MAP: Record<string, NavigationPage> = {
   '/': 'home',
   '/about': 'about',
+  '/league': 'league',
+  '/players': 'players',
+  '/franchise': 'franchise',
   '/teams': 'teams',
   '/franchises': 'teams',
   '/districts': 'zones',
@@ -60,6 +66,9 @@ export const ROUTE_MAP: Record<string, NavigationPage> = {
 export const PAGE_TO_ROUTE: Record<NavigationPage, string> = {
   'home': '/',
   'about': '/about',
+  'league': '/league',
+  'players': '/players',
+  'franchise': '/franchise',
   'teams': '/teams',
   'zones': '/districts',
   'fixtures': '/fixtures',
@@ -160,6 +169,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   }, [location.pathname]);
 
   const [theme, setThemeState] = useState<'light' | 'dark'>(() => {
+    const forced = import.meta.env.DEV ? new URLSearchParams(window.location.search).get('theme') : null; // dev-only: ?theme=light for visual checks
+    if (forced === 'light' || forced === 'dark') return forced;
     const saved = localStorage.getItem('kreeda_theme');
     if (saved === 'light' || saved === 'dark') return saved;
     return 'dark'; // Default deep stadium midnight
