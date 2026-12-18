@@ -118,7 +118,7 @@ export const LeagueShowcaseStrip: React.FC = () => {
           />
           <div className="relative grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {OWNERSHIP_BENEFITS.map((b) => (
-              <div key={b.title} className="flex items-start gap-3.5 border border-white/10 bg-white/[0.04] [html.light_&]:bg-white [html.light_&]:border-[rgba(13,43,96,0.16)] [html.light_&]:shadow-[0_12px_28px_-20px_rgba(13,43,96,0.4)] p-4 rounded-none">
+              <div key={b.title} className="flex items-start gap-3.5 border border-white/10 bg-white/[0.04] [html.light_&]:!bg-white [html.light_&]:border-[rgba(13,43,96,0.16)] [html.light_&]:shadow-[0_12px_28px_-20px_rgba(13,43,96,0.4)] p-4 rounded-none">
                 <img src={b.icon} alt={b.title} className="w-10 h-10 object-contain shrink-0 [html.light_&]:brightness-0 [html.light_&]:opacity-80" />
                 <div>
                   <div className="font-bebas text-lg tracking-wide text-accent-ink">{b.title}</div>
