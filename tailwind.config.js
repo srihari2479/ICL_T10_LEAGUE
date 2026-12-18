@@ -39,6 +39,16 @@ export default {
           'text-muted-dark': '#64748B',
           'active-pill-dark': '#2E1911',
         },
+        // ONE brand palette: neutral navy scale + a single Vermilion accent.
+        // Channels live in CSS variables (index.css) so every utility supports /opacity and both themes.
+        accent: {
+          DEFAULT: 'rgb(var(--accent-rgb) / <alpha-value>)',      // fills, borders, icons
+          hover: 'rgb(var(--accent-hover-rgb) / <alpha-value>)',  // hover fill
+          ink: 'rgb(var(--accent-ink-rgb) / <alpha-value>)',      // accent TEXT (contrast-safe per theme)
+        },
+        // Status colours are semantic only (success / error / live). Never decorative.
+        success: 'rgb(var(--success-rgb) / <alpha-value>)',
+        danger: 'rgb(var(--danger-rgb) / <alpha-value>)',
         // Semantic Theme-Adaptive Tokens mapped via CSS variables
         app: {
           bg: 'var(--kreeda-bg)',
