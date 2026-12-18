@@ -1,4 +1,5 @@
 import React from 'react';
+import { PageHero } from '../ui/Section';
 import { useApp } from '../../context/AppContext';
 import { Trophy, ExternalLink } from "lucide-react";
 
@@ -11,44 +12,13 @@ export const AboutLeagueView: React.FC = () => {
     { title: 'Bowler Quota (Max 2 Overs)', desc: 'A minimum of 5 distinct bowlers must be utilized by the fielding captain.' },
     { title: '45-Second Strategic Timeout', desc: 'One tactical consultation allowed per innings at the end of the 5th over.' },
     { title: 'Sudden Death Super Over', desc: 'Tied matches are resolved with an immediate 1-over shootout with 3 nominated batters.' },
-    { title: 'Squad Size (16-18 Players)', desc: 'Each franchise roster must include certified local talent from approved catchment districts.' }
+    { title: 'Squad of 16 Players', desc: 'Two icon players, ten influencer players and four civilian players. A female brand icon represents the team outside the squad.' }
   ];
 
   return (
-    <div className="w-full py-6 sm:py-14 px-2.5 xs:px-4 sm:px-8 lg:px-12 xl:px-16 space-y-6 sm:space-y-12 pb-8 sm:pb-12">
+    <div className="w-full pt-0 pb-10 sm:pb-14 px-2.5 xs:px-4 sm:px-8 lg:px-12 xl:px-16 space-y-6 sm:space-y-12 pb-8 sm:pb-12">
       
-      {/* Header with 3D Trophy Banner */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-        <div className="lg:col-span-8 space-y-4">
-          <div className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold uppercase tracking-widest text-[#FF5500]">
-            <Trophy className="w-4 h-4 text-[#F59E0B]" />
-            <span>The Official League Story</span>
-          </div>
-          <h1 className="text-2xl sm:text-3xl md:text-4xl font-bebas text-[var(--kreeda-text-primary)] tracking-wide leading-tight">
-            DEMOCRATIZING CRICKET ACROSS THE TELUGU STATES
-          </h1>
-          <p className="text-sm sm:text-base text-[var(--kreeda-text-secondary)] leading-relaxed max-w-3xl">
-            Indian Champions League T10 was conceived to bridge the historic gap between grassroots talent in rural and semi-urban mandals and the professional floodlights of international stadiums.
-          </p>
-        </div>
-
-        <div className="lg:col-span-4 flex justify-center">
-          <div className="keep-dark relative w-72 sm:w-80 flex flex-col items-center group">
-            <div aria-hidden="true" className="absolute -inset-6 bg-[radial-gradient(circle_at_center,rgba(245,158,11,0.38)_0%,rgba(255,85,0,0.16)_45%,transparent_72%)] blur-xl animate-pulse-subtle pointer-events-none" />
-            <div className="relative w-full overflow-hidden rounded-none border-2 border-[#F59E0B]/60 bg-gradient-to-b from-[#1A243D] via-[#0A0F1D] to-[#0A0F1D] shadow-orange-glow px-4 pt-6 pb-4 flex flex-col items-center">
-              <img
-                src="/assets/icl/banners/trophy-about-page.webp"
-                alt="ICL T10 Official Championship Silverware"
-                className="h-60 sm:h-64 object-contain drop-shadow-[0_18px_30px_rgba(245,158,11,0.45)] group-hover:scale-105 transition-transform duration-500"
-              />
-              <div className="mt-3 w-full text-center border-t border-white/15 pt-3">
-                <div className="font-bebas text-xl tracking-widest text-[#FBBF24] keep-color">ICL WINGED GOLD TROPHY</div>
-                <div className="text-[11px] font-bold uppercase tracking-widest text-slate-200">₹1 Crore Prize Pool · Season 1</div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
+      <PageHero title="DEMOCRATIZING CRICKET ACROSS THE TELUGU STATES" description="ICL T10, the Influencer Cricket League, was conceived to bridge the gap between grassroots talent in rural and semi-urban mandals and the floodlights of international stadiums." watermark="ABOUT" image="/assets/icl/banners/about-us-BG-image.webp" />
 
       {/* Cinematic Night Stadium & Batter Showcase */}
       <div className="rounded-none overflow-hidden border-2 border-black/10 dark:border-white/15 bg-[#0A0F1D]">
@@ -61,11 +31,11 @@ export const AboutLeagueView: React.FC = () => {
 
       {/* Vision & Mission Cards */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div className="glass-card p-8 space-y-3 border-l-4 border-l-[#FF5500] shadow-sm dark:shadow-tactile border border-black/10 dark:border-white/10">
-          <div className="text-xs font-bold text-[#FF5500] uppercase tracking-widest">
+        <div className="glass-card p-8 space-y-3 border-l-4 border-l-accent shadow-sm dark:shadow-tactile border border-black/10 dark:border-white/10">
+          <div className="text-xs font-bold text-accent-ink uppercase tracking-widest">
             Our Vision
           </div>
-          <h2 className="text-xl sm:text-2xl font-bebas text-[var(--kreeda-text-primary)] tracking-wide">
+          <h2 className="font-bebas text-3xl sm:text-4xl lg:text-5xl leading-[1.05] tracking-wide text-[var(--kreeda-text-primary)]">
             A UNITED REGIONAL SPORTING FESTIVAL
           </h2>
           <p className="text-sm text-[var(--kreeda-text-secondary)] leading-relaxed">
@@ -73,15 +43,15 @@ export const AboutLeagueView: React.FC = () => {
           </p>
         </div>
 
-        <div className="glass-card p-6 sm:p-8 space-y-3 border-l-4 border-l-[#F59E0B] shadow-sm dark:shadow-tactile border border-black/10 dark:border-white/10">
-          <div className="text-xs font-bold text-[#F59E0B] uppercase tracking-widest">
+        <div className="glass-card p-6 sm:p-8 space-y-3 border-l-4 border-l-accent shadow-sm dark:shadow-tactile border border-black/10 dark:border-white/10">
+          <div className="text-xs font-bold text-accent-ink uppercase tracking-widest">
             The Catchment Philosophy
           </div>
-          <h2 className="text-xl sm:text-2xl font-bebas text-[var(--kreeda-text-primary)] tracking-wide">
+          <h2 className="font-bebas text-3xl sm:text-4xl lg:text-5xl leading-[1.05] tracking-wide text-[var(--kreeda-text-primary)]">
             DIRECT DISTRICT-TO-FRANCHISE SCOUTING
           </h2>
           <p className="text-sm text-[var(--kreeda-text-secondary)] leading-relaxed">
-            By grouping 45+ districts into 8 balanced regional franchises, ICL T10 guarantees that aspiring cricketers from Srikakulam to Adilabad, and Nizamabad to Chittoor have an authentic, transparent gateway to competitive cricket.
+            By grouping 54 districts into 8 balanced regional franchises, ICL T10 guarantees that aspiring cricketers from Srikakulam to Adilabad, and Nizamabad to Chittoor have an authentic, transparent gateway to competitive cricket.
           </p>
         </div>
       </div>
@@ -89,10 +59,10 @@ export const AboutLeagueView: React.FC = () => {
       {/* T10 Tournament Format & Rules */}
       <div className="space-y-6">
         <div>
-          <div className="text-xs font-bold text-[#FF5500] uppercase tracking-widest">
+          <div className="text-xs font-bold text-accent-ink uppercase tracking-widest">
             Match Protocol
           </div>
-          <h2 className="text-2xl sm:text-3xl font-bebas text-[var(--kreeda-text-primary)] tracking-wide">
+          <h2 className="font-bebas text-3xl sm:text-4xl lg:text-5xl leading-[1.05] tracking-wide text-[var(--kreeda-text-primary)]">
             OFFICIAL T10 RULES SUMMARY
           </h2>
           <p className="text-sm text-[var(--kreeda-text-secondary)] mt-1">
@@ -104,10 +74,10 @@ export const AboutLeagueView: React.FC = () => {
           {rules.map((rule, idx) => (
             <div
               key={idx}
-              className="glass-card p-5 space-y-2 border-2 border-black/10 dark:border-white/10 hover:border-[#FF5500]/40 transition shadow-sm dark:shadow-tactile"
+              className="glass-card p-5 space-y-2 border-2 border-black/10 dark:border-white/10 hover:border-accent/40 transition shadow-sm dark:shadow-tactile"
             >
               <div className="flex items-center gap-3">
-                <span className="w-8 h-8 rounded-none bg-gradient-to-r from-[#FF5500] to-[#FF661A] text-white font-bebas text-base flex items-center justify-center font-black">
+                <span className="w-8 h-8 rounded-none bg-accent text-white font-bebas text-base flex items-center justify-center font-black">
                   {idx + 1}
                 </span>
                 <span className="font-bebas text-xl text-[var(--kreeda-text-primary)] tracking-wide">{rule.title}</span>
@@ -124,7 +94,7 @@ export const AboutLeagueView: React.FC = () => {
       <div className="glass-card p-4 xs:p-6 sm:p-8 border-2 border-black/10 dark:border-white/10 space-y-4 shadow-xl">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 sm:gap-5">
           <div className="space-y-1.5 sm:space-y-2">
-            <span className="text-[11px] xs:text-xs font-bold uppercase tracking-widest text-[#FF5500]">
+            <span className="text-[11px] xs:text-xs font-bold uppercase tracking-widest text-accent-ink">
               Technical Governance &amp; Scoring Authority
             </span>
             <h3 className="font-bebas text-lg xs:text-xl sm:text-2xl text-[var(--kreeda-text-primary)] tracking-wide">
@@ -137,7 +107,7 @@ export const AboutLeagueView: React.FC = () => {
 
           <button
             onClick={() => openKreedaBoundaryModal()}
-            className="py-2.5 sm:py-3 px-4 sm:px-5 rounded-none bg-gradient-to-r from-[#FF5500] to-[#FF661A] text-white font-bold text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-2 transition self-stretch sm:self-auto flex-shrink-0 shadow-orange-glow btn-tactile whitespace-nowrap"
+            className="py-2.5 sm:py-3 px-4 sm:px-5 rounded-none bg-accent text-white font-bold text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-2 transition self-stretch sm:self-auto flex-shrink-0 btn-tactile whitespace-nowrap"
           >
             <span>Read Architecture Boundary</span>
             <ExternalLink className="w-4 h-4 text-white" />
@@ -149,7 +119,7 @@ export const AboutLeagueView: React.FC = () => {
       <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 pb-4">
         <button
           onClick={() => setCurrentPage('register-player')}
-          className="w-full sm:w-auto py-3.5 px-6 sm:px-7 rounded-none sm:rounded-none bg-gradient-to-r from-[#FF5500] to-[#FF661A] hover:brightness-110 text-white font-bebas text-base sm:text-lg tracking-wider uppercase font-black transition shadow-orange-glow btn-tactile text-center justify-center"
+          className="w-full sm:w-auto py-3.5 px-6 sm:px-7 rounded-none sm:rounded-none bg-accent hover:brightness-110 text-white font-bebas text-base sm:text-lg tracking-wider uppercase font-black transition btn-tactile text-center justify-center"
         >
           Enroll for Player Trials
         </button>
