@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { PageHero } from '../ui/Section';
 import { useApp } from '../../context/AppContext';
 import { InfluencerApplication, StateType } from '../../types';
 import { triggerCelebration } from '../../utils/celebrate';
@@ -63,10 +64,10 @@ export const InfluencerRegistrationWizard: React.FC = () => {
       <div className="w-full py-8 xs:py-12 px-3 xs:px-4 sm:px-8 max-w-3xl mx-auto">
         <div className="glass-card p-4 xs:p-8 border-2 border-black/10 dark:border-white/15 relative overflow-hidden space-y-6 shadow-xl">
           <div className="text-center space-y-2">
-            <div className="w-16 h-16 rounded-none bg-[#FF5500]/15 border border-[#FF5500]/30 text-[#FF5500] flex items-center justify-center mx-auto shadow-sm">
+            <div className="w-16 h-16 rounded-none bg-accent/15 border border-accent/30 text-accent-ink flex items-center justify-center mx-auto shadow-sm">
               <CheckCircle2 className="w-10 h-10" />
             </div>
-            <h2 className="text-xl sm:text-2xl font-bebas text-[var(--kreeda-text-primary)] tracking-wide">
+            <h2 className="font-bebas text-3xl sm:text-4xl lg:text-5xl leading-[1.05] tracking-wide text-[var(--kreeda-text-primary)]">
               CREATOR ACCREDITATION SUBMITTED!
             </h2>
             <p className="text-sm text-[var(--kreeda-text-secondary)]">
@@ -78,11 +79,11 @@ export const InfluencerRegistrationWizard: React.FC = () => {
             <div className="flex flex-col-reverse xs:flex-row xs:items-center justify-between gap-3 pb-3 border-b border-black/10 dark:border-white/10">
               <div>
                 <span className="text-xs uppercase font-bold text-[var(--kreeda-text-muted)]">Creator Tracking ID</span>
-                <div className="font-bebas text-2xl text-[#FF5500] tracking-wider mt-0.5">
+                <div className="font-bebas text-2xl text-accent-ink tracking-wider mt-0.5">
                   {submittedApp.applicationId}
                 </div>
               </div>
-              <span className="px-3 py-1 rounded-none bg-emerald-500/15 border border-emerald-500/30 text-emerald-600 dark:text-emerald-400 text-xs font-black uppercase font-bebas tracking-wider">
+              <span className="px-3 py-1 rounded-none bg-success/15 border border-success/30 text-success dark:text-success text-xs font-black uppercase font-bebas tracking-wider">
                 {submittedApp.status}
               </span>
             </div>
@@ -94,11 +95,11 @@ export const InfluencerRegistrationWizard: React.FC = () => {
               </div>
               <div>
                 <span className="text-xs text-[var(--kreeda-text-muted)] block font-medium">Platform &amp; Handle</span>
-                <span className="font-bold text-[#FF5500] text-base">{submittedApp.primaryPlatform} ({submittedApp.platformHandle})</span>
+                <span className="font-bold text-accent-ink text-base">{submittedApp.primaryPlatform} ({submittedApp.platformHandle})</span>
               </div>
               <div>
                 <span className="text-xs text-[var(--kreeda-text-muted)] block font-medium">Audience Reach</span>
-                <span className="font-bold text-[#F59E0B] text-base">{submittedApp.followerCount} Followers</span>
+                <span className="font-bold text-accent-ink text-base">{submittedApp.followerCount} Followers</span>
               </div>
               <div>
                 <span className="text-xs text-[var(--kreeda-text-muted)] block font-medium">Role Preference</span>
@@ -109,7 +110,7 @@ export const InfluencerRegistrationWizard: React.FC = () => {
 
           <button
             onClick={() => navigateToTrackerWithId(submittedApp.applicationId)}
-            className="w-full py-3.5 px-6 rounded-none bg-gradient-to-r from-[#FF5500] to-[#FF661A] hover:brightness-110 text-white font-bebas text-lg tracking-wider uppercase font-black flex items-center justify-center gap-2 shadow-orange-glow transition btn-tactile"
+            className="w-full py-3.5 px-6 rounded-none bg-accent hover:brightness-110 text-white font-bebas text-lg tracking-wider uppercase font-black flex items-center justify-center gap-2 transition btn-tactile"
           >
             <span>Track Creator Accreditation Status</span>
             <ArrowRight className="w-5 h-5 text-white" />
@@ -120,17 +121,16 @@ export const InfluencerRegistrationWizard: React.FC = () => {
   }
 
   return (
-    <div className="w-full py-6 sm:py-14 px-2.5 xs:px-4 sm:px-8 max-w-4xl mx-auto">
+    <div className="w-full pt-0 pb-8 sm:pb-12 px-2.5 xs:px-4 sm:px-8 max-w-4xl mx-auto">
+      <PageHero title="CREATOR REGISTRATION" description="Bring your audience to the league and apply for official accreditation." watermark="CREATOR" />
+      <div className="h-6 sm:h-10" />
       <div className="glass-card p-3.5 xs:p-6 sm:p-10 space-y-6 sm:space-y-8 border-2 border-black/10 dark:border-white/15 shadow-xl">
         
         {/* Header */}
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-4 border-b border-black/10 dark:border-white/10">
           <div>
-            <div className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold uppercase tracking-widest text-[#FF5500] mb-1">
-              <Flame className="w-4 h-4 text-[#F59E0B]" />
-              <span>Official Creator Program</span>
-            </div>
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bebas text-[var(--kreeda-text-primary)] tracking-wide">
+            <span className="block h-1 w-12 bg-accent mb-3" aria-hidden="true" />
+            <h2 className="font-bebas text-3xl sm:text-4xl lg:text-5xl leading-[1.05] tracking-wide text-[var(--kreeda-text-primary)]">
               INFLUENCER &amp; CREATOR PORTAL
             </h2>
             <p className="text-xs sm:text-base text-[var(--kreeda-text-secondary)] mt-1 leading-relaxed">
@@ -139,7 +139,7 @@ export const InfluencerRegistrationWizard: React.FC = () => {
           </div>
 
           {/* Kreeda VIP Pass Badge Thumbnail */}
-          <div className="w-16 h-16 rounded-none overflow-hidden border border-[#F59E0B]/40 shadow-sm flex-shrink-0 hidden sm:block">
+          <div className="w-16 h-16 rounded-none overflow-hidden border border-accent/40 shadow-sm flex-shrink-0 hidden sm:block">
             <img src="/assets/kreeda/kreeda_vip_pass_badge.jpg" alt="VIP Pass" className="w-full h-full object-cover" />
           </div>
         </div>
@@ -157,7 +157,7 @@ export const InfluencerRegistrationWizard: React.FC = () => {
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
                 placeholder="e.g. Ramesh Reddy (Telugu Cricket Talks)"
-                className="w-full px-3.5 sm:px-4 py-2.5 sm:py-3 rounded-none sm:rounded-none bg-[var(--kreeda-surface)] border border-black/10 dark:border-white/10 text-[var(--kreeda-text-primary)] placeholder-[var(--kreeda-text-muted)] text-xs sm:text-sm focus:outline-none focus:border-[#FF5500]"
+                className="w-full px-3.5 sm:px-4 py-2.5 sm:py-3 rounded-none sm:rounded-none bg-[var(--kreeda-surface)] border border-black/10 dark:border-white/10 text-[var(--kreeda-text-primary)] placeholder-[var(--kreeda-text-muted)] text-xs sm:text-sm focus:outline-none focus:border-accent"
                 required
               />
             </div>
@@ -171,7 +171,7 @@ export const InfluencerRegistrationWizard: React.FC = () => {
                 value={mobile}
                 onChange={(e) => setMobile(e.target.value)}
                 placeholder="98490 12345"
-                className="w-full px-3.5 sm:px-4 py-2.5 sm:py-3 rounded-none sm:rounded-none bg-[var(--kreeda-surface)] border border-black/10 dark:border-white/10 text-[var(--kreeda-text-primary)] placeholder-[var(--kreeda-text-muted)] text-xs sm:text-sm focus:outline-none focus:border-[#FF5500]"
+                className="w-full px-3.5 sm:px-4 py-2.5 sm:py-3 rounded-none sm:rounded-none bg-[var(--kreeda-surface)] border border-black/10 dark:border-white/10 text-[var(--kreeda-text-primary)] placeholder-[var(--kreeda-text-muted)] text-xs sm:text-sm focus:outline-none focus:border-accent"
                 required
               />
             </div>
@@ -185,7 +185,7 @@ export const InfluencerRegistrationWizard: React.FC = () => {
               <select
                 value={primaryPlatform}
                 onChange={(e) => setPrimaryPlatform(e.target.value as InfluencerApplication['primaryPlatform'])}
-                className="w-full px-3.5 sm:px-4 py-2.5 sm:py-3 rounded-none sm:rounded-none bg-[var(--kreeda-surface)] border border-black/10 dark:border-white/10 text-[var(--kreeda-text-primary)] text-xs sm:text-sm focus:outline-none focus:border-[#FF5500]"
+                className="w-full px-3.5 sm:px-4 py-2.5 sm:py-3 rounded-none sm:rounded-none bg-[var(--kreeda-surface)] border border-black/10 dark:border-white/10 text-[var(--kreeda-text-primary)] text-xs sm:text-sm focus:outline-none focus:border-accent"
               >
                 <option value="Instagram">Instagram</option>
                 <option value="YouTube">YouTube</option>
@@ -203,7 +203,7 @@ export const InfluencerRegistrationWizard: React.FC = () => {
                 value={platformHandle}
                 onChange={(e) => setPlatformHandle(e.target.value)}
                 placeholder="@mycreatorshow"
-                className="w-full px-3.5 sm:px-4 py-2.5 sm:py-3 rounded-none sm:rounded-none bg-[var(--kreeda-surface)] border border-black/10 dark:border-white/10 text-[var(--kreeda-text-primary)] placeholder-[var(--kreeda-text-muted)] text-xs sm:text-sm focus:outline-none focus:border-[#FF5500]"
+                className="w-full px-3.5 sm:px-4 py-2.5 sm:py-3 rounded-none sm:rounded-none bg-[var(--kreeda-surface)] border border-black/10 dark:border-white/10 text-[var(--kreeda-text-primary)] placeholder-[var(--kreeda-text-muted)] text-xs sm:text-sm focus:outline-none focus:border-accent"
                 required
               />
             </div>
@@ -217,7 +217,7 @@ export const InfluencerRegistrationWizard: React.FC = () => {
                 value={followerCount}
                 onChange={(e) => setFollowerCount(e.target.value)}
                 placeholder="e.g. 150K"
-                className="w-full px-3.5 sm:px-4 py-2.5 sm:py-3 rounded-none sm:rounded-none bg-[var(--kreeda-surface)] border border-black/10 dark:border-white/10 text-[var(--kreeda-text-primary)] placeholder-[var(--kreeda-text-muted)] text-xs sm:text-sm focus:outline-none focus:border-[#FF5500]"
+                className="w-full px-3.5 sm:px-4 py-2.5 sm:py-3 rounded-none sm:rounded-none bg-[var(--kreeda-surface)] border border-black/10 dark:border-white/10 text-[var(--kreeda-text-primary)] placeholder-[var(--kreeda-text-muted)] text-xs sm:text-sm focus:outline-none focus:border-accent"
                 required
               />
             </div>
@@ -231,7 +231,7 @@ export const InfluencerRegistrationWizard: React.FC = () => {
               <select
                 value={contentNiche}
                 onChange={(e) => setContentNiche(e.target.value as InfluencerApplication['contentNiche'])}
-                className="w-full px-3.5 sm:px-4 py-2.5 sm:py-3 rounded-none sm:rounded-none bg-[var(--kreeda-surface)] border border-black/10 dark:border-white/10 text-[var(--kreeda-text-primary)] text-xs sm:text-sm focus:outline-none focus:border-[#FF5500]"
+                className="w-full px-3.5 sm:px-4 py-2.5 sm:py-3 rounded-none sm:rounded-none bg-[var(--kreeda-surface)] border border-black/10 dark:border-white/10 text-[var(--kreeda-text-primary)] text-xs sm:text-sm focus:outline-none focus:border-accent"
               >
                 <option value="Cricket Commentary">Cricket Commentary &amp; Tactical Analysis</option>
                 <option value="Comedy & Entertainment">Comedy, Roasts &amp; Entertainment</option>
@@ -247,7 +247,7 @@ export const InfluencerRegistrationWizard: React.FC = () => {
               <select
                 value={collaborationPreference}
                 onChange={(e) => setCollaborationPreference(e.target.value as InfluencerApplication['collaborationPreference'])}
-                className="w-full px-3.5 sm:px-4 py-2.5 sm:py-3 rounded-none sm:rounded-none bg-[var(--kreeda-surface)] border border-black/10 dark:border-white/10 text-[var(--kreeda-text-primary)] text-xs sm:text-sm focus:outline-none focus:border-[#FF5500]"
+                className="w-full px-3.5 sm:px-4 py-2.5 sm:py-3 rounded-none sm:rounded-none bg-[var(--kreeda-surface)] border border-black/10 dark:border-white/10 text-[var(--kreeda-text-primary)] text-xs sm:text-sm focus:outline-none focus:border-accent"
               >
                 <option value="Matchday Live Dugout Presenter">Matchday Live Dugout Presenter</option>
                 <option value="Digital Team Creator">Dedicated Franchise Digital Creator</option>
@@ -266,7 +266,7 @@ export const InfluencerRegistrationWizard: React.FC = () => {
                 value={city}
                 onChange={(e) => setCity(e.target.value)}
                 placeholder="e.g. Hyderabad, Vizag, Vijayawada, Warangal"
-                className="w-full px-3.5 sm:px-4 py-2.5 sm:py-3 rounded-none sm:rounded-none bg-[var(--kreeda-surface)] border border-black/10 dark:border-white/10 text-[var(--kreeda-text-primary)] placeholder-[var(--kreeda-text-muted)] text-xs sm:text-sm focus:outline-none focus:border-[#FF5500]"
+                className="w-full px-3.5 sm:px-4 py-2.5 sm:py-3 rounded-none sm:rounded-none bg-[var(--kreeda-surface)] border border-black/10 dark:border-white/10 text-[var(--kreeda-text-primary)] placeholder-[var(--kreeda-text-muted)] text-xs sm:text-sm focus:outline-none focus:border-accent"
               />
             </div>
 
@@ -277,7 +277,7 @@ export const InfluencerRegistrationWizard: React.FC = () => {
               <select
                 value={state}
                 onChange={(e) => setState(e.target.value as StateType)}
-                className="w-full px-3.5 sm:px-4 py-2.5 sm:py-3 rounded-none sm:rounded-none bg-[var(--kreeda-surface)] border border-black/10 dark:border-white/10 text-[var(--kreeda-text-primary)] text-xs sm:text-sm focus:outline-none focus:border-[#FF5500]"
+                className="w-full px-3.5 sm:px-4 py-2.5 sm:py-3 rounded-none sm:rounded-none bg-[var(--kreeda-surface)] border border-black/10 dark:border-white/10 text-[var(--kreeda-text-primary)] text-xs sm:text-sm focus:outline-none focus:border-accent"
               >
                 <option value="Telangana">Telangana</option>
                 <option value="Andhra Pradesh">Andhra Pradesh</option>
@@ -288,7 +288,7 @@ export const InfluencerRegistrationWizard: React.FC = () => {
           <div className="pt-4 border-t border-black/10 dark:border-white/10">
             <button
               type="submit"
-              className="w-full py-3.5 sm:py-4 px-5 sm:px-6 rounded-none sm:rounded-none bg-gradient-to-r from-[#FF5500] to-[#FF661A] hover:brightness-110 text-white font-bebas text-lg sm:text-xl tracking-wider uppercase font-black flex items-center justify-center gap-2 shadow-orange-glow transition btn-tactile"
+              className="w-full py-3.5 sm:py-4 px-5 sm:px-6 rounded-none sm:rounded-none bg-accent hover:brightness-110 text-white font-bebas text-lg sm:text-xl tracking-wider uppercase font-black flex items-center justify-center gap-2 transition btn-tactile"
             >
               <Flame className="w-5 h-5 text-white" />
               <span>Submit Creator Application</span>
