@@ -1,14 +1,15 @@
 import React, { useState } from 'react';
 import { useApp } from '../../context/AppContext';
-import { FRANCHISES_DATA } from '../../data/franchisesData';
+import { useFranchises } from '../../hooks/useLeagueData';
 import { Franchise } from '../../types';
 import { Shield, MapPin, ChevronRight } from "lucide-react";
 
 export const FranchiseGrid: React.FC = () => {
   const { setSelectedFranchise, setCurrentPage } = useApp();
+  const { franchises } = useFranchises();
   const [filterState, setFilterState] = useState<'ALL' | 'Andhra Pradesh' | 'Telangana'>('ALL');
 
-  const filteredFranchises = FRANCHISES_DATA.filter((f) => {
+  const filteredFranchises = franchises.filter((f) => {
     if (filterState === 'ALL') return true;
     return f.state === filterState;
   });
@@ -18,17 +19,15 @@ export const FranchiseGrid: React.FC = () => {
   };
 
   return (
-    <section className="py-10 sm:py-14 w-full px-4 sm:px-8 lg:px-12 xl:px-16 border-b border-black/10 dark:border-white/10 transition-colors duration-200">
-      <div className="w-full space-y-6 sm:space-y-8">
+    <section className="arena adaptive grid-fx relative overflow-hidden w-full border-b border-white/10 px-4 sm:px-8 lg:px-12 xl:px-16 py-14 sm:py-20 lg:py-24">
+      <span aria-hidden="true" className="watermark right-[-2%] top-6 hidden sm:block">TEAMS</span>
+      <div className="mx-auto w-full max-w-7xl space-y-10 sm:space-y-12">
         
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div>
-            <div className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold uppercase tracking-widest text-[#FF5500] mb-1">
-              <Shield className="w-4 h-4 text-[#F59E0B]" />
-              <span>Official 8 Franchises</span>
-            </div>
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bebas text-[var(--kreeda-text-primary)] tracking-wide">
+            <span className="block h-1 w-12 bg-accent mb-3" aria-hidden="true" />
+            <h2 className="font-bebas text-4xl sm:text-5xl lg:text-6xl leading-[0.98] tracking-wide text-[var(--kreeda-text-primary)]">
               REGIONAL POWERHOUSES
             </h2>
             <p className="text-xs sm:text-sm md:text-base text-[var(--kreeda-text-secondary)] max-w-2xl mt-1 leading-relaxed">
@@ -37,14 +36,14 @@ export const FranchiseGrid: React.FC = () => {
           </div>
 
           {/* Filter Pills with Dynamic Theme */}
-          <div className="flex items-center gap-1.5 p-1 rounded-none bg-white dark:bg-[#0D1424] border border-black/10 dark:border-white/15 self-start md:self-auto shadow-sm">
+          <div className="flex items-center gap-1.5 p-1 rounded-none bg-white/5 border border-white/15 self-start md:self-auto">
             {(['ALL', 'Andhra Pradesh', 'Telangana'] as const).map((tab) => (
               <button
                 key={tab}
                 onClick={() => setFilterState(tab)}
                 className={`px-3 sm:px-4 py-1.5 rounded-none text-xs font-bold transition-all btn-tactile ${
                   filterState === tab
-                    ? 'bg-gradient-to-r from-[#FF5500] to-[#FF661A] text-white font-black shadow-orange-glow'
+                    ? 'bg-accent text-white font-black'
                     : 'text-[var(--kreeda-text-secondary)] hover:text-[var(--kreeda-text-primary)]'
                 }`}
               >
@@ -55,94 +54,62 @@ export const FranchiseGrid: React.FC = () => {
         </div>
 
         {/* 8 Franchises Grid - 4 Columns on XL, 2 on MD, 1 on Mobile */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+        <div className="flex sm:grid overflow-x-auto sm:overflow-visible snap-x snap-mandatory sm:snap-none -mx-4 px-4 sm:mx-0 sm:px-0 pb-3 sm:pb-0 no-scrollbar sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
           {filteredFranchises.map((team) => {
             const captain = team.squad.find((s) => s.isCaptain)?.name || 'Announced soon';
             
             return (
-              <div
+              <button
+                type="button"
                 key={team.id}
                 onClick={() => handleCardClick(team)}
-                className="glass-card-interactive group cursor-pointer p-4 sm:p-5 flex flex-col justify-between relative overflow-hidden shadow-sm dark:shadow-tactile"
+                className="panel group text-left relative overflow-hidden flex flex-col shrink-0 w-[78%] xs:w-[70%] snap-start sm:w-auto min-h-[19rem] sm:min-h-[21rem] p-5 hover:-translate-y-1 hover:shadow-[0_24px_50px_-20px_rgba(255,85,0,0.45)]"
               >
-                {/* Top team color glow accent */}
-                <div 
-                  className="absolute top-0 left-0 right-0 h-1.5" 
-                  style={{ backgroundColor: team.primaryColor }}
-                />
-
-                <div className="space-y-3.5">
-                  {/* Top Row: Official Kreeda Crest & Hub Badge */}
-                  <div className="flex items-start justify-between gap-3">
-                    <div className="relative w-12 h-12 sm:w-14 sm:h-14 rounded-none overflow-hidden border-2 border-black/10 dark:border-white/10 group-hover:border-[#FF5500] transition-colors shadow-sm bg-[var(--kreeda-surface-elevated)] flex-shrink-0">
-                      {team.crestImage ? (
-                        <img 
-                          src={team.crestImage} 
-                          alt={team.name} 
-                          className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
-                        />
-                      ) : (
-                        <div 
-                          className="w-full h-full flex items-center justify-center font-bebas text-lg text-[var(--kreeda-text-primary)] font-bold"
-                          style={{ backgroundColor: `${team.primaryColor}30` }}
-                        >
-                          {team.shortCode}
-                        </div>
-                      )}
-                    </div>
-
-                    <div className="text-right">
-                      <span className="inline-block px-2.5 py-0.5 rounded-none bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 text-[11px] font-bold text-[var(--kreeda-text-primary)]">
-                        {team.state === 'Andhra Pradesh' ? 'Andhra' : 'Telangana'}
-                      </span>
-                      <div className="text-[11px] text-[var(--kreeda-text-muted)] font-medium flex items-center justify-end gap-1 mt-1">
-                        <MapPin className="w-3 h-3 text-[#FF5500]" />
-                        <span>{team.hub}</span>
-                      </div>
-                    </div>
+                <span aria-hidden="true" className="absolute -right-3 top-6 font-bebas text-[8.5rem] leading-none text-transparent [-webkit-text-stroke:1.5px_rgba(255,255,255,0.10)] group-hover:[-webkit-text-stroke-color:rgba(255,85,0,0.55)] transition-colors">
+                  {team.shortCode}
+                </span>
+                <div className="relative flex items-start justify-between gap-3">
+                  <div className="w-16 h-16 overflow-hidden border border-white/20 group-hover:border-accent transition-colors bg-white/5 flex-shrink-0">
+                    {team.crestImage ? (
+                      <img src={team.crestImage} alt={team.name} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300" />
+                    ) : (
+                      <div className="w-full h-full flex items-center justify-center font-bebas text-xl text-white bg-accent/15">{team.shortCode}</div>
+                    )}
                   </div>
+                  <span className="px-2.5 py-0.5 border border-white/20 text-[11px] font-semibold text-white">
+                    {team.state === 'Andhra Pradesh' ? 'Andhra' : 'Telangana'}
+                  </span>
+                </div>
 
-                  {/* Team Name & Tagline */}
+                <div className="relative mt-auto pt-10 space-y-3">
                   <div>
-                    <h3 className="font-bebas text-lg sm:text-xl text-[var(--kreeda-text-primary)] group-hover:text-[#FF5500] transition-colors leading-tight">
-                      {team.name}
-                    </h3>
-                    <p className="text-xs text-[#FF5500] italic font-medium mt-0.5 line-clamp-1">
-                      "{team.tagline}"
-                    </p>
+                    <h3 className="font-bebas text-3xl leading-[0.95] tracking-wide text-white group-hover:text-accent-ink transition-colors">{team.name}</h3>
+                    <p className="mt-1 text-xs text-[var(--kreeda-text-secondary)] line-clamp-1">{team.tagline}</p>
                   </div>
-
-                  {/* Team Details Summary */}
-                  <div className="pt-2.5 border-t border-black/10 dark:border-white/10 space-y-1 text-xs text-[var(--kreeda-text-secondary)]">
-                    <div className="flex items-center justify-between">
-                      <span className="text-[var(--kreeda-text-muted)]">Zone:</span>
-                      <span className="text-[var(--kreeda-text-primary)] font-semibold">{team.zone}</span>
+                  <dl className="grid grid-cols-2 gap-px bg-white/10 border border-white/10 text-xs">
+                    <div className="cell p-2.5">
+                      <dt className="text-[var(--kreeda-text-muted)]">Home hub</dt>
+                      <dd className="mt-0.5 font-semibold text-white flex items-center gap-1 truncate"><MapPin className="w-3 h-3 text-accent-ink flex-shrink-0" />{team.hub}</dd>
                     </div>
-                    <div className="flex items-center justify-between">
-                      <span className="text-[var(--kreeda-text-muted)]">Captain:</span>
-                      <span className="text-[#F59E0B] font-semibold">{captain}</span>
+                    <div className="cell p-2.5">
+                      <dt className="text-[var(--kreeda-text-muted)]">Districts</dt>
+                      <dd className="mt-0.5 font-bebas text-xl leading-none text-accent-ink">{team.catchmentDistricts.length}</dd>
                     </div>
-                    <div className="flex items-center justify-between">
-                      <span className="text-[var(--kreeda-text-muted)]">Districts Mapped:</span>
-                      <span className="text-[#FF5500] font-bold">{team.catchmentDistricts.length} Districts</span>
-                    </div>
+                  </dl>
+                  <div className="flex items-center justify-between text-xs font-semibold text-[var(--kreeda-text-secondary)]">
+                    <span>Captain: <span className="text-white">{captain}</span></span>
+                    <ChevronRight className="w-4 h-4 text-accent-ink group-hover:translate-x-1 transition-transform" />
                   </div>
                 </div>
-
-                {/* Footer Action */}
-                <div className="mt-5 pt-3 border-t border-black/10 dark:border-white/10 flex items-center justify-between text-xs sm:text-sm font-bold text-[#FF5500] group-hover:text-[#FF661A] transition">
-                  <span className="font-bebas text-base tracking-wider uppercase">View Squad &amp; Roster</span>
-                  <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                </div>
-              </div>
+              </button>
             );
           })}
         </div>
 
         {/* Catchment search CTA banner with Kreeda assets */}
-        <div className="p-6 rounded-none bg-gradient-to-r from-[#FF5500]/10 via-[#F59E0B]/10 to-transparent border border-orange-500/25 flex flex-col md:flex-row items-center justify-between gap-5 text-center md:text-left shadow-sm dark:shadow-tactile">
+        <div className="p-6 sm:p-8 rounded-none bg-accent/10 border border-accent/40 flex flex-col md:flex-row items-center justify-between gap-5 text-center md:text-left shadow-sm dark:shadow-tactile">
           <div className="flex items-center gap-4">
-            <div className="w-14 h-14 rounded-none bg-[var(--kreeda-surface)] border border-orange-500/30 p-1 flex-shrink-0 hidden sm:block">
+            <div className="w-14 h-14 rounded-none bg-[var(--kreeda-surface)] border border-accent/30 p-1 flex-shrink-0 hidden sm:block">
               <img src="/assets/kreeda/kreeda_vip_pass_badge.jpg" alt="VIP Pass" className="w-full h-full object-cover rounded-none" />
             </div>
             <div>
@@ -157,7 +124,7 @@ export const FranchiseGrid: React.FC = () => {
 
           <button
             onClick={() => setCurrentPage('zones')}
-            className="py-3 px-6 rounded-none bg-gradient-to-r from-[#FF5500] to-[#FF661A] hover:brightness-110 text-white font-bebas text-base uppercase tracking-wider font-black flex items-center gap-2 transition btn-tactile flex-shrink-0 shadow-orange-glow"
+            className="py-3 px-6 rounded-none bg-accent hover:brightness-110 text-white font-bebas text-base uppercase tracking-wider font-black flex items-center gap-2 transition btn-tactile flex-shrink-0"
           >
             <span>Launch District Finder</span>
             <ChevronRight className="w-4 h-4 text-white" />
