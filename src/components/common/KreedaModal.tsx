@@ -9,10 +9,10 @@ export const KreedaModal: React.FC = () => {
 
   return (
     <div className="fixed inset-0 z-50 flex items-start sm:items-center justify-center p-2.5 xs:p-3 sm:p-6 bg-black/80 backdrop-blur-md animate-in fade-in duration-200 overflow-y-auto">
-      <div className="bg-[var(--kreeda-surface)] border-2 border-black/10 dark:border-white/15 rounded-none sm:rounded-none max-w-xl w-full p-4 xs:p-5 sm:p-8 shadow-2xl relative my-auto max-h-[92vh] overflow-y-auto space-y-4 sm:space-y-5">
+      <div className="arena grid-fx modal-shell max-w-xl w-full p-4 xs:p-5 sm:p-8 relative my-auto max-h-[92vh] overflow-y-auto space-y-4 sm:space-y-5">
         
         {/* Glow orb */}
-        <div className="absolute -top-24 -right-24 w-56 h-56 bg-[#FF5500]/15 rounded-none blur-3xl pointer-events-none" />
+        <div className="absolute -top-24 -right-24 w-56 h-56 bg-accent/15 rounded-none blur-3xl pointer-events-none" />
         
         {/* Header with Kreeda Logo Asset */}
         <div className="flex items-start justify-between gap-3 pb-3 sm:pb-4 border-b border-black/10 dark:border-white/10">
@@ -24,7 +24,7 @@ export const KreedaModal: React.FC = () => {
               <h3 className="font-bebas text-lg xs:text-xl sm:text-2xl text-[var(--kreeda-text-primary)] tracking-wide leading-tight">
                 {kreedaModalContext?.title || 'KREEDA APP SYSTEM OF RECORD'}
               </h3>
-              <p className="text-[11px] xs:text-xs text-[#FF5500] font-bold leading-snug">
+              <p className="text-[11px] xs:text-xs text-accent-ink font-bold leading-snug">
                 Official Cricket Telemetry &amp; Live Analytics Boundary
               </p>
             </div>
@@ -34,7 +34,7 @@ export const KreedaModal: React.FC = () => {
             className="p-1.5 sm:p-2 rounded-none text-[var(--kreeda-text-muted)] hover:text-[var(--kreeda-text-primary)] hover:bg-black/5 dark:hover:bg-white/10 transition btn-tactile flex-shrink-0"
             aria-label="Close modal"
           >
-            <X className="w-5 h-5 sm:w-6 sm:h-6 text-[#FF5500]" />
+            <X className="w-5 h-5 sm:w-6 sm:h-6 text-accent-ink" />
           </button>
         </div>
 
@@ -45,9 +45,9 @@ export const KreedaModal: React.FC = () => {
           </p>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-            <div className="p-4 rounded-none bg-[var(--kreeda-surface-elevated)] border border-[#FF5500]/30 space-y-2">
-              <div className="flex items-center gap-2 font-bebas text-base text-[#FF5500] uppercase tracking-wider">
-                <CheckCircle2 className="w-4 h-4 text-[#FF5500]" />
+            <div className="p-4 rounded-none bg-[var(--kreeda-surface-elevated)] border border-accent/30 space-y-2">
+              <div className="flex items-center gap-2 font-bebas text-base text-accent-ink uppercase tracking-wider">
+                <CheckCircle2 className="w-4 h-4 text-accent-ink" />
                 <span>Kreeda App Core</span>
               </div>
               <ul className="space-y-1.5 text-[var(--kreeda-text-secondary)] text-xs font-medium">
@@ -58,14 +58,14 @@ export const KreedaModal: React.FC = () => {
               </ul>
             </div>
 
-            <div className="p-4 rounded-none bg-[var(--kreeda-surface-elevated)] border border-[#F59E0B]/30 space-y-2">
-              <div className="flex items-center gap-2 font-bebas text-base text-[#F59E0B] uppercase tracking-wider">
-                <ShieldCheck className="w-4 h-4 text-[#F59E0B]" />
+            <div className="p-4 rounded-none bg-[var(--kreeda-surface-elevated)] border border-accent/30 space-y-2">
+              <div className="flex items-center gap-2 font-bebas text-base text-accent-ink uppercase tracking-wider">
+                <ShieldCheck className="w-4 h-4 text-accent-ink" />
                 <span>ICL Digital Portal</span>
               </div>
               <ul className="space-y-1.5 text-[var(--kreeda-text-secondary)] text-xs font-medium">
                 <li>• Official fixture schedule</li>
-                <li>• 45+ district catchment routing</li>
+                <li>• 54 district catchment routing</li>
                 <li>• Player &amp; creator registrations</li>
                 <li>• Box Office QR turnstile ticketing</li>
               </ul>
@@ -73,8 +73,8 @@ export const KreedaModal: React.FC = () => {
           </div>
 
           {/* Official Telemetry Status */}
-          <div className="p-3.5 sm:p-4 rounded-none bg-[#FF5500]/10 border border-[#FF5500]/30 text-xs sm:text-sm">
-            <span className="font-bebas text-sm sm:text-base text-[#FF5500] uppercase tracking-wider block">
+          <div className="p-3.5 sm:p-4 rounded-none bg-accent/10 border border-accent/30 text-xs sm:text-sm">
+            <span className="font-bebas text-sm sm:text-base text-accent-ink uppercase tracking-wider block">
               OFFICIAL TOURNAMENT TELEMETRY:
             </span>
             <span className="text-[var(--kreeda-text-primary)] font-medium leading-relaxed">
@@ -90,7 +90,7 @@ export const KreedaModal: React.FC = () => {
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => setIsKreedaModalOpen(false)}
-            className="flex-1 py-2.5 sm:py-3 px-4 sm:px-5 rounded-none sm:rounded-none bg-gradient-to-r from-[#FF5500] to-[#FF661A] hover:brightness-110 text-white font-bebas text-sm sm:text-base uppercase tracking-wider font-black flex items-center justify-center gap-2 shadow-orange-glow transition btn-tactile whitespace-nowrap"
+            className="flex-1 py-2.5 sm:py-3 px-4 sm:px-5 rounded-none sm:rounded-none bg-accent hover:brightness-110 text-white font-bebas text-sm sm:text-base uppercase tracking-wider font-black flex items-center justify-center gap-2 transition btn-tactile whitespace-nowrap"
           >
             <span>Open Kreeda App Portal</span>
             <ExternalLink className="w-4 h-4 text-white flex-shrink-0" />
