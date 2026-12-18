@@ -685,3 +685,7 @@ html.light .world-light .panel, html.light .world-light-alt .panel { background:
 }
 .hero-drift { animation: heroDrift 26s ease-in-out infinite; will-change: transform; transform-origin: 60% 60%; }
 @media (prefers-reduced-motion: reduce) { .hero-drift { animation: none; } }
+
+/* light theme: secondary and muted text inside adaptive worlds must stay clearly readable (no pale grey) */
+html.light .arena.adaptive { --kreeda-text-secondary: #263556; --kreeda-text-muted: #3F4C66; }
+html.light .arena.adaptive .text-slate-200, html.light .arena.adaptive .text-slate-300, html.light .arena.adaptive .text-slate-400 { color: #263556 !important; }
