@@ -51,10 +51,10 @@ export const TeamsView: React.FC = () => {
               key={team.id}
               className="glass-card p-3.5 xs:p-5 sm:p-7 flex flex-col justify-between space-y-4 hover:border-accent/60 transition-all duration-300 relative overflow-hidden"
             >
-              <span aria-hidden="true" className="pointer-events-none absolute -right-2 -top-4 font-bebas text-[9rem] leading-none text-transparent [-webkit-text-stroke:1.5px_rgba(130,140,170,0.16)]">{team.shortCode}</span>
+              <span aria-hidden="true" className="pointer-events-none absolute -right-2 -top-4 font-bebas text-[9rem] leading-none text-transparent [-webkit-text-stroke:1.5px_rgba(130,140,170,0.16)] [html.light_&]:[-webkit-text-stroke-color:rgba(13,43,96,0.2)]">{team.shortCode}</span>
               <div className="space-y-3.5">
                 {/* Team Top Row */}
-                <div className="flex flex-col xs:flex-row xs:items-start justify-between gap-2 xs:gap-3">
+                <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2 sm:gap-3">
                   <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
                     <div className="w-12 h-12 xs:w-14 xs:h-14 sm:w-16 sm:h-16 rounded-none overflow-hidden border-2 border-black/10 dark:border-white/10 shadow-lg bg-[var(--kreeda-surface-elevated)] flex-shrink-0">
                       {team.crestImage ? (
@@ -78,9 +78,9 @@ export const TeamsView: React.FC = () => {
                     </div>
                   </div>
 
-                  <div className="xs:text-right flex-shrink-0 flex xs:block items-center gap-2">
+                  <div className="sm:text-right sm:flex-shrink-0 flex sm:block items-center gap-2">
                     <span className="text-[10px] xs:text-[11px] text-[var(--kreeda-text-muted)] block font-medium">Regional Hub:</span>
-                    <span className="text-xs sm:text-sm font-bold text-accent-ink flex items-center xs:justify-end gap-1 xs:mt-0.5">
+                    <span className="text-xs sm:text-sm font-bold text-accent-ink flex items-center sm:justify-end gap-1 sm:mt-0.5">
                       <MapPin className="w-3.5 h-3.5 text-accent-ink" />
                       {team.hub}
                     </span>
