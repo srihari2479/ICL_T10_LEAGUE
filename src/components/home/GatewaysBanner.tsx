@@ -1,169 +1,138 @@
 import React from 'react';
-import { useApp } from '../../context/AppContext';
-import { UserPlus, Flame, CheckCircle, ArrowRight } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { UserPlus, Flame, Handshake, CheckCircle2, ArrowRight } from 'lucide-react';
+import { ROSTER_MODEL } from '../../data/leagueContent';
+import { Section, SectionHeader, buttonPrimary } from '../ui/Section';
+
+const GATEWAYS: {
+  tag: string;
+  title: string;
+  description: string;
+  image: string;
+  imageAlt: string;
+  icon: typeof UserPlus;
+  perks: string[];
+  cta: string;
+  to: string;
+}[] = [
+  {
+    tag: 'Players and creators',
+    title: 'Your talent deserves a bigger stage',
+    description:
+      'Play for a regional franchise as an influencer, icon or civilian player and grow your name across both Telugu states.',
+    image: '/assets/player_trials_3d.png',
+    imageAlt: 'Official player cricket equipment',
+    icon: UserPlus,
+    perks: [
+      'Influencer players: 50K+ followers',
+      'Civilian players: age 18–24, no follower count',
+      'Brand collaborations through a creator marketplace',
+    ],
+    cta: 'See player pathways',
+    to: '/players',
+  },
+  {
+    tag: 'Franchise owners',
+    title: 'Own your region. Build your team.',
+    description:
+      'Take one of eight regional franchises and grow your brand network across a mapped set of districts.',
+    image: '/assets/icl/team_sponsorship/hyderabad.png',
+    imageAlt: 'ICL T10 franchise jersey',
+    icon: Flame,
+    perks: [
+      'Team identity, auction entry and broadcast access',
+      'Defined revenue splits with ICL and creators',
+      'Franchise dashboard and sponsor introductions',
+    ],
+    cta: 'Explore franchises',
+    to: '/franchise',
+  },
+  {
+    tag: 'Brands and sponsors',
+    title: 'Put your brand in the heart of Telugu cricket',
+    description:
+      'Sponsor the league, a single team or a creator campaign, from a starter pilot to a fully integrated season.',
+    image: '/assets/icl/banners/stadium-floating.png',
+    imageAlt: 'ICL T10 stadium',
+    icon: Handshake,
+    perks: [
+      'League tiers from Title Partner to Venue Partner',
+      'Jersey, boundary, LED and social placements',
+      'Creator campaigns planned and tracked in one place',
+    ],
+    cta: 'Become a partner',
+    to: '/sponsors',
+  },
+];
 
 export const GatewaysBanner: React.FC = () => {
-  const { setCurrentPage } = useApp();
-
   return (
-    <section className="py-8 sm:py-12 lg:py-16 w-full px-4 sm:px-8 lg:px-12 xl:px-16 border-b border-black/10 dark:border-white/10 bg-[var(--kreeda-surface)]/30 transition-colors duration-200">
-      <div className="w-full space-y-5 sm:space-y-8 max-w-7xl mx-auto">
-        
-        {/* Header */}
-        <div className="text-center max-w-2xl mx-auto space-y-1.5 sm:space-y-2">
-          <div className="inline-block px-3 py-1 rounded-none bg-[#FF5500]/15 border border-[#FF5500]/30 text-[#FF5500] font-bold text-[10px] sm:text-xs tracking-widest uppercase">
-            PARTICIPATION PATHWAYS
-          </div>
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bebas text-[var(--kreeda-text-primary)] tracking-wide leading-none">
-            STEP ONTO THE CRICKET STAGE
-          </h2>
-          <p className="text-xs sm:text-sm md:text-base text-[var(--kreeda-text-secondary)] leading-relaxed">
-            Whether you dominate on the 22 yards or drive digital fanfare online, ICL T10 has an accredited gateway for you.
-          </p>
-        </div>
+    <Section tone="base" watermark="JOIN">
+      <SectionHeader
+        title="Step onto the cricket stage"
+        description="Invest. Own. Play. Partner. Grow. Three ways to be part of Season 1: play, own a team or back the league."
+      />
 
-        {/* 2 Gateway Cards Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6 lg:gap-8">
-          
-          {/* Card 1: Player Registration & Trials */}
-          <div className="glass-card p-4 sm:p-6 lg:p-8 relative overflow-hidden flex flex-col justify-between group border border-black/10 dark:border-white/10 hover:border-[#FF5500]/50 transition-all duration-300 shadow-sm dark:shadow-tactile rounded-none sm:rounded-none">
-            {/* Ambient Background Glow */}
-            <div className="absolute top-0 right-0 w-64 h-64 bg-gradient-to-br from-[#FF5500]/15 via-[#F59E0B]/10 to-transparent rounded-none blur-3xl pointer-events-none" />
-
-            <div className="space-y-3.5 sm:space-y-4 relative z-10">
-              
-              {/* Header with 3D Equipment Showcase */}
-              <div className="flex items-start justify-between gap-3 sm:gap-4">
-                <div className="space-y-2 flex-1 min-w-0">
-                  <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-none bg-[#FF5500]/15 border border-[#FF5500]/30 text-[#FF5500]">
-                    <UserPlus className="w-3.5 h-3.5 flex-shrink-0" />
-                    <span className="text-[10px] sm:text-xs font-bold uppercase tracking-wider">
-                      Grassroots to Floodlights
-                    </span>
-                  </div>
-                  
-                  <h3 className="text-xl sm:text-2xl md:text-3xl font-bebas text-[var(--kreeda-text-primary)] tracking-wide leading-tight">
-                    PLAYER REGISTRATION &amp; OPEN TRIALS
-                  </h3>
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 lg:gap-6">
+        {GATEWAYS.map((g) => {
+          const Icon = g.icon;
+          return (
+            <article key={g.title} className="group flex flex-col overflow-hidden border border-[var(--kreeda-border)] bg-[var(--kreeda-surface)] hover:border-accent transition-colors shadow-[0_20px_50px_-30px_rgba(13,43,96,0.35)]">
+              <div className="arena relative h-48 sm:h-52 overflow-hidden flex items-center justify-between px-6 sm:px-8">
+                <span aria-hidden="true" className="absolute -right-4 -bottom-6 font-bebas text-[7rem] leading-none text-transparent [-webkit-text-stroke:1.5px_rgba(255,255,255,0.1)]">{g.tag.split(' ')[0].toUpperCase()}</span>
+                <div className="relative space-y-3 max-w-[58%]">
+                  <span className="inline-flex items-center gap-2 text-sm font-semibold text-accent-ink">
+                    <Icon className="w-4 h-4" />
+                    {g.tag}
+                  </span>
+                  <h3 className="font-bebas text-2xl sm:text-3xl tracking-wide leading-[0.98] text-white">{g.title}</h3>
                 </div>
-
-                <div className="flex-shrink-0 relative -mt-1 sm:-mt-2">
-                  <div className="absolute inset-0 bg-[#FF5500]/15 rounded-none blur-xl scale-75 pointer-events-none" />
-                  <img 
-                    src="/assets/player_trials_3d.png" 
-                    alt="Official Player Cricket Equipment" 
-                    className="w-20 h-20 sm:w-24 sm:h-24 md:w-28 md:h-28 lg:w-32 lg:h-32 object-contain filter drop-shadow-[0_10px_20px_rgba(255,85,0,0.25)] group-hover:scale-105 transition-transform duration-300 relative z-10" 
-                  />
-                </div>
+                <img
+                  src={g.image}
+                  alt={g.imageAlt}
+                  className="relative h-32 w-32 sm:h-40 sm:w-40 object-contain drop-shadow-[0_20px_30px_rgba(0,0,0,0.5)] group-hover:-translate-y-1 group-hover:scale-105 transition-transform duration-500"
+                />
               </div>
 
-              {/* Description */}
-              <div>
-                <p className="text-xs sm:text-sm text-[var(--kreeda-text-secondary)] leading-relaxed font-medium">
-                  Are you an explosive batter, express fast bowler, or crafty spinner in Andhra Pradesh or Telangana? Submit your cricket profile, verify your native district, and earn a call-up for franchise selection trials.
-                </p>
-              </div>
-
-              {/* Key Features List */}
-              <div className="space-y-1.5 sm:space-y-2 pt-1 text-xs text-[var(--kreeda-text-secondary)] font-medium">
-                <div className="flex items-start gap-2">
-                  <CheckCircle className="w-3.5 h-3.5 text-[#FF5500] flex-shrink-0 mt-0.5" />
-                  <span>Automated district-to-franchise catchment routing</span>
-                </div>
-                <div className="flex items-start gap-2">
-                  <CheckCircle className="w-3.5 h-3.5 text-[#FF5500] flex-shrink-0 mt-0.5" />
-                  <span>Instant verifiable Application ID &amp; acknowledgment slip</span>
-                </div>
-                <div className="flex items-start gap-2">
-                  <CheckCircle className="w-3.5 h-3.5 text-[#FF5500] flex-shrink-0 mt-0.5" />
-                  <span>Real-time status tracker from trial invite to shortlist</span>
+              <div className="flex flex-col flex-1 p-5 sm:p-7">
+                <p className="text-sm leading-relaxed text-[var(--kreeda-text-secondary)]">{g.description}</p>
+                <ul className="mt-4 space-y-2 text-sm text-[var(--kreeda-text-secondary)]">
+                  {g.perks.map((perk) => (
+                    <li key={perk} className="flex items-start gap-2.5">
+                      <CheckCircle2 className="w-4 h-4 mt-0.5 flex-shrink-0 text-accent-ink" />
+                      <span>{perk}</span>
+                    </li>
+                  ))}
+                </ul>
+                <div className="mt-auto pt-6">
+                  <Link to={g.to} className={`${buttonPrimary} w-full`}>
+                    <span>{g.cta}</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </Link>
                 </div>
               </div>
-            </div>
-
-            {/* CTA Button */}
-            <div className="mt-5 sm:mt-6 pt-3 sm:pt-4 border-t border-black/10 dark:border-white/10 relative z-10">
-              <button
-                onClick={() => setCurrentPage('register-player')}
-                className="w-full py-2.5 sm:py-3 px-5 rounded-none bg-gradient-to-r from-[#FF5500] to-[#FF661A] hover:brightness-110 text-white font-bold text-xs sm:text-sm tracking-wider uppercase flex items-center justify-center gap-2 shadow-orange-glow btn-tactile"
-              >
-                <span>Complete Player Application</span>
-                <ArrowRight className="w-4 h-4 text-white" />
-              </button>
-            </div>
-          </div>
-
-          {/* Card 2: Creator / Influencer Portal */}
-          <div className="glass-card p-4 sm:p-6 lg:p-8 relative overflow-hidden flex flex-col justify-between group border border-black/10 dark:border-white/10 hover:border-[#F59E0B]/50 transition-all duration-300 shadow-sm dark:shadow-tactile rounded-none sm:rounded-none">
-            {/* Ambient Background Glow */}
-            <div className="absolute top-0 right-0 w-64 h-64 bg-gradient-to-br from-[#F59E0B]/15 via-[#FF5500]/10 to-transparent rounded-none blur-3xl pointer-events-none" />
-
-            <div className="space-y-3.5 sm:space-y-4 relative z-10">
-              
-              {/* Header with 3D Media Gear Showcase */}
-              <div className="flex items-start justify-between gap-3 sm:gap-4">
-                <div className="space-y-2 flex-1 min-w-0">
-                  <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-none bg-[#F59E0B]/15 border border-[#F59E0B]/30 text-[#F59E0B]">
-                    <Flame className="w-3.5 h-3.5 flex-shrink-0" />
-                    <span className="text-[10px] sm:text-xs font-bold uppercase tracking-wider">
-                      Digital Content Creators
-                    </span>
-                  </div>
-                  
-                  <h3 className="text-xl sm:text-2xl md:text-3xl font-bebas text-[var(--kreeda-text-primary)] tracking-wide leading-tight">
-                    INFLUENCER &amp; CREATOR PORTAL
-                  </h3>
-                </div>
-
-                <div className="flex-shrink-0 relative -mt-1 sm:-mt-2">
-                  <div className="absolute inset-0 bg-[#F59E0B]/15 rounded-none blur-xl scale-75 pointer-events-none" />
-                  <img 
-                    src="/assets/creator_vip_3d.png" 
-                    alt="Official VIP Media Creator Equipment" 
-                    className="w-20 h-20 sm:w-24 sm:h-24 md:w-28 md:h-28 lg:w-32 lg:h-32 object-contain filter drop-shadow-[0_10px_20px_rgba(245,158,11,0.25)] group-hover:scale-105 transition-transform duration-300 relative z-10" 
-                  />
-                </div>
-              </div>
-
-              {/* Description */}
-              <div>
-                <p className="text-xs sm:text-sm text-[var(--kreeda-text-secondary)] leading-relaxed font-medium">
-                  Connect your YouTube, Instagram, or fan community directly to the tournament. Selected digital influencers receive dugout access, locker room privileges, and official partnership accreditation.
-                </p>
-              </div>
-
-              {/* Key Features List */}
-              <div className="space-y-1.5 sm:space-y-2 pt-1 text-xs text-[var(--kreeda-text-secondary)] font-medium">
-                <div className="flex items-start gap-2">
-                  <CheckCircle className="w-3.5 h-3.5 text-[#F59E0B] flex-shrink-0 mt-0.5" />
-                  <span>All-access media badge &amp; pitchside presenter rights</span>
-                </div>
-                <div className="flex items-start gap-2">
-                  <CheckCircle className="w-3.5 h-3.5 text-[#F59E0B] flex-shrink-0 mt-0.5" />
-                  <span>Franchise fan-engagement collaboration</span>
-                </div>
-                <div className="flex items-start gap-2">
-                  <CheckCircle className="w-3.5 h-3.5 text-[#F59E0B] flex-shrink-0 mt-0.5" />
-                  <span>Dedicated creator dashboard &amp; verification badge</span>
-                </div>
-              </div>
-            </div>
-
-            {/* CTA Button */}
-            <div className="mt-5 sm:mt-6 pt-3 sm:pt-4 border-t border-black/10 dark:border-white/10 relative z-10">
-              <button
-                onClick={() => setCurrentPage('register-influencer')}
-                className="w-full py-2.5 sm:py-3 px-5 rounded-none bg-gradient-to-r from-[#F59E0B] to-[#FF5500] hover:brightness-110 text-white font-bold text-xs sm:text-sm tracking-wider uppercase flex items-center justify-center gap-2 shadow-gold-glow btn-tactile"
-              >
-                <span>Register as Creator / Influencer</span>
-                <ArrowRight className="w-4 h-4 text-white" />
-              </button>
-            </div>
-          </div>
-
-        </div>
-
+            </article>
+          );
+        })}
       </div>
-    </section>
+
+      <div className="panel p-5 sm:p-7 space-y-5">
+        <div>
+          <h3 className="font-bebas text-3xl sm:text-4xl tracking-wide text-[var(--kreeda-text-primary)]">Every franchise, one squad formula</h3>
+          <p className="mt-1 text-sm text-[var(--kreeda-text-secondary)]">Sixteen players per team, plus a female brand icon who represents the franchise.</p>
+        </div>
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-px bg-[var(--kreeda-border-subtle)] border border-[var(--kreeda-border-subtle)]">
+          {ROSTER_MODEL.map((r) => (
+            <div key={r.title} className="cell p-4 sm:p-5 bg-[var(--kreeda-surface)]">
+              <div className="font-bebas text-5xl sm:text-6xl leading-none text-accent-ink">{r.count}</div>
+              <div className="mt-1 text-sm sm:text-base font-bold text-[var(--kreeda-text-primary)]">{r.title}</div>
+            </div>
+          ))}
+        </div>
+        <Link to="/league" className="inline-flex items-center gap-2 text-sm font-bold text-accent-ink hover:underline">
+          See the Season 1 roadmap <ArrowRight className="w-4 h-4" />
+        </Link>
+      </div>
+    </Section>
   );
 };
