@@ -5,7 +5,7 @@ export const NEWS_DATA: NewsItem[] = [
     id: 'news-1',
     title: 'ICL T10 Season 1 Officially Launched Across Andhra Pradesh and Telangana',
     category: 'Official',
-    excerpt: 'The governing council of the Indian Champions League T10 has unveiled the eight regional franchises and announced open trials across 45+ districts.',
+    excerpt: 'The governing council of the ICL T10, the Influencer Cricket League, has unveiled the eight regional franchises and announced open trials across 54 districts.',
     date: '05 Nov 2026',
     readTime: '3 min read',
     author: 'ICL Media Cell',
