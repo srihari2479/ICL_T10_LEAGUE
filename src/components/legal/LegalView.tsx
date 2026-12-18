@@ -1,5 +1,8 @@
 import React from 'react';
 import { Link, Navigate, useParams } from 'react-router-dom';
+import { contentApi } from '../../api';
+import type { PolicyKey } from '../../api';
+import { useResource } from '../../hooks/useResource';
 
 const I = '/assets/icl/icons/';
 
@@ -52,38 +55,60 @@ export const LEGAL_DOCS: Record<string, LegalDoc> = {
   },
 };
 
+/** Website slug -> backend policy key. Cookie policy and disclaimer have no backend policy. */
+const POLICY_KEY: Record<string, PolicyKey> = { privacy: 'privacy', refunds: 'refund' };
+
 export const LegalView: React.FC = () => {
   const { slug = '' } = useParams();
-  const doc = LEGAL_DOCS[slug];
-  if (!doc) return <Navigate to="/" replace />;
+  const base = LEGAL_DOCS[slug];
+  const policyKey = POLICY_KEY[slug];
+  // Published policy text from the backend wins; the bundled copy is the fallback (404 until an admin publishes one).
+  const policy = useResource(policyKey ? `policy:${policyKey}` : null, () =>
+    contentApi.policy(policyKey).catch(() => null)
+  ).data;
+  if (!base) return <Navigate to="/" replace />;
+  const doc: LegalDoc = policy?.body
+    ? {
+        ...base,
+        title: policy.title || base.title,
+        sections: policy.body
+          .split(/\n{2,}/)
+          .map((t) => t.trim())
+          .filter(Boolean)
+          .map((p) => {
+            const [first, ...rest] = p.split('\n');
+            return rest.length ? { h: first, p: rest.join(' ') } : { h: '', p: first };
+          }),
+      }
+    : base;
 
   return (
     <div className="w-full">
       <div
-        className="keep-dark relative overflow-hidden bg-[#0A0F1D] text-white"
+        className="arena grid-fx keep-dark relative overflow-hidden bg-[#0A0F1D] text-white"
         style={{ backgroundImage: "url('/assets/icl/legal/refund-banner.png')", backgroundSize: 'cover', backgroundPosition: 'center' }}
       >
         <div className="absolute inset-0 bg-[#0A0F1D]/80" />
         <div className="relative px-4 sm:px-8 lg:px-12 xl:px-16 py-10 sm:py-14 flex items-center gap-5">
           <img src={doc.icon} alt="" className="w-16 h-16 sm:w-20 sm:h-20 object-contain shrink-0" />
           <div>
-            <div className="text-xs font-bold uppercase tracking-widest text-[#FF5500]">Legal</div>
-            <h1 className="font-bebas text-3xl sm:text-5xl tracking-wide">{doc.title}</h1>
+            <span className="block h-1 w-14 bg-accent mb-3" aria-hidden="true" />
+            <h1 className="font-bebas text-5xl sm:text-6xl tracking-wide">{doc.title}</h1>
             <p className="text-sm text-slate-300 mt-1 max-w-xl">{doc.summary}</p>
           </div>
         </div>
       </div>
 
       <div className="px-4 sm:px-8 lg:px-12 xl:px-16 py-8 sm:py-12 max-w-4xl space-y-6">
-        {doc.sections.map((s) => (
-          <section key={s.h} className="border-l-4 border-[#FF5500] pl-4">
-            <h2 className="font-bebas text-xl sm:text-2xl tracking-wide text-[var(--kreeda-text-primary)]">{s.h}</h2>
+        {doc.sections.map((s, i) => (
+          <section key={`${i}-${s.h}`} className="border-l-4 border-accent pl-4">
+            {s.h && <h2 className="font-bebas text-3xl sm:text-4xl lg:text-5xl leading-[1.05] tracking-wide text-[var(--kreeda-text-primary)]">{s.h}</h2>}
             <p className="text-sm text-[var(--kreeda-text-secondary)] leading-relaxed mt-1">{s.p}</p>
           </section>
         ))}
         <div className="flex flex-wrap gap-2 pt-4 border-t border-black/10 dark:border-white/10">
           {Object.entries(LEGAL_DOCS).filter(([k]) => k !== slug).map(([k, d]) => (
-            <Link key={k} to={`/legal/${k}`} className="px-3 py-2 border border-black/10 dark:border-white/15 text-xs font-bold uppercase tracking-wider text-[var(--kreeda-text-secondary)] hover:text-[#FF5500] hover:border-[#FF5500] transition">
+            <Link key={k} to={`/legal/${k}`} className="px-3 py-2 border border-black/10 dark:border-white/15 text-xs font-bold uppercase tracking-wider text-[var(--kreeda-text-secondary)] hover:text-accent-ink hover:border-accent transition">
               {d.title}
             </Link>
           ))}
