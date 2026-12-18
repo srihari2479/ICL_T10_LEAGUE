@@ -251,7 +251,7 @@ export const Navbar: React.FC = () => {
           <aside className="arena adaptive grid-fx absolute right-0 top-0 h-full w-[88%] max-w-[340px] border-l border-white/10 shadow-2xl flex flex-col animate-in slide-in-from-right duration-200">
             <div className="flex items-center justify-between px-5 h-20 flex-shrink-0">
               <img
-                src="/assets/brand/icl-logo-on-dark.webp"
+                src={iclLogoSrc}
                 alt="ICL T10"
                 className="h-11 w-auto object-contain"
               />
