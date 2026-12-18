@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Sparkles } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 
 const SEASON_PILLARS = [
   {
@@ -52,35 +52,38 @@ const OWNERSHIP_BENEFITS = [
   {
     icon: '/assets/icl/icons/location.webp',
     title: 'Regional Catchment',
-    desc: 'Dedicated scouting pipeline from 45+ mapped Telugu districts.',
+    desc: 'Dedicated scouting pipeline from 54 mapped Telugu districts.',
   },
 ];
 
-const CITY_JERSEYS = [
-  'Hyderabad', 'Visakhapatnam', 'Vijayawada', 'Warangal', 'Guntur', 'Tirupati',
-  'Amaravati', 'Karimnagar', 'Khammam', 'Nalgonda', 'Nizamabad',
-].map((city) => ({ city, img: `/assets/icl/team_sponsorship/${city.toLowerCase()}.png` }))
-  .concat([{ city: 'Your City', img: '/assets/icl/team_sponsorship/your-city.png' }]);
+const KITS = [
+  { slug: 'hyderabad', city: 'Hyderabad', state: 'Telangana' },
+  { slug: 'warangal', city: 'Warangal', state: 'Telangana' },
+  { slug: 'nizamabad', city: 'Nizamabad', state: 'Telangana' },
+  { slug: 'karimnagar', city: 'Karimnagar', state: 'Telangana' },
+  { slug: 'visakhapatnam', city: 'Visakhapatnam', state: 'Andhra Pradesh' },
+  { slug: 'amaravati', city: 'Amaravati', state: 'Andhra Pradesh' },
+  { slug: 'vijayawada', city: 'Vijayawada', state: 'Andhra Pradesh' },
+  { slug: 'tirupati', city: 'Tirupati', state: 'Andhra Pradesh' },
+];
 
 export const LeagueShowcaseStrip: React.FC = () => {
   return (
-    <section className="relative overflow-hidden py-12 sm:py-16 w-full px-4 sm:px-8 lg:px-12 xl:px-16 border-b border-black/10 dark:border-white/10 bg-[var(--kreeda-bg)] transition-colors duration-200">
-      <div className="max-w-7xl mx-auto space-y-10">
+    <section className="world-light-alt grid-fx relative overflow-hidden w-full border-b border-[var(--kreeda-border-subtle)] px-4 sm:px-8 lg:px-12 xl:px-16 py-14 sm:py-20 lg:py-24">
+      <span aria-hidden="true" className="watermark right-[-2%] top-6 hidden sm:block">WORLD</span>
+      <div className="max-w-7xl mx-auto space-y-12">
         {/* Section Header */}
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-black/10 dark:border-white/10 pb-4">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
-            <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#FF5500] mb-1">
-              <Sparkles className="w-4 h-4 text-[#F59E0B]" />
-              <span>SEASON 1 BROADCAST VISUAL SUITE</span>
-            </div>
-            <h2 className="text-2xl sm:text-4xl font-bebas tracking-wide text-[var(--kreeda-text-primary)]">
-              THE OFFICIAL <span className="text-[#FF5500]">ICL T10</span> ECOSYSTEM
+            <span className="block h-1 w-12 bg-accent mb-3" aria-hidden="true" />
+            <h2 className="font-bebas text-4xl sm:text-5xl lg:text-6xl leading-[0.98] tracking-wide text-[var(--kreeda-text-primary)]">
+              THE OFFICIAL <span className="text-accent-ink">ICL T10</span> ECOSYSTEM
             </h2>
           </div>
 
           <Link
             to="/sponsors"
-            className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold uppercase tracking-wider text-[#FF5500] hover:text-[#FF661A] transition"
+            className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold uppercase tracking-wider text-accent-ink hover:text-accent-ink transition"
           >
             <span>Explore Commercial &amp; Kit Rights</span>
             <ArrowRight className="w-4 h-4" />
@@ -88,37 +91,26 @@ export const LeagueShowcaseStrip: React.FC = () => {
         </div>
 
         {/* 4 Broadcast Pillar Cards (0px sharp geometry) */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          {SEASON_PILLARS.map((item) => (
+        <div className="flex sm:grid overflow-x-auto sm:overflow-visible snap-x snap-mandatory sm:snap-none -mx-4 px-4 sm:mx-0 sm:px-0 pb-3 sm:pb-0 no-scrollbar sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+          {SEASON_PILLARS.map((item, i) => (
             <Link
               key={item.title}
               to={item.to}
-              className="group rounded-none border border-black/10 dark:border-white/10 bg-[var(--kreeda-surface)] overflow-hidden flex flex-col justify-between transition-all duration-200 hover:border-[#FF5500] shadow-sm dark:shadow-tactile"
+              className={`group relative shrink-0 w-[80%] snap-start sm:w-auto overflow-hidden bg-[#0A0F1D] min-h-[18rem] sm:min-h-[20rem] flex flex-col justify-end border border-black/10 hover:border-accent transition-colors ${i % 2 === 1 ? 'lg:translate-y-8' : ''}`}
             >
-              <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#0A0F1D]">
-                <img
-                  src={item.img}
-                  alt={item.title}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                />
-                <span className="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-none bg-[#FF5500] text-white text-[10px] font-extrabold uppercase tracking-widest">
-                  {item.tag}
-                </span>
-              </div>
-              <div className="p-4 space-y-1.5">
-                <h3 className="font-bebas text-xl tracking-wide text-[var(--kreeda-text-primary)] group-hover:text-[#FF5500] transition-colors">
-                  {item.title}
-                </h3>
-                <p className="text-xs text-[var(--kreeda-text-secondary)] leading-relaxed">
-                  {item.subtitle}
-                </p>
+              <img src={item.img} alt="" className="absolute inset-0 w-full h-full object-cover opacity-80 group-hover:scale-105 group-hover:opacity-100 transition duration-700" />
+              <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-[#070B14] via-[#070B14]/55 to-transparent" />
+              <div className="relative p-5 space-y-2">
+                <span className="inline-block px-2 py-0.5 bg-accent text-[#070B14] text-xs font-bold">{item.tag}</span>
+                <h3 className="font-bebas text-3xl leading-[0.95] tracking-wide text-white">{item.title}</h3>
+                <p className="text-xs text-slate-200 leading-relaxed">{item.subtitle}</p>
               </div>
             </Link>
           ))}
         </div>
 
         {/* 4 Ownership & League Value Icons Strip (mirrored from tat10 own-franchise benefits) */}
-        <div className="keep-dark relative overflow-hidden rounded-none border border-black/10 dark:border-white/10 bg-[#0A0F1D] text-white p-6 sm:p-8">
+        <div className="arena grid-fx keep-dark relative overflow-hidden text-white p-6 sm:p-10 lg:mt-8">
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 opacity-20 bg-cover bg-center"
@@ -129,7 +121,7 @@ export const LeagueShowcaseStrip: React.FC = () => {
               <div key={b.title} className="flex items-start gap-3.5 border border-white/10 bg-white/[0.04] p-4 rounded-none">
                 <img src={b.icon} alt={b.title} className="w-10 h-10 object-contain shrink-0" />
                 <div>
-                  <div className="font-bebas text-lg tracking-wide text-[#FBBF24]">{b.title}</div>
+                  <div className="font-bebas text-lg tracking-wide text-accent-ink">{b.title}</div>
                   <p className="text-xs text-slate-300 leading-relaxed mt-0.5">{b.desc}</p>
                 </div>
               </div>
@@ -141,37 +133,39 @@ export const LeagueShowcaseStrip: React.FC = () => {
         <div className="rounded-none border border-black/10 dark:border-white/10 bg-[var(--kreeda-surface)] p-5 sm:p-6 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <div className="text-[11px] font-bold uppercase tracking-widest text-[#FF5500]">
-                OFFICIAL MATCHDAY KITS
+              <div className="text-sm font-semibold text-accent-ink">
+                Official matchday kits
               </div>
               <h3 className="font-bebas text-2xl tracking-wide text-[var(--kreeda-text-primary)]">
-                ICL T10 ORANGE EDITION REGIONAL JERSEYS
+                THE 8 FRANCHISE JERSEYS
               </h3>
             </div>
             <Link
               to="/teams"
-              className="text-xs font-bold uppercase tracking-wider text-[var(--kreeda-text-secondary)] hover:text-[#FF5500] flex items-center gap-1"
+              className="text-xs font-bold uppercase tracking-wider text-[var(--kreeda-text-secondary)] hover:text-accent-ink flex items-center gap-1"
             >
               <span>View All 8 Franchises</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>
 
-          <div className="grid grid-cols-2 xs:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3.5">
-            {CITY_JERSEYS.map((kit) => (
-              <div
-                key={kit.city}
-                className="rounded-none border border-black/10 dark:border-white/10 bg-[var(--kreeda-bg)] p-3 flex flex-col items-center gap-2 hover:border-[#FF5500] transition-colors"
+          <div className="flex sm:grid overflow-x-auto sm:overflow-visible snap-x snap-mandatory sm:snap-none -mx-4 px-4 sm:mx-0 sm:px-0 pb-3 sm:pb-0 no-scrollbar sm:grid-cols-4 gap-3.5">
+            {KITS.map((k) => (
+              <Link
+                key={k.slug}
+                to="/teams"
+                className="group shrink-0 w-[44%] snap-start sm:w-auto border border-[var(--kreeda-border)] bg-[var(--kreeda-bg)] p-3 flex flex-col items-center gap-2 hover:border-accent transition-colors"
               >
                 <img
-                  src={kit.img}
-                  alt={`ICL T10 ${kit.city} Jersey`}
-                  className="h-32 sm:h-36 w-auto object-contain"
+                  src={`/assets/icl/team_sponsorship/${k.slug}.png`}
+                  alt={`ICL T10 ${k.city} jersey`}
+                  className="h-32 sm:h-40 w-auto object-contain group-hover:-translate-y-1 transition-transform duration-300"
                 />
-                <span className="font-bebas text-base tracking-wider text-[var(--kreeda-text-primary)] uppercase">
-                  {kit.city}
+                <span className="text-center">
+                  <span className="block font-bebas text-lg tracking-wide leading-none text-[var(--kreeda-text-primary)]">{k.city}</span>
+                  <span className="block text-xs text-[var(--kreeda-text-muted)] mt-0.5">{k.state}</span>
                 </span>
-              </div>
+              </Link>
             ))}
           </div>
         </div>
