@@ -45,25 +45,25 @@ export const AboutLeagueBand: React.FC = () => {
 
         <div className="relative max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           <div className="lg:col-span-6 space-y-5">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-none bg-[#FF5500]/15 border border-[#FF5500]/35 text-[#FF5500] text-xs font-extrabold uppercase tracking-widest">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-none bg-accent/15 border border-accent/35 text-accent-ink text-xs font-extrabold uppercase tracking-widest">
               <span>ABOUT ICL T10</span>
             </div>
 
-            <h2 className="font-bebas text-3xl sm:text-5xl text-[var(--kreeda-text-primary)] tracking-wide leading-[0.95]">
-              FROM LOCAL GROUNDS TO <span className="text-[#FF5500]">FLOODLIGHT STADIUMS</span>
+            <h2 className="font-bebas text-3xl sm:text-4xl lg:text-5xl leading-[1.05] tracking-wide text-[var(--kreeda-text-primary)]">
+              FROM LOCAL GROUNDS TO <span className="text-accent-ink">FLOODLIGHT STADIUMS</span>
             </h2>
 
             <p className="text-sm sm:text-base text-[var(--kreeda-text-secondary)] leading-relaxed font-medium">
-              Indian Champions League T10 unites 8 powerhouse franchises and 45+ catchment districts across Andhra Pradesh and Telangana in a rapid-fire 10-over format. Every gully and district star gets an equal pathway to broadcast floodlights.
+              ICL T10, the Influencer Cricket League, unites 8 powerhouse franchises and 45+ catchment districts across Andhra Pradesh and Telangana in a rapid-fire 10-over format. Every gully and district star gets an equal pathway to broadcast floodlights.
             </p>
 
             <div className="grid grid-cols-2 gap-3 pt-1">
               <div className="rounded-none border border-black/10 dark:border-white/10 bg-[var(--kreeda-surface)] p-3.5">
-                <div className="font-bebas text-2xl text-[#FF5500] leading-none">60 BALLS</div>
+                <div className="font-bebas text-2xl text-accent-ink leading-none">60 BALLS</div>
                 <div className="text-xs text-[var(--kreeda-text-secondary)] mt-1">90-minute nonstop T10 action</div>
               </div>
               <div className="rounded-none border border-black/10 dark:border-white/10 bg-[var(--kreeda-surface)] p-3.5">
-                <div className="font-bebas text-2xl text-[#F59E0B] leading-none">100% VERIFIED</div>
+                <div className="font-bebas text-2xl text-accent-ink leading-none">100% VERIFIED</div>
                 <div className="text-xs text-[var(--kreeda-text-secondary)] mt-1">Aadhaar catchment &amp; Kreeda stats</div>
               </div>
             </div>
@@ -71,17 +71,17 @@ export const AboutLeagueBand: React.FC = () => {
             <div className="pt-2 flex flex-wrap gap-3">
               <Link
                 to="/about"
-                className="px-5 py-3 rounded-none bg-gradient-to-r from-[#FF5500] to-[#FF661A] text-white font-bold text-xs sm:text-sm uppercase tracking-wider inline-flex items-center gap-2 shadow-orange-glow btn-tactile"
+                className="px-5 py-3 rounded-none bg-accent text-white font-bold text-xs sm:text-sm uppercase tracking-wider inline-flex items-center gap-2 btn-tactile"
               >
                 <span>Read More About ICL T10</span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
               <Link
                 to="/players"
-                className="px-5 py-3 rounded-none border border-black/15 dark:border-white/20 bg-[var(--kreeda-surface)] text-[var(--kreeda-text-primary)] hover:border-[#FF5500] font-bold text-xs sm:text-sm uppercase tracking-wider inline-flex items-center gap-2 btn-tactile"
+                className="px-5 py-3 rounded-none border border-black/15 dark:border-white/20 bg-[var(--kreeda-surface)] text-[var(--kreeda-text-primary)] hover:border-accent font-bold text-xs sm:text-sm uppercase tracking-wider inline-flex items-center gap-2 btn-tactile"
               >
                 <span>Player Pathway</span>
-                <ArrowRight className="w-4 h-4 text-[#FF5500]" />
+                <ArrowRight className="w-4 h-4 text-accent-ink" />
               </Link>
             </div>
           </div>
@@ -95,7 +95,7 @@ export const AboutLeagueBand: React.FC = () => {
                 className="w-full aspect-[4/3] object-cover"
               />
             </div>
-            <div className="absolute bottom-0 left-0 w-[68%] sm:w-[62%] rounded-none overflow-hidden border-2 border-[#FF5500] bg-[#0A0F1D] shadow-2xl">
+            <div className="absolute bottom-0 left-0 w-[68%] sm:w-[62%] rounded-none overflow-hidden border-2 border-accent bg-[#0A0F1D] shadow-2xl">
               <img
                 src="/assets/icl/banners/tennis-league-stadium.webp"
                 alt="ICL T10 Stadium Arena"
@@ -117,17 +117,14 @@ export const AboutLeagueBand: React.FC = () => {
         <div className="relative max-w-7xl mx-auto space-y-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div>
-              <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#FF5500] mb-1">
-                <Users className="w-4 h-4 text-[#F59E0B]" />
-                <span>PATHWAY TO THE SQUAD</span>
-              </div>
+              <span className="block h-1 w-12 bg-accent mb-3" aria-hidden="true" />
               <h2 className="font-bebas text-3xl sm:text-5xl tracking-wide text-white">
                 FOUR STEPS FROM TRIALS TO STADIUM JERSEY
               </h2>
             </div>
             <Link
               to="/register-player"
-              className="self-start md:self-auto px-5 py-2.5 rounded-none bg-[#FF5500] hover:bg-[#FF661A] text-white font-bold text-xs sm:text-sm uppercase tracking-wider inline-flex items-center gap-2 btn-tactile"
+              className="self-start md:self-auto px-5 py-2.5 rounded-none bg-accent hover:bg-accent-hover text-white font-bold text-xs sm:text-sm uppercase tracking-wider inline-flex items-center gap-2 btn-tactile"
             >
               <span>Start Your Player Profile</span>
               <ArrowRight className="w-4 h-4" />
@@ -138,9 +135,9 @@ export const AboutLeagueBand: React.FC = () => {
             {SQUAD_STEPS.map((st) => (
               <div
                 key={st.num}
-                className="rounded-none border border-white/15 bg-white/[0.04] backdrop-blur-md p-5 space-y-2.5 hover:border-[#FF5500] transition-colors"
+                className="rounded-none border border-white/15 bg-white/[0.04] backdrop-blur-md p-5 space-y-2.5 hover:border-accent transition-colors"
               >
-                <div className="font-bebas text-3xl text-[#FF5500] leading-none">{st.num}</div>
+                <div className="font-bebas text-3xl text-accent-ink leading-none">{st.num}</div>
                 <h3 className="font-bebas text-2xl tracking-wide text-white">{st.title}</h3>
                 <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">{st.desc}</p>
               </div>
@@ -154,17 +151,14 @@ export const AboutLeagueBand: React.FC = () => {
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
           <div className="lg:col-span-7 rounded-none border border-black/10 dark:border-white/10 bg-[var(--kreeda-surface)] p-6 sm:p-8 flex flex-col justify-between space-y-6">
             <div className="space-y-4">
-              <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#FF5500]">
-                <ShieldCheck className="w-4 h-4 text-[#F59E0B]" />
-                <span>SEASON 1 SELECTION TRIALS</span>
-              </div>
-              <h2 className="font-bebas text-3xl sm:text-4xl text-[var(--kreeda-text-primary)] tracking-wide">
+              <span className="block h-1 w-12 bg-accent mb-3" aria-hidden="true" />
+              <h2 className="font-bebas text-3xl sm:text-4xl lg:text-5xl leading-[1.05] tracking-wide text-[var(--kreeda-text-primary)]">
                 PLAYER ELIGIBILITY &amp; CATCHMENT TRIALS
               </h2>
               <div className="space-y-2.5">
                 {ELIGIBILITY_ITEMS.map((item) => (
                   <div key={item} className="flex items-start gap-2.5 text-xs sm:text-sm text-[var(--kreeda-text-secondary)]">
-                    <CheckCircle2 className="w-4 h-4 text-[#FF5500] shrink-0 mt-0.5" />
+                    <CheckCircle2 className="w-4 h-4 text-accent-ink shrink-0 mt-0.5" />
                     <span>{item}</span>
                   </div>
                 ))}
@@ -174,24 +168,24 @@ export const AboutLeagueBand: React.FC = () => {
             <div className="flex flex-wrap items-center gap-3 pt-2">
               <Link
                 to="/register-player"
-                className="px-5 py-3 rounded-none bg-gradient-to-r from-[#FF5500] to-[#FF661A] text-white font-bold text-xs sm:text-sm uppercase tracking-wider inline-flex items-center gap-2 shadow-orange-glow btn-tactile"
+                className="px-5 py-3 rounded-none bg-accent text-white font-bold text-xs sm:text-sm uppercase tracking-wider inline-flex items-center gap-2 btn-tactile"
               >
                 <span>Register Now</span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
               <Link
                 to="/players"
-                className="px-5 py-3 rounded-none border border-black/15 dark:border-white/15 bg-[var(--kreeda-surface-elevated)] text-[var(--kreeda-text-primary)] hover:border-[#FF5500] font-bold text-xs sm:text-sm uppercase tracking-wider inline-flex items-center gap-2"
+                className="px-5 py-3 rounded-none border border-black/15 dark:border-white/15 bg-[var(--kreeda-surface-elevated)] text-[var(--kreeda-text-primary)] hover:border-accent font-bold text-xs sm:text-sm uppercase tracking-wider inline-flex items-center gap-2"
               >
                 <span>Explore Trial Pathway</span>
               </Link>
             </div>
           </div>
 
-          <aside className="lg:col-span-5 rounded-none border border-[#FF5500]/35 bg-[#0B1224] text-white p-6 sm:p-8 flex flex-col justify-between space-y-5">
+          <aside className="lg:col-span-5 rounded-none border border-accent/35 bg-[#0B1224] text-white p-6 sm:p-8 flex flex-col justify-between space-y-5">
             <div className="space-y-4">
-              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#F59E0B]">
-                <Calendar className="w-4 h-4 text-[#FF5500]" />
+              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-accent-ink">
+                <Calendar className="w-4 h-4 text-accent-ink" />
                 <span>SCOUTING &amp; DRAFT BRIEFING</span>
               </div>
               <div className="border-b border-white/10 pb-4">
@@ -210,7 +204,7 @@ export const AboutLeagueBand: React.FC = () => {
 
             <Link
               to="/districts"
-              className="w-full py-3 px-4 rounded-none bg-white/10 hover:bg-[#FF5500] border border-white/20 text-white font-bold text-xs uppercase tracking-wider flex items-center justify-between transition"
+              className="w-full py-3 px-4 rounded-none bg-white/10 hover:bg-accent border border-white/20 text-white font-bold text-xs uppercase tracking-wider flex items-center justify-between transition"
             >
               <span>Check Your Assigned District Hub</span>
               <ArrowRight className="w-4 h-4" />
