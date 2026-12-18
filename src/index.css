@@ -689,3 +689,7 @@ html.light .world-light .panel, html.light .world-light-alt .panel { background:
 /* light theme: secondary and muted text inside adaptive worlds must stay clearly readable (no pale grey) */
 html.light .arena.adaptive { --kreeda-text-secondary: #263556; --kreeda-text-muted: #3F4C66; }
 html.light .arena.adaptive .text-slate-200, html.light .arena.adaptive .text-slate-300, html.light .arena.adaptive .text-slate-400 { color: #263556 !important; }
+html.light footer a.bg-accent, html.light footer a.bg-accent:hover { color: #070B14 !important; }
+
+/* any .panel on a light page is a white card with a visible edge, wherever it sits */
+html.light .panel { background-color: #FFFFFF; border-left-color: rgba(13,43,96,0.14); border-right-color: rgba(13,43,96,0.14); border-bottom-color: rgba(13,43,96,0.14); box-shadow: 0 14px 34px -24px rgba(13,43,96,0.35); }

@@ -65,7 +65,7 @@ export const FranchiseGrid: React.FC = () => {
                 onClick={() => handleCardClick(team)}
                 className="panel group text-left relative overflow-hidden flex flex-col shrink-0 w-[78%] xs:w-[70%] snap-start sm:w-auto min-h-[19rem] sm:min-h-[21rem] p-5 hover:-translate-y-1 hover:shadow-[0_24px_50px_-20px_rgba(255,85,0,0.45)]"
               >
-                <span aria-hidden="true" className="absolute -right-3 top-6 font-bebas text-[8.5rem] leading-none text-transparent [-webkit-text-stroke:1.5px_rgba(255,255,255,0.10)] group-hover:[-webkit-text-stroke-color:rgba(255,85,0,0.55)] transition-colors">
+                <span aria-hidden="true" className="absolute -right-3 top-6 font-bebas text-[8.5rem] leading-none text-transparent [-webkit-text-stroke:1.5px_rgba(255,255,255,0.10)] [html.light_&]:[-webkit-text-stroke-color:rgba(13,43,96,0.22)] group-hover:[-webkit-text-stroke-color:rgba(255,85,0,0.55)] transition-colors">
                   {team.shortCode}
                 </span>
                 <div className="relative flex items-start justify-between gap-3">
