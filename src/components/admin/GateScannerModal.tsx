@@ -21,7 +21,7 @@ export const GateScannerModal: React.FC<{ isOpen: boolean; onClose: () => void }
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/80 backdrop-blur-md animate-in fade-in duration-200">
-      <div className="bg-[var(--kreeda-surface)] border border-black/10 dark:border-white/15 rounded-none max-w-lg w-full p-5 sm:p-6 shadow-2xl relative space-y-4">
+      <div className="arena grid-fx modal-shell max-w-lg w-full p-5 sm:p-6 relative space-y-4">
         
         <button
           onClick={onClose}
@@ -31,7 +31,7 @@ export const GateScannerModal: React.FC<{ isOpen: boolean; onClose: () => void }
         </button>
 
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-none bg-[#FF5500]/15 text-[#FF5500] flex items-center justify-center">
+          <div className="w-10 h-10 rounded-none bg-accent/15 text-accent-ink flex items-center justify-center">
             <QrCode className="w-5 h-5" />
           </div>
           <div className="pr-8 min-w-0">
@@ -56,12 +56,12 @@ export const GateScannerModal: React.FC<{ isOpen: boolean; onClose: () => void }
                 value={tokenInput}
                 onChange={(e) => setTokenInput(e.target.value)}
                 placeholder="Paste QR Token or ICL-TKT-XXXX..."
-                className="flex-1 px-3.5 py-2.5 rounded-none bg-[var(--kreeda-surface-elevated)] border border-black/10 dark:border-white/10 text-[var(--kreeda-text-primary)] placeholder-[var(--kreeda-text-muted)] text-xs focus:outline-none focus:border-[#FF5500] font-mono"
+                className="flex-1 px-3.5 py-2.5 rounded-none bg-[var(--kreeda-surface-elevated)] border border-black/10 dark:border-white/10 text-[var(--kreeda-text-primary)] placeholder-[var(--kreeda-text-muted)] text-xs focus:outline-none focus:border-accent font-mono"
               />
               <button
                 type="button"
                 onClick={() => handleScan()}
-                className="py-2.5 px-4 rounded-none bg-gradient-to-r from-[#FF5500] to-[#FF661A] text-white font-bold text-xs transition active:scale-95 shadow-orange-glow btn-tactile"
+                className="py-2.5 px-4 rounded-none bg-accent text-white font-bold text-xs transition active:scale-95 btn-tactile"
               >
                 Scan Token
               </button>
@@ -78,7 +78,7 @@ export const GateScannerModal: React.FC<{ isOpen: boolean; onClose: () => void }
                   setTokenInput(sampleBooking.qrToken);
                   handleScan(sampleBooking.qrToken);
                 }}
-                className="text-[#FF5500] hover:underline font-semibold ml-2 flex-shrink-0"
+                className="text-accent-ink hover:underline font-semibold ml-2 flex-shrink-0"
               >
                 Auto-Test
               </button>
@@ -90,15 +90,15 @@ export const GateScannerModal: React.FC<{ isOpen: boolean; onClose: () => void }
             <div
               className={`p-4 rounded-none border space-y-2 animate-in zoom-in-95 duration-150 ${
                 scanResult.success
-                  ? 'bg-emerald-500/10 border-emerald-500/40 text-emerald-800 dark:text-emerald-200'
-                  : 'bg-rose-500/10 border-rose-500/40 text-rose-800 dark:text-rose-200'
+                  ? 'bg-success/10 border-success/40 text-success dark:text-success'
+                  : 'bg-danger/10 border-danger/40 text-danger dark:text-danger'
               }`}
             >
               <div className="flex items-center gap-2 font-bold text-xs">
                 {scanResult.success ? (
-                  <CheckCircle2 className="w-5 h-5 text-emerald-500" />
+                  <CheckCircle2 className="w-5 h-5 text-success" />
                 ) : (
-                  <AlertTriangle className="w-5 h-5 text-rose-500" />
+                  <AlertTriangle className="w-5 h-5 text-danger" />
                 )}
                 <span>{scanResult.success ? 'ACCESS GRANTED' : 'ACCESS REJECTED / ALERT'}</span>
               </div>
