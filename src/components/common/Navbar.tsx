@@ -1,11 +1,11 @@
-import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
+import React, { useState, useEffect, useRef } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import { useApp, NavigationPage } from '../../context/AppContext';
 import { 
   Menu, 
   X, 
-  ExternalLink,
   ChevronRight,
+  ChevronDown,
   ShieldCheck,
   Sun,
   Moon
@@ -16,81 +16,69 @@ export const Navbar: React.FC = () => {
     currentPage, 
     theme,
     toggleTheme,
-    openKreedaBoundaryModal
   } = useApp();
 
   const iclLogoSrc =
     theme === 'light'
-      ? '/assets/icl/branding/icl-t10-header-light.png'
-      : '/assets/icl/branding/icl-t10-header-dark.png';
+      ? '/assets/brand/icl-logo.png'
+      : '/assets/brand/icl-logo-on-dark.png';
 
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [registerDropdownOpen, setRegisterDropdownOpen] = useState(false);
 
-  // Concise, single-line navigation items with real URL routes
-  const navLinks: { label: string; page: NavigationPage; path: string }[] = [
+  // Modules with two or more sections get a dropdown; single-page modules stay plain links.
+  type NavChild = { label: string; page: NavigationPage; path: string; hint?: string };
+  type NavItem = { label: string; page?: NavigationPage; path?: string; children?: NavChild[] };
+  const navItems: NavItem[] = [
     { label: 'Home', page: 'home', path: '/' },
-    { label: 'About', page: 'about', path: '/about' },
-    { label: 'Teams', page: 'teams', path: '/teams' },
-    { label: 'Districts', page: 'zones', path: '/districts' },
-    { label: 'Fixtures', page: 'fixtures', path: '/fixtures' },
-    { label: 'Tickets', page: 'tickets', path: '/tickets' },
+    {
+      label: 'League',
+      children: [
+        { label: 'Season 1 roadmap', page: 'league', path: '/league', hint: 'Dates, format and squads' },
+        { label: 'About ICL T10', page: 'about', path: '/about', hint: 'Vision and match rules' },
+        { label: 'Fixtures', page: 'fixtures', path: '/fixtures', hint: 'Schedule and results' },
+        { label: 'Tickets', page: 'tickets', path: '/tickets', hint: 'Book your seat' },
+      ],
+    },
+    {
+      label: 'Teams',
+      children: [
+        { label: 'All franchises', page: 'teams', path: '/teams', hint: 'Meet the eight teams' },
+        { label: 'Districts and hubs', page: 'zones', path: '/districts', hint: 'Find your home team' },
+      ],
+    },
+    {
+      label: 'Players',
+      children: [
+        { label: 'Pathways and roadmap', page: 'players', path: '/players', hint: 'Influencer, icon, civilian' },
+        { label: 'Register as a player', page: 'register-player', path: '/register-player', hint: 'District trials' },
+        { label: 'Join as a creator', page: 'register-influencer', path: '/register-influencer', hint: 'Creator hub' },
+        { label: 'Track application', page: 'tracker', path: '/tracker', hint: 'Check your status' },
+      ],
+    },
+    { label: 'Franchise', page: 'franchise', path: '/franchise' },
+    { label: 'Partners', page: 'sponsors', path: '/sponsors' },
     { label: 'Media', page: 'media', path: '/media' },
-    { label: 'Sponsors', page: 'sponsors', path: '/sponsors' },
     { label: 'Help', page: 'help', path: '/help' },
   ];
+  const isItemActive = (item: NavItem) =>
+    item.children ? item.children.some((c) => c.page === currentPage) : item.page === currentPage;
+
+  const [openMenu, setOpenMenu] = useState<string | null>(null);
+  const [openAccordion, setOpenAccordion] = useState<string | null>(null);
+  const navRef = useRef<HTMLElement>(null);
+  const location = useLocation();
+  useEffect(() => { setOpenMenu(null); }, [location.pathname]);
+  useEffect(() => {
+    const onDown = (e: MouseEvent) => { if (navRef.current && !navRef.current.contains(e.target as Node)) setOpenMenu(null); };
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpenMenu(null); };
+    document.addEventListener('mousedown', onDown);
+    document.addEventListener('keydown', onKey);
+    return () => { document.removeEventListener('mousedown', onDown); document.removeEventListener('keydown', onKey); };
+  }, []);
 
   return (
     <>
-      {/* Top Ticker Bar: Harmonized Theme, High Contrast, Zero Clutter */}
-      <div className="w-full bg-[var(--kreeda-ticker-bg)] border-b border-black/10 dark:border-white/10 py-1.5 px-4 sm:px-8 lg:px-12 text-xs transition-colors duration-200">
-        <div className="w-full flex items-center justify-between gap-4 overflow-x-auto no-scrollbar whitespace-nowrap">
-          
-          {/* Official Season 1 Strip */}
-          <div className="flex items-center gap-2 sm:gap-3">
-            <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-none bg-[#FF5500]/15 border border-[#FF5500]/30 text-[#FF5500] font-extrabold text-[10px] tracking-wider uppercase">
-              <span className="w-1.5 h-1.5 rounded-none bg-[#FF5500]" />
-              SEASON 1
-            </span>
-
-            <span className="font-bebas text-sm text-[#FF5500] tracking-wider uppercase">
-              ICL T10:
-            </span>
-
-            <span className="text-[var(--kreeda-text-primary)] font-semibold text-xs">
-              8 Regional Franchises • <span className="text-[#FF5500] font-black">45+ Districts</span> • <span className="text-[#F59E0B] font-black">₹1 Cr Prize Pool</span>
-            </span>
-
-            <span className="hidden md:inline px-2 py-0.5 rounded-none bg-emerald-500/15 border border-emerald-500/30 text-emerald-600 dark:text-emerald-400 text-[11px] font-bold">
-              Player Trials Open
-            </span>
-          </div>
-
-          {/* Quick Utility Links (Clean, No Clutter Icons) */}
-          <div className="flex items-center gap-3.5 text-xs font-semibold">
-            <button 
-              onClick={() => openKreedaBoundaryModal({
-                title: 'Kreeda App Match Center',
-                message: 'Official ball-by-ball commentary, points table & player telemetry are served via official Kreeda App infrastructure.'
-              })}
-              className="text-[#FF5500] hover:text-[#FF661A] flex items-center gap-1 transition py-2"
-            >
-              <span>Kreeda Match Hub</span>
-              <ExternalLink className="w-3 h-3 text-[#FF5500]" />
-            </button>
-
-            <span className="text-black/15 dark:text-white/20 hidden sm:inline">|</span>
-
-            <Link 
-              to="/tracker"
-              className="text-[var(--kreeda-text-secondary)] hover:text-[#FF5500] transition py-2 inline-block"
-            >
-              Track Application
-            </Link>
-          </div>
-        </div>
-      </div>
-
       {/* Main Sticky Header: Sleek, Perfect Alignment, Edge-to-Edge */}
       <header className="sticky top-0 z-40 bg-[var(--kreeda-nav-bg)] backdrop-blur-xl border-b border-black/10 dark:border-white/10 transition-colors duration-200 shadow-sm dark:shadow-tactile">
         <div className="w-full px-2.5 xs:px-4 sm:px-8 lg:px-12 h-16 sm:h-18 flex items-center justify-between gap-2 sm:gap-4">
@@ -104,26 +92,46 @@ export const Navbar: React.FC = () => {
             <img 
               src={iclLogoSrc} 
               alt="ICL T10 Official League" 
-              className="h-8 xs:h-9 sm:h-10 w-auto object-contain group-hover:scale-105 transition-transform duration-200"
+              className="h-10 xs:h-11 sm:h-12 w-auto object-contain group-hover:scale-105 transition-transform duration-200"
             />
           </Link>
 
           {/* Desktop Navigation Links - Level Single-Line Baseline */}
-          <nav className="hidden lg:flex items-center gap-1 xl:gap-1.5">
-            {navLinks.map((item) => {
-              const isActive = currentPage === item.page;
+          <nav ref={navRef} className="hidden lg:flex items-center gap-1 xl:gap-1.5">
+            {navItems.map((item) => {
+              const active = isItemActive(item);
+              const cls = `inline-flex items-center gap-1 px-2.5 xl:px-3 py-1.5 text-xs sm:text-sm font-bold tracking-wide transition-colors duration-150 whitespace-nowrap outline-none focus-visible:ring-2 focus-visible:ring-accent border select-none ${
+                active
+                  ? 'text-accent-ink bg-accent/10 dark:bg-accent/15 font-black border-accent/30'
+                  : 'border-transparent text-[var(--kreeda-text-secondary)] hover:text-[var(--kreeda-text-primary)] hover:bg-black/5 dark:hover:bg-white/5'
+              }`;
+              if (!item.children) {
+                return <Link key={item.label} to={item.path!} className={cls}>{item.label}</Link>;
+              }
+              const open = openMenu === item.label;
               return (
-                <Link
-                  key={item.page}
-                  to={item.path}
-                  className={`px-2.5 xl:px-3 py-1.5 rounded-none text-xs sm:text-sm font-bold tracking-wide transition-colors duration-150 whitespace-nowrap outline-none focus:outline-none focus-visible:outline-none ring-0 focus:ring-0 border select-none ${
-                    isActive
-                      ? 'text-[#FF5500] bg-[#FF5500]/10 dark:bg-[#FF5500]/15 font-black border-[#FF5500]/30'
-                      : 'border-transparent text-[var(--kreeda-text-secondary)] hover:text-[var(--kreeda-text-primary)] hover:bg-black/5 dark:hover:bg-white/5'
-                  }`}
-                >
-                  {item.label}
-                </Link>
+                <div key={item.label} className="relative" onMouseEnter={() => setOpenMenu(item.label)} onMouseLeave={() => setOpenMenu(null)}>
+                  <button type="button" className={cls} aria-haspopup="true" aria-expanded={open} onClick={() => setOpenMenu(open ? null : item.label)}>
+                    {item.label}
+                    <ChevronDown className={`w-3.5 h-3.5 transition-transform ${open ? 'rotate-180' : ''}`} />
+                  </button>
+                  {open && (
+                    <div className="absolute left-0 top-full pt-2 z-50">
+                      <div className="w-72 bg-[var(--kreeda-surface)] border border-[var(--kreeda-border-subtle)] border-t-4 border-t-accent shadow-2xl py-1.5">
+                        {item.children.map((c) => (
+                          <Link
+                            key={c.path}
+                            to={c.path}
+                            className={`block px-4 py-2.5 hover:bg-accent/10 transition-colors ${currentPage === c.page ? 'bg-accent/10' : ''}`}
+                          >
+                            <span className={`block text-sm font-bold ${currentPage === c.page ? 'text-accent-ink' : 'text-[var(--kreeda-text-primary)]'}`}>{c.label}</span>
+                            {c.hint && <span className="block text-xs text-[var(--kreeda-text-muted)] mt-0.5">{c.hint}</span>}
+                          </Link>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                </div>
               );
             })}
           </nav>
@@ -135,7 +143,7 @@ export const Navbar: React.FC = () => {
             <div className="relative">
               <button
                 onClick={() => setRegisterDropdownOpen(!registerDropdownOpen)}
-                className="px-2.5 xs:px-4 py-2.5 rounded-none bg-gradient-to-r from-[#FF5500] to-[#FF661A] hover:brightness-110 text-white font-black text-[11px] xs:text-xs sm:text-sm uppercase tracking-wider shadow-orange-glow transition btn-tactile whitespace-nowrap"
+                className="px-2.5 xs:px-4 py-2.5 rounded-none bg-accent hover:brightness-110 text-white font-black text-[11px] xs:text-xs sm:text-sm uppercase tracking-wider transition btn-tactile whitespace-nowrap"
               >
                 Join League
               </button>
@@ -149,7 +157,7 @@ export const Navbar: React.FC = () => {
                   />
 
                   <div className="fixed inset-x-2 xs:inset-x-3 top-[4.25rem] sm:absolute sm:inset-x-auto sm:right-0 sm:top-full sm:mt-3 sm:w-72 max-w-[calc(100vw-1rem)] bg-[var(--kreeda-surface)] border border-black/10 dark:border-white/15 rounded-none shadow-2xl p-2 xs:p-2.5 z-50 animate-in fade-in zoom-in-95 duration-150">
-                    <div className="px-2.5 xs:px-3 py-1.5 text-[11px] xs:text-xs font-bold uppercase tracking-widest text-[#FF5500]">
+                    <div className="px-2.5 xs:px-3 py-1.5 text-[11px] xs:text-xs font-bold uppercase tracking-widest text-accent-ink">
                       Official Registration Gateways
                     </div>
                     
@@ -159,12 +167,12 @@ export const Navbar: React.FC = () => {
                       className="w-full text-left p-2.5 xs:p-3 rounded-none hover:bg-black/5 dark:hover:bg-white/5 flex items-center justify-between text-sm text-[var(--kreeda-text-primary)] group transition"
                     >
                       <div className="min-w-0 pr-2">
-                        <div className="font-extrabold text-[#FF5500] text-xs xs:text-sm sm:text-base transition">
+                        <div className="font-extrabold text-accent-ink text-xs xs:text-sm sm:text-base transition">
                           Player Registration
                         </div>
                         <div className="text-[10.5px] xs:text-xs text-[var(--kreeda-text-muted)] mt-0.5 truncate">District trials &amp; talent scouting</div>
                       </div>
-                      <ChevronRight className="w-4 h-4 text-[var(--kreeda-text-muted)] group-hover:translate-x-1 text-[#FF5500] transition-transform flex-shrink-0" />
+                      <ChevronRight className="w-4 h-4 text-[var(--kreeda-text-muted)] group-hover:translate-x-1 text-accent-ink transition-transform flex-shrink-0" />
                     </Link>
 
                     <Link
@@ -173,12 +181,12 @@ export const Navbar: React.FC = () => {
                       className="w-full text-left p-2.5 xs:p-3 rounded-none hover:bg-black/5 dark:hover:bg-white/5 flex items-center justify-between text-sm text-[var(--kreeda-text-primary)] group mt-1 transition"
                     >
                       <div className="min-w-0 pr-2">
-                        <div className="font-extrabold text-[#F59E0B] text-xs xs:text-sm sm:text-base transition">
+                        <div className="font-extrabold text-accent-ink text-xs xs:text-sm sm:text-base transition">
                           Influencer &amp; Creator Hub
                         </div>
                         <div className="text-[10.5px] xs:text-xs text-[var(--kreeda-text-muted)] mt-0.5 truncate">Dugout vloggers &amp; presenters</div>
                       </div>
-                      <ChevronRight className="w-4 h-4 text-[var(--kreeda-text-muted)] group-hover:translate-x-1 text-[#F59E0B] transition-transform flex-shrink-0" />
+                      <ChevronRight className="w-4 h-4 text-[var(--kreeda-text-muted)] group-hover:translate-x-1 text-accent-ink transition-transform flex-shrink-0" />
                     </Link>
 
                     <div className="border-t border-black/10 dark:border-white/10 my-1.5 pt-1.5">
@@ -205,13 +213,13 @@ export const Navbar: React.FC = () => {
                 aria-label={theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme'}
                 title={theme === 'light' ? 'Dark theme' : 'Light theme'}
               >
-                {theme === 'light' ? <Moon className="w-4 h-4" /> : <Sun className="w-4 h-4 text-[#F59E0B]" />}
+                {theme === 'light' ? <Moon className="w-4 h-4" /> : <Sun className="w-4 h-4 text-accent-ink" />}
               </button>
 
               {/* Admin Desk Link Button */}
               <Link
                 to="/admin"
-                className="hidden sm:inline-flex p-2.5 rounded-none bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 text-emerald-600 dark:text-emerald-400 border border-black/10 dark:border-white/15 transition btn-tactile"
+                className="hidden sm:inline-flex p-2.5 rounded-none bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 text-success dark:text-success border border-black/10 dark:border-white/15 transition btn-tactile"
                 title="Admin & Operations Center"
               >
                 <ShieldCheck className="w-4 h-4" />
@@ -240,12 +248,12 @@ export const Navbar: React.FC = () => {
             className="absolute inset-0 bg-black/60 backdrop-blur-sm"
             onClick={() => setMobileMenuOpen(false)}
           />
-          <aside className="keep-dark absolute right-0 top-0 h-full w-[88%] max-w-[340px] bg-[#011347] border-l border-white/10 shadow-2xl flex flex-col animate-in slide-in-from-right duration-200">
-            <div className="flex items-center justify-between px-5 h-16 flex-shrink-0">
+          <aside className="arena grid-fx keep-dark absolute right-0 top-0 h-full w-[88%] max-w-[340px] border-l border-white/10 shadow-2xl flex flex-col animate-in slide-in-from-right duration-200">
+            <div className="flex items-center justify-between px-5 h-20 flex-shrink-0">
               <img
-                src="/assets/icl/branding/icl-t10-header-dark.png"
+                src="/assets/brand/icl-logo-on-dark.png"
                 alt="ICL T10"
-                className="h-8 w-auto object-contain"
+                className="h-11 w-auto object-contain"
               />
               <button
                 onClick={() => setMobileMenuOpen(false)}
@@ -257,26 +265,39 @@ export const Navbar: React.FC = () => {
             </div>
 
             <nav className="flex-1 overflow-y-auto overscroll-contain px-5 pb-4">
-              {navLinks.map((item) => {
-                const isActive = currentPage === item.page;
+              {navItems.map((item) => {
+                const active = isItemActive(item);
+                const rowCls = 'flex items-center justify-between w-full py-3 border-b border-white/10 uppercase text-sm font-bold tracking-wide text-left';
+                if (!item.children) {
+                  return (
+                    <Link key={item.label} to={item.path!} onClick={() => setMobileMenuOpen(false)} className={rowCls}>
+                      <span className={active ? 'text-accent-ink border-b-2 border-accent pb-0.5' : 'text-white'}>{item.label}</span>
+                      <ChevronRight className={`w-4 h-4 ${active ? 'text-accent-ink' : 'text-white/40'}`} />
+                    </Link>
+                  );
+                }
+                const open = openAccordion === item.label || (openAccordion === null && active);
                 return (
-                  <Link
-                    key={item.page}
-                    to={item.path}
-                    onClick={() => setMobileMenuOpen(false)}
-                    className="flex items-center justify-between py-3 border-b border-white/10 uppercase text-sm font-bold tracking-wide"
-                  >
-                    <span
-                      className={
-                        isActive
-                          ? 'text-[#F28B00] border-b-2 border-[#F28B00] pb-0.5'
-                          : 'text-white'
-                      }
-                    >
-                      {item.label}
-                    </span>
-                    <ChevronRight className={`w-4 h-4 ${isActive ? 'text-[#F28B00]' : 'text-white/40'}`} />
-                  </Link>
+                  <div key={item.label}>
+                    <button type="button" className={rowCls} aria-expanded={open} onClick={() => setOpenAccordion(open ? '' : item.label)}>
+                      <span className={active ? 'text-accent-ink border-b-2 border-accent pb-0.5' : 'text-white'}>{item.label}</span>
+                      <ChevronDown className={`w-4 h-4 transition-transform ${open ? 'rotate-180 text-accent-ink' : 'text-white/40'}`} />
+                    </button>
+                    {open && (
+                      <div className="border-b border-white/10 bg-white/5 -mx-5 px-5 py-1">
+                        {item.children.map((c) => (
+                          <Link
+                            key={c.path}
+                            to={c.path}
+                            onClick={() => setMobileMenuOpen(false)}
+                            className={`block py-2.5 pl-3 border-l-2 text-sm font-semibold ${currentPage === c.page ? 'border-accent text-accent-ink' : 'border-white/15 text-white/85'}`}
+                          >
+                            {c.label}
+                          </Link>
+                        ))}
+                      </div>
+                    )}
+                  </div>
                 );
               })}
 
@@ -285,13 +306,13 @@ export const Navbar: React.FC = () => {
                   onClick={(e) => toggleTheme(e)}
                   className="flex-1 py-2.5 px-2 border border-white/25 text-white text-[11px] font-bold uppercase tracking-wide whitespace-nowrap flex items-center justify-center gap-2 rounded-lg"
                 >
-                  {theme === 'light' ? <Moon className="w-4 h-4" /> : <Sun className="w-4 h-4 text-[#F59E0B]" />}
+                  {theme === 'light' ? <Moon className="w-4 h-4" /> : <Sun className="w-4 h-4 text-accent-ink" />}
                   {theme === 'light' ? 'Dark Theme' : 'Light Theme'}
                 </button>
                 <Link
                   to="/admin"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="flex-1 py-2.5 px-2 border border-white/25 text-emerald-400 text-[11px] font-bold uppercase tracking-wide whitespace-nowrap flex items-center justify-center gap-2 rounded-lg"
+                  className="flex-1 py-2.5 px-2 border border-white/25 text-success text-[11px] font-bold uppercase tracking-wide whitespace-nowrap flex items-center justify-center gap-2 rounded-lg"
                 >
                   <ShieldCheck className="w-4 h-4" /> Admin
                 </Link>
@@ -309,7 +330,7 @@ export const Navbar: React.FC = () => {
               <Link
                 to="/register-player"
                 onClick={() => setMobileMenuOpen(false)}
-                className="block w-full py-2.5 rounded-full bg-[#F28B00] text-[#011347] text-center font-bold text-sm"
+                className="block w-full py-2.5 rounded-full bg-accent text-[#011347] text-center font-bold text-sm"
               >
                 Register for Trials
               </Link>
