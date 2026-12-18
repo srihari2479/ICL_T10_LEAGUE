@@ -19,16 +19,16 @@ export const ToastContainer: React.FC = () => {
             key={toast.id}
             className={`pointer-events-auto p-3.5 rounded-none border shadow-xl backdrop-blur-md flex items-start justify-between gap-3 animate-in slide-in-from-bottom-3 duration-200 ${
               isSuccess
-                ? 'bg-emerald-950/90 border-emerald-500/40 text-emerald-100'
+                ? 'bg-success/90 border-success/40 text-success'
                 : isError
-                ? 'bg-rose-950/90 border-rose-500/40 text-rose-100'
-                : 'bg-[#10192A]/90 border-amber-500/40 text-slate-100'
+                ? 'bg-danger/90 border-danger/40 text-danger'
+                : 'bg-[#10192A]/90 border-accent/40 text-slate-100'
             }`}
           >
             <div className="flex items-start gap-2.5">
-              {isSuccess && <CheckCircle2 className="w-4 h-4 text-emerald-400 mt-0.5 flex-shrink-0" />}
-              {isError && <AlertCircle className="w-4 h-4 text-rose-400 mt-0.5 flex-shrink-0" />}
-              {isInfo && <Info className="w-4 h-4 text-[#FF5500] mt-0.5 flex-shrink-0" />}
+              {isSuccess && <CheckCircle2 className="w-4 h-4 text-success mt-0.5 flex-shrink-0" />}
+              {isError && <AlertCircle className="w-4 h-4 text-danger mt-0.5 flex-shrink-0" />}
+              {isInfo && <Info className="w-4 h-4 text-accent-ink mt-0.5 flex-shrink-0" />}
 
               <div>
                 <div className="font-bold text-xs">{toast.title}</div>
