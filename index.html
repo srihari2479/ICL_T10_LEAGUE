@@ -1,20 +1,34 @@
 <!doctype html>
 <html lang="en" class="dark">
   <head>
+    <meta http-equiv="Content-Security-Policy" content="default-src &#39;self&#39;; script-src &#39;self&#39;; style-src &#39;self&#39; &#39;unsafe-inline&#39; https://fonts.googleapis.com; font-src &#39;self&#39; https://fonts.gstatic.com data:; img-src &#39;self&#39; data: blob: https:; media-src &#39;self&#39; https:; connect-src &#39;self&#39; https://ict10-backend.onrender.com; object-src &#39;none&#39;; base-uri &#39;self&#39;; form-action &#39;self&#39;">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+
     <meta charset="UTF-8" />
-    <link rel="icon" href="/assets/icl/branding/favicon.ico" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icl/branding/favicon-32x32.png" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icl/branding/apple-touch-icon.png" />
+    <link rel="icon" href="/assets/brand/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/favicon-32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/brand/apple-touch-icon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0" />
     <title>ICL T10 | Official Telugu Cricket League & Digital Box Office</title>
     <meta name="description" content="Official digital platform for the ICL T10 cricket league. 8 Franchises, Player & Influencer Registrations, Fixtures, Tickets, and Kreeda Match Centre." />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=Cabinet+Grotesk:wght@700;800;900&display=swap" rel="stylesheet">
-    <script type="module" crossorigin src="/assets/index-CN7n64oA.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-DxqO9Oz4.css">
+      <script>
+      /* apply the theme before first paint so there is no dark-to-light flash */
+      (function () {
+        try {
+          var q = new URLSearchParams(location.search).get('theme');
+          var t = (location.hostname === 'localhost' && (q === 'light' || q === 'dark')) ? q : localStorage.getItem('kreeda_theme');
+          var r = document.documentElement;
+          if (t === 'light') { r.classList.add('light'); r.classList.remove('dark'); } else { r.classList.add('dark'); r.classList.remove('light'); }
+        } catch (e) {}
+      })();
+    </script>
+    <script type="module" crossorigin src="/assets/index-CzxcJjER.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-DfYZ0Vtf.css">
   </head>
   <body class="font-sans antialiased selection:bg-[#FF5500] selection:text-white overflow-x-hidden min-w-[300px] transition-colors duration-200">
-    <div id="root" class="min-h-screen flex flex-col w-full overflow-x-hidden"></div>
+    <div id="root" class="min-h-screen flex flex-col w-full overflow-x-hidden"></div>
   </body>
 </html>
