@@ -96,7 +96,7 @@ export const LeagueShowcaseStrip: React.FC = () => {
             <Link
               key={item.title}
               to={item.to}
-              className={`group relative shrink-0 w-[80%] snap-start sm:w-auto overflow-hidden bg-[#0A0F1D] min-h-[18rem] sm:min-h-[20rem] flex flex-col justify-end border border-black/10 hover:border-accent transition-colors ${i % 2 === 1 ? 'lg:translate-y-8' : ''}`}
+              className={`keep-dark group relative shrink-0 w-[80%] snap-start sm:w-auto overflow-hidden bg-[#0A0F1D] min-h-[18rem] sm:min-h-[20rem] flex flex-col justify-end border border-black/10 hover:border-accent transition-colors ${i % 2 === 1 ? 'lg:translate-y-8' : ''}`}
             >
               <img src={item.img} alt="" className="absolute inset-0 w-full h-full object-cover opacity-80 group-hover:scale-105 group-hover:opacity-100 transition duration-700" />
               <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-[#070B14] via-[#070B14]/55 to-transparent" />
@@ -110,16 +110,16 @@ export const LeagueShowcaseStrip: React.FC = () => {
         </div>
 
         {/* 4 Ownership & League Value Icons Strip (mirrored from tat10 own-franchise benefits) */}
-        <div className="arena grid-fx keep-dark relative overflow-hidden text-white p-6 sm:p-10 lg:mt-8">
+        <div className="arena adaptive grid-fx relative overflow-hidden text-white p-6 sm:p-10 lg:mt-8">
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 opacity-20 bg-cover bg-center"
+            className="pointer-events-none absolute inset-0 opacity-20 bg-cover bg-center [html.light_&]:hidden"
             style={{ backgroundImage: "url('/assets/icl/banners/own-cricket-franchise-bg.webp')" }}
           />
           <div className="relative grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {OWNERSHIP_BENEFITS.map((b) => (
-              <div key={b.title} className="flex items-start gap-3.5 border border-white/10 bg-white/[0.04] p-4 rounded-none">
-                <img src={b.icon} alt={b.title} className="w-10 h-10 object-contain shrink-0" />
+              <div key={b.title} className="flex items-start gap-3.5 border border-white/10 bg-white/[0.04] [html.light_&]:bg-white [html.light_&]:border-[rgba(13,43,96,0.16)] [html.light_&]:shadow-[0_12px_28px_-20px_rgba(13,43,96,0.4)] p-4 rounded-none">
+                <img src={b.icon} alt={b.title} className="w-10 h-10 object-contain shrink-0 [html.light_&]:brightness-0 [html.light_&]:opacity-80" />
                 <div>
                   <div className="font-bebas text-lg tracking-wide text-accent-ink">{b.title}</div>
                   <p className="text-xs text-slate-300 leading-relaxed mt-0.5">{b.desc}</p>
@@ -162,8 +162,7 @@ export const LeagueShowcaseStrip: React.FC = () => {
                   className="h-32 sm:h-40 w-auto object-contain group-hover:-translate-y-1 transition-transform duration-300"
                 />
                 <span className="text-center">
-                  <span className="block font-bebas text-lg tracking-wide leading-none text-[var(--kreeda-text-primary)]">{k.city}</span>
-                  <span className="block text-xs text-[var(--kreeda-text-muted)] mt-0.5">{k.state}</span>
+                  <span className="block text-sm font-semibold text-[var(--kreeda-text-secondary)]">{k.state}</span>
                 </span>
               </Link>
             ))}
