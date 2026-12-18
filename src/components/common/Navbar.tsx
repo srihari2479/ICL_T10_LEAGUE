@@ -248,7 +248,7 @@ export const Navbar: React.FC = () => {
             className="absolute inset-0 bg-black/60 backdrop-blur-sm"
             onClick={() => setMobileMenuOpen(false)}
           />
-          <aside className="arena grid-fx keep-dark absolute right-0 top-0 h-full w-[88%] max-w-[340px] border-l border-white/10 shadow-2xl flex flex-col animate-in slide-in-from-right duration-200">
+          <aside className="arena adaptive grid-fx absolute right-0 top-0 h-full w-[88%] max-w-[340px] border-l border-white/10 shadow-2xl flex flex-col animate-in slide-in-from-right duration-200">
             <div className="flex items-center justify-between px-5 h-20 flex-shrink-0">
               <img
                 src="/assets/brand/icl-logo-on-dark.webp"
