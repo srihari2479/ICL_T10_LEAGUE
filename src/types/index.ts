@@ -23,6 +23,8 @@ export interface SquadMember {
 
 export interface Franchise {
   id: string;
+  /** Backend franchise _id when the record came from (or matches) the API. */
+  apiId?: string;
   name: string;
   shortCode: string;
   zone: string;
@@ -158,7 +160,7 @@ export interface NewsItem {
 export interface Partner {
   id: string;
   name: string;
-  tier: 'Title Partner' | 'Powered By' | 'Official Broadcast Partner' | 'Broadcast Partner' | 'Digital Scoring Partner' | 'Scoring Partner' | 'Official Kit Partner' | 'Kit Partner' | 'Healthcare Partner';
+  tier: 'Title Partner' | 'Powered By' | 'Official Broadcast Partner' | 'Broadcast Partner' | 'Digital Scoring Partner' | 'Scoring Partner' | 'Official Kit Partner' | 'Kit Partner' | 'Healthcare Partner' | 'Associate Partner' | 'Official Partner' | 'Media Partner' | 'Community Partner';
   tagline: string;
   logo: string;
   logoUrl?: string;
