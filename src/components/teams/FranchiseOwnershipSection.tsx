@@ -37,9 +37,9 @@ const PACKAGE_ITEMS = [
   },
 ];
 
-const SLOTS = Array.from({ length: 12 }, (_, i) => ({
+const SLOTS = Array.from({ length: 8 }, (_, i) => ({
   n: i + 1,
-  region: i < 6 ? 'Telangana' : 'Andhra Pradesh',
+  region: i < 4 ? 'Telangana' : 'Andhra Pradesh',
   img: `${F}franchise-${i + 1}.webp`,
 }));
 
@@ -50,9 +50,9 @@ export const FranchiseOwnershipSection: React.FC = () => {
     <section className="space-y-8" aria-labelledby="own-franchise-heading">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-black/10 dark:border-white/10 pb-4">
         <div>
-          <div className="text-xs font-bold uppercase tracking-widest text-[#FF5500] mb-1">Franchise Ownership</div>
+          <div className="text-xs font-bold uppercase tracking-widest text-accent-ink mb-1">Franchise Ownership</div>
           <h2 id="own-franchise-heading" className="text-2xl sm:text-4xl font-bebas tracking-wide text-[var(--kreeda-text-primary)]">
-            OWN AN <span className="text-[#FF5500]">ICL T10</span> CRICKET FRANCHISE
+            OWN AN <span className="text-accent-ink">ICL T10</span> CRICKET FRANCHISE
           </h2>
           <p className="text-xs sm:text-sm text-[var(--kreeda-text-secondary)] mt-1 max-w-2xl leading-relaxed">
             Everything a franchise owner receives in Season 1, packaged and managed by the league.
@@ -60,7 +60,7 @@ export const FranchiseOwnershipSection: React.FC = () => {
         </div>
         <button
           onClick={() => setCurrentPage('sponsors')}
-          className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold uppercase tracking-wider text-[#FF5500] hover:text-[#FF661A] transition self-start sm:self-auto"
+          className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold uppercase tracking-wider text-accent-ink hover:text-accent-ink transition self-start sm:self-auto"
         >
           <span>Enquire as Owner</span>
           <ArrowRight className="w-4 h-4" />
@@ -71,7 +71,7 @@ export const FranchiseOwnershipSection: React.FC = () => {
         {PACKAGE_ITEMS.map((item) => (
           <article
             key={item.title}
-            className="keep-dark group relative overflow-hidden border border-black/10 dark:border-white/10 bg-[#0A0F1D] text-white aspect-[4/3] transition-colors hover:border-[#FF5500]"
+            className="keep-dark group relative overflow-hidden border border-black/10 dark:border-white/10 bg-[#0A0F1D] text-white aspect-[4/3] transition-colors hover:border-accent"
           >
             <img
               src={item.img}
@@ -81,7 +81,7 @@ export const FranchiseOwnershipSection: React.FC = () => {
             />
             <div className="absolute inset-0 bg-gradient-to-t from-[#0A0F1D] via-[#0A0F1D]/60 to-transparent" />
             <div className="absolute inset-x-0 bottom-0 p-4 sm:p-5 space-y-1">
-              <h3 className="keep-color font-bebas text-xl sm:text-2xl tracking-wide text-[#FBBF24]">{item.title}</h3>
+              <h3 className="keep-color font-bebas text-xl sm:text-2xl tracking-wide text-accent-ink">{item.title}</h3>
               <p className="text-xs sm:text-[13px] text-slate-200 leading-relaxed">{item.desc}</p>
             </div>
           </article>
@@ -91,24 +91,24 @@ export const FranchiseOwnershipSection: React.FC = () => {
       <div className="space-y-4">
         <div className="flex flex-wrap items-end justify-between gap-2">
           <div>
-            <div className="text-[11px] font-bold uppercase tracking-widest text-[#FF5500]">12 City Slots</div>
+            <div className="text-[11px] font-bold uppercase tracking-widest text-accent-ink">8 Franchise slots</div>
             <h3 className="font-bebas text-2xl tracking-wide text-[var(--kreeda-text-primary)]">
-              6 TELANGANA · 6 ANDHRA PRADESH
+              4 TELANGANA · 4 ANDHRA PRADESH
             </h3>
           </div>
           <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--kreeda-text-secondary)]">
-            <Check className="w-4 h-4 text-[#10B981]" /> All slots open for enquiry
+            <Check className="w-4 h-4 text-success" /> All slots open for enquiry
           </span>
         </div>
-        <div className="grid grid-cols-3 xs:grid-cols-4 md:grid-cols-6 gap-3 sm:gap-4">
+        <div className="grid grid-cols-4 lg:grid-cols-8 gap-2 sm:gap-3">
           {SLOTS.map((s) => (
             <button
               key={s.n}
               onClick={() => setCurrentPage('sponsors')}
               aria-label={`${s.region} franchise slot ${s.n}, open for enquiry`}
-              className="group border border-black/10 dark:border-white/10 bg-[var(--kreeda-surface)] p-2 transition hover:border-[#FF5500] hover:-translate-y-0.5"
+              className="group border border-black/10 dark:border-white/10 bg-[var(--kreeda-surface)] p-2 transition hover:border-accent hover:-translate-y-0.5"
             >
-              <img src={s.img} alt={`${s.region} slot ${s.n}`} loading="lazy" className="w-full aspect-square object-contain" />
+              <img src={s.img} alt={`${s.region} slot ${s.n}`} loading="lazy" className="w-full aspect-[4/5] object-contain" />
             </button>
           ))}
         </div>
