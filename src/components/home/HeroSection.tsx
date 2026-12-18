@@ -14,24 +14,23 @@ import {
 export const HeroSection: React.FC = () => {
   const { theme: _theme } = useApp();
 
-  const [timeLeft, setTimeLeft] = useState({
-    days: 15,
-    hours: 19,
-    minutes: 42,
-    seconds: 18,
-  });
+  // Real countdown to the opening match, 25 Feb 2027 (IST)
+  const OPENING = new Date('2027-02-25T00:00:00+05:30').getTime();
+  const calc = () => {
+    const d = Math.max(0, OPENING - Date.now());
+    return {
+      days: Math.floor(d / 86400000),
+      hours: Math.floor((d % 86400000) / 3600000),
+      minutes: Math.floor((d % 3600000) / 60000),
+      seconds: Math.floor((d % 60000) / 1000),
+    };
+  };
+  const [timeLeft, setTimeLeft] = useState(calc);
 
   useEffect(() => {
-    const timer = setInterval(() => {
-      setTimeLeft((prev) => {
-        if (prev.seconds > 0) return { ...prev, seconds: prev.seconds - 1 };
-        if (prev.minutes > 0) return { ...prev, minutes: 59, seconds: 59 };
-        if (prev.hours > 0) return { ...prev, hours: prev.hours - 1, minutes: 59, seconds: 59 };
-        if (prev.days > 0) return { ...prev, days: prev.days - 1, hours: 23, minutes: 59, seconds: 59 };
-        return prev;
-      });
-    }, 1000);
+    const timer = setInterval(() => setTimeLeft(calc()), 1000);
     return () => clearInterval(timer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   return (
@@ -79,7 +78,7 @@ export const HeroSection: React.FC = () => {
               </h1>
 
               <p className="text-xs sm:text-base md:text-lg text-slate-100 max-w-2xl mx-auto lg:mx-0 font-medium leading-relaxed drop-shadow-[0_2px_12px_rgba(0,0,0,0.85)] pt-0.5">
-                8 Regional Franchises. 45+ Catchment Districts. 10 Explosive Overs. The official grassroots-to-floodlights cricket league uniting millions of Telugu fans.
+                8 Regional Franchises. 54 Catchment Districts. 10 Explosive Overs. The official grassroots-to-floodlights cricket league uniting millions of Telugu fans.
               </p>
             </div>
 
@@ -179,9 +178,9 @@ export const HeroSection: React.FC = () => {
               <div className="flex items-center justify-between text-[11px] sm:text-xs font-bold uppercase tracking-wider text-slate-300 px-1">
                 <span className="flex items-center gap-1.5 text-amber-400">
                   <Calendar className="w-3.5 h-3.5 text-[#FF5500]" />
-                  <span>Countdown to Finale</span>
+                  <span>Countdown to Opening Day</span>
                 </span>
-                <span className="text-[#FF5500] font-black font-bebas text-xs sm:text-sm tracking-wider">Nov 22 • Uppal</span>
+                <span className="text-[#FF5500] font-black font-bebas text-xs sm:text-sm tracking-wider">25 Feb – 7 Mar 2027</span>
               </div>
 
               {/* 4 Sleek Telemetry Cells */}

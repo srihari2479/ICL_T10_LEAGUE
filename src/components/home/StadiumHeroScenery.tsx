@@ -4,7 +4,7 @@ import { useApp } from '../../context/AppContext';
 const DARK_VIDEO = '/assets/stadium_ambient_loop.mp4';
 const DARK_POSTER = '/assets/icl/banners/about-us-BG-image.webp';
 const LIGHT_VIDEO = '/assets/stadium_daylight_loop.mp4';
-const LIGHT_POSTER = '/assets/cricket_stadium_daylight.jpg';
+const LIGHT_POSTER = '/assets/hero_light_bg.jpg';
 
 export const StadiumHeroScenery: React.FC = () => {
   const { theme } = useApp();
@@ -37,8 +37,8 @@ export const StadiumHeroScenery: React.FC = () => {
 
       {/* Theme-specific hero video: night stadium (dark) / daylight stadium (light) */}
       <div className="absolute inset-0 w-full h-full overflow-hidden bg-[#0A0F1D]" style={isLight ? { background: '#dfe9f5' } : undefined}>
-        {reduceMotion ? (
-          <img src={poster} alt="ICL Stadium Scenery" className="w-full h-full object-cover object-center" />
+        {reduceMotion || isLight ? (
+          <img src={poster} alt="ICL Stadium Scenery" className={`w-full h-full object-cover ${isLight && !reduceMotion ? 'object-[60%_center] hero-drift' : isLight ? 'object-[60%_center]' : 'object-center'}`} />
         ) : (
           <video
             key={videoSrc}
@@ -64,7 +64,7 @@ export const StadiumHeroScenery: React.FC = () => {
       <div
         className={`absolute inset-0 transition-colors duration-500 bg-gradient-to-t ${
           isLight
-            ? 'from-black/45 via-black/28 to-black/35'
+            ? 'from-black/40 via-black/5 to-black/10 [background-image:linear-gradient(to_right,rgba(7,11,30,0.55),transparent_65%)]'
             : 'from-black/70 via-black/30 to-black/45'
         }`}
       />
