@@ -39,7 +39,7 @@ export const SponsorsStrip: React.FC = () => {
               {title && (
                 <button
                   onClick={() => setCurrentPage('sponsors')}
-                  className="group w-full text-left relative overflow-hidden rounded-none border-2 border-accent/40 hover:border-accent arena p-6 sm:p-10 flex flex-col sm:flex-row items-center justify-between gap-5 shadow-md hover:shadow-orange-glow transition-all duration-200"
+                  className="group w-full text-left relative overflow-hidden rounded-none border-2 border-accent/40 hover:border-accent arena adaptive p-6 sm:p-10 flex flex-col sm:flex-row items-center justify-between gap-5 shadow-md hover:shadow-orange-glow transition-all duration-200"
                 >
                   <div className="space-y-1.5 text-center sm:text-left">
                     <span className="inline-block px-3 py-1 bg-accent text-white text-[11px] font-extrabold uppercase tracking-widest">
@@ -51,7 +51,7 @@ export const SponsorsStrip: React.FC = () => {
                     <p className="text-xs sm:text-sm text-[var(--kreeda-text-secondary)] max-w-xl">{title.tagline}</p>
                   </div>
                   {(title.logoDarkUrl || logoFor(title)) && (
-                    <img src={title.logoDarkUrl || logoFor(title)} alt={title.name} className="h-14 sm:h-20 w-auto max-w-full sm:max-w-[280px] object-contain group-hover:scale-105 transition-transform duration-200" />
+                    <img src={logoFor(title) || title.logoDarkUrl} alt={title.name} className="h-14 sm:h-20 w-auto max-w-full sm:max-w-[280px] object-contain group-hover:scale-105 transition-transform duration-200" />
                   )}
                 </button>
               )}
