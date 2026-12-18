@@ -1,195 +1,132 @@
 import React from 'react';
 import { useApp } from '../../context/AppContext';
-import { FIXTURES_DATA } from '../../data/fixturesData';
-import { FRANCHISES_DATA } from '../../data/franchisesData';
-import { Calendar, ChevronRight } from 'lucide-react';
+import { useFranchises, useFixtures } from '../../hooks/useLeagueData';
+import { ChevronRight, MapPin, CalendarDays, Ticket, Radio } from 'lucide-react';
+import type { Franchise, Fixture as Match } from '../../types';
+
+const Crest: React.FC<{ team?: Franchise; size?: string }> = ({ team, size = 'w-16 h-16 sm:w-24 sm:h-24' }) => (
+  <div className={`${size} overflow-hidden border border-white/20 bg-white/5 flex-shrink-0`}>
+    {team?.crestImage ? (
+      <img src={team.crestImage} alt={team.name} className="w-full h-full object-cover" />
+    ) : (
+      <div className="w-full h-full flex items-center justify-center font-bebas text-2xl sm:text-4xl text-white bg-accent/15">{team?.shortCode ?? '—'}</div>
+    )}
+  </div>
+);
 
 export const UpcomingFixturesStrip: React.FC = () => {
   const { setCurrentPage, navigateToBookingForMatch, openKreedaBoundaryModal } = useApp();
+  const { franchises } = useFranchises();
+  const { fixtures } = useFixtures();
 
-  const previewMatches = FIXTURES_DATA.slice(0, 4);
+  const live = fixtures.find((m) => m.status === 'live');
+  const featured: Match | undefined = live ?? fixtures[0];
+  const rest = fixtures.filter((m) => m.id !== featured?.id).slice(0, 3);
+  const team = (id: string) => franchises.find((f) => f.id === id);
+
+  const act = (m: Match) =>
+    m.ticketsAvailable
+      ? navigateToBookingForMatch(m.id)
+      : openKreedaBoundaryModal({
+          title: 'Live scoring is on the Kreeda app',
+          message: `Ball-by-ball scoring, wagon wheels and the scorecard for match ${m.matchNo} are served by the Kreeda app.`,
+        });
 
   return (
-    <section className="py-10 sm:py-14 w-full px-4 sm:px-8 lg:px-12 xl:px-16 border-b border-black/10 dark:border-white/10 transition-colors duration-200">
-      <div className="w-full space-y-6 sm:space-y-8">
-        
-        {/* Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-          <div>
-            <div className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold uppercase tracking-widest text-[#FF5500] mb-1">
-              <Calendar className="w-4 h-4 text-[#F59E0B]" />
-              <span>Official Tournament Schedule</span>
-            </div>
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bebas text-[var(--kreeda-text-primary)] tracking-wide">
-              UPCOMING BLOCKBUSTER CLASHES
-            </h2>
-            <p className="text-xs sm:text-sm md:text-base text-[var(--kreeda-text-secondary)] max-w-xl mt-1">
-              High-intensity 10-over matches across Uppal, Visakhapatnam, Amaravati, and Kadapa.
+    <section className="arena adaptive grid-fx relative overflow-hidden w-full border-b border-white/10 px-4 sm:px-8 lg:px-12 xl:px-16 py-14 sm:py-20 lg:py-24">
+      <span aria-hidden="true" className="watermark right-[-2%] top-6 hidden sm:block">MATCHDAY</span>
+      <div className="mx-auto w-full max-w-7xl space-y-10">
+        <header className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div className="space-y-3 max-w-2xl">
+            <span className="block h-1 w-14 bg-accent" aria-hidden="true" />
+            <h2 className="font-bebas text-4xl sm:text-5xl lg:text-6xl leading-[0.98] tracking-wide text-white">Next up on the pitch</h2>
+            <p className="text-sm sm:text-base leading-relaxed text-[var(--kreeda-text-secondary)]">
+              Ten overs a side across Uppal, Visakhapatnam, Amaravati and Kadapa. Book a seat or follow live scoring on Kreeda.
             </p>
           </div>
-
-          <button
-            onClick={() => setCurrentPage('fixtures')}
-            className="text-xs sm:text-sm font-bold text-[#FF5500] hover:text-[#FF661A] flex items-center gap-1.5 transition self-start md:self-auto uppercase tracking-wider"
-          >
-            <span>View Full Fixture Calendar</span>
-            <ChevronRight className="w-4 h-4" />
+          <button onClick={() => setCurrentPage('fixtures')} className="self-start md:self-auto inline-flex items-center gap-1.5 text-sm font-bold text-accent-ink hover:text-white transition">
+            Full fixture calendar <ChevronRight className="w-4 h-4" />
           </button>
-        </div>
+        </header>
 
-        {/* Matches Grid - 2 Columns Full Width */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 sm:gap-6">
-          {previewMatches.map((match) => {
-            const team1 = FRANCHISES_DATA.find((f) => f.id === match.team1Id);
-            const team2 = FRANCHISES_DATA.find((f) => f.id === match.team2Id);
-            const isLive = match.status === 'live';
-
-            return (
-              <div
-                key={match.id}
-                className={`glass-card p-5 sm:p-6 flex flex-col justify-between border-2 transition-all duration-300 shadow-sm dark:shadow-tactile ${
-                  isLive 
-                    ? 'border-rose-500/50 bg-rose-500/5 dark:bg-rose-950/20 shadow-md' 
-                    : 'border-black/10 dark:border-white/10 hover:border-[#FF5500]/40'
-                }`}
-              >
-                <div className="space-y-4">
-                  
-                  {/* Header Row */}
-                  <div className="flex items-center justify-between pb-3 border-b border-black/10 dark:border-white/10 text-xs">
-                    <span className="font-bold uppercase tracking-wider text-[var(--kreeda-text-muted)]">
-                      {match.stage} • Match #{match.matchNo}
-                    </span>
-
-                    {isLive ? (
-                      <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-none bg-rose-500/15 border border-rose-500/30 text-rose-600 dark:text-rose-400 font-extrabold text-[11px] tracking-wider uppercase animate-pulse">
-                        <span className="w-1.5 h-1.5 rounded-none bg-rose-500 animate-ping" />
-                        LIVE
-                      </span>
-                    ) : (
-                      <span className="text-[var(--kreeda-text-secondary)] font-semibold">
-                        {match.date} • {match.time}
-                      </span>
-                    )}
-                  </div>
-
-                  {/* Teams Row (Symmetric Pro Scoreboard Layout, Stacked on Mobile to prevent Truncation) */}
-                  <div className="py-2.5 grid grid-cols-12 items-center gap-1.5 xs:gap-2">
-                    
-                    {/* Team 1 */}
-                    <div className="col-span-4 sm:col-span-5 flex flex-col sm:flex-row items-center gap-1.5 sm:gap-2.5 min-w-0 text-center sm:text-left">
-                      <div className="w-10 h-10 xs:w-11 xs:h-11 sm:w-12 sm:h-12 rounded-none overflow-hidden border border-black/10 dark:border-white/10 shadow-sm bg-[var(--kreeda-surface-elevated)] flex-shrink-0">
-                        {team1?.crestImage ? (
-                          <img src={team1.crestImage} alt={team1.name} className="w-full h-full object-cover" />
-                        ) : (
-                          <div className="w-full h-full flex items-center justify-center font-bebas text-base font-bold text-[var(--kreeda-text-primary)]">
-                            {team1?.shortCode}
-                          </div>
-                        )}
-                      </div>
-                      <div className="min-w-0 w-full sm:w-auto">
-                        <div className="font-bold text-[11px] xs:text-xs sm:text-sm text-[var(--kreeda-text-primary)] leading-tight line-clamp-2 sm:line-clamp-1">
-                          {team1?.name}
-                        </div>
-                        <div className="text-[10px] xs:text-[11px] text-[var(--kreeda-text-muted)] truncate hidden xs:block">
-                          {team1?.hub}
-                        </div>
-                      </div>
-                    </div>
-
-                    {/* Center Score / VS Indicator */}
-                    <div className="col-span-4 sm:col-span-2 text-center flex flex-col items-center justify-center px-1">
-                      {isLive && match.team1Score && match.team2Score ? (
-                        <div className="space-y-0.5">
-                          <div className="font-bebas text-sm xs:text-base sm:text-xl tracking-wider text-[#FF5500] leading-none whitespace-nowrap">
-                            {match.team1Score.split(' ')[0]} <span className="text-[var(--kreeda-text-muted)] text-[10px] xs:text-xs font-sans font-normal">vs</span> {match.team2Score.split(' ')[0]}
-                          </div>
-                          <div className="text-[10px] text-[var(--kreeda-text-muted)] font-mono">
-                            {match.team1Score.split(' ')[1] || ''} • {match.team2Score.split(' ')[1] || ''}
-                          </div>
-                        </div>
-                      ) : (
-                        <span className="w-6 h-6 xs:w-7 xs:h-7 rounded-none bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 flex items-center justify-center text-[10px] font-black text-[#FF5500] shadow-sm">
-                          VS
-                        </span>
-                      )}
-                    </div>
-
-                    {/* Team 2 */}
-                    <div className="col-span-4 sm:col-span-5 flex flex-col sm:flex-row-reverse items-center gap-1.5 sm:gap-2.5 min-w-0 text-center sm:text-right">
-                      <div className="w-10 h-10 xs:w-11 xs:h-11 sm:w-12 sm:h-12 rounded-none overflow-hidden border border-black/10 dark:border-white/10 shadow-sm bg-[var(--kreeda-surface-elevated)] flex-shrink-0">
-                        {team2?.crestImage ? (
-                          <img src={team2.crestImage} alt={team2.name} className="w-full h-full object-cover" />
-                        ) : (
-                          <div className="w-full h-full flex items-center justify-center font-bebas text-base font-bold text-[var(--kreeda-text-primary)]">
-                            {team2?.shortCode}
-                          </div>
-                        )}
-                      </div>
-                      <div className="min-w-0 w-full sm:w-auto">
-                        <div className="font-bold text-[11px] xs:text-xs sm:text-sm text-[var(--kreeda-text-primary)] leading-tight line-clamp-2 sm:line-clamp-1">
-                          {team2?.name}
-                        </div>
-                        <div className="text-[10px] xs:text-[11px] text-[var(--kreeda-text-muted)] truncate hidden xs:block">
-                          {team2?.hub}
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Match Situation / Result */}
-                  {match.result && (
-                    <div className="text-xs font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 py-1.5 px-3 rounded-none border border-emerald-500/20 text-center">
-                      {match.result}
-                    </div>
-                  )}
-
-                  {/* Venue Details */}
-                  <div className="text-xs text-[var(--kreeda-text-muted)] text-center truncate">
-                    {match.venue}, {match.city}
-                  </div>
-                </div>
-
-                {/* Action Button & Subtle Footnote (Single Clean CTA) */}
-                <div className="mt-4 pt-3 border-t border-black/10 dark:border-white/10 space-y-2">
-                  {match.ticketsAvailable ? (
-                    <button
-                      onClick={() => navigateToBookingForMatch(match.id)}
-                      className="w-full py-2.5 px-4 rounded-none bg-gradient-to-r from-[#FF5500] to-[#FF661A] hover:brightness-110 text-white font-black text-xs sm:text-sm uppercase tracking-wider shadow-orange-glow transition btn-tactile text-center"
-                    >
-                      Book Match Tickets
-                    </button>
-                  ) : (
-                    <button
-                      onClick={() => openKreedaBoundaryModal({
-                        title: 'Live Telemetry via Kreeda App',
-                        message: `Match #${match.matchNo} is live! Official ball-by-ball scoring and wagon wheels are served via Kreeda App.`
-                      })}
-                      className="w-full py-2.5 px-4 rounded-none bg-gradient-to-r from-rose-600 to-rose-500 hover:brightness-110 text-white font-black text-xs sm:text-sm uppercase tracking-wider shadow-md transition btn-tactile text-center"
-                    >
-                      Launch Live Match Center ↗
-                    </button>
-                  )}
-
-                  <div className="flex items-center justify-between text-[11px] text-[var(--kreeda-text-muted)] px-1">
-                    <span>DPR Match #{match.matchNo}</span>
-                    <button
-                      onClick={() => openKreedaBoundaryModal({
-                        title: 'Kreeda App Scoring',
-                        message: `Official match scorecards and points are registered exclusively in Kreeda App.`
-                      })}
-                      className="text-[#FF5500] hover:underline font-semibold"
-                    >
-                      Scorecard on Kreeda ↗
-                    </button>
-                  </div>
-                </div>
-
+        {featured ? (
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            {/* Featured match */}
+            <article className={`panel ${rest.length ? 'lg:col-span-8' : 'lg:col-span-12'} relative overflow-hidden p-6 sm:p-9 ${featured.status === 'live' ? '!border-danger/70 pulse-ring' : ''}`}>
+              <span aria-hidden="true" className="absolute -left-4 -bottom-10 font-bebas text-[14rem] leading-none text-transparent [-webkit-text-stroke:1.5px_rgba(255,255,255,0.06)]">VS</span>
+              <div className="relative flex items-center justify-between gap-3 text-xs sm:text-sm">
+                <span className="font-semibold text-[var(--kreeda-text-secondary)]">{featured.stage} · Match {featured.matchNo}</span>
+                {featured.status === 'live' ? (
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-danger/15 border border-danger/50 text-danger font-bold"><Radio className="w-3.5 h-3.5" /> Live now</span>
+                ) : (
+                  <span className="inline-flex items-center gap-1.5 font-semibold text-white"><CalendarDays className="w-4 h-4 text-accent-ink" />{featured.date} · {featured.time}</span>
+                )}
               </div>
-            );
-          })}
-        </div>
 
+              <div className="relative mt-8 grid grid-cols-[1fr_auto_1fr] items-center gap-3 sm:gap-8">
+                {[team(featured.team1Id), team(featured.team2Id)].map((t, i) => (
+                  <React.Fragment key={i}>
+                    {i === 1 && (
+                      <div className="text-center">
+                        {featured.status === 'live' && featured.team1Score && featured.team2Score ? (
+                          <div className="font-bebas text-3xl sm:text-5xl text-accent-ink leading-none">{featured.team1Score.split(' ')[0]}<span className="text-white/40 mx-2 text-xl">–</span>{featured.team2Score.split(' ')[0]}</div>
+                        ) : (
+                          <div className="font-bebas text-4xl sm:text-6xl text-accent-ink leading-none">VS</div>
+                        )}
+                      </div>
+                    )}
+                    <div className={`flex flex-col items-center gap-3 text-center ${i === 1 ? '' : ''}`}>
+                      <Crest team={t} />
+                      <div>
+                        <div className="font-bebas text-xl sm:text-3xl leading-none tracking-wide text-white">{t?.name ?? 'To be announced'}</div>
+                        <div className="mt-1 text-xs text-[var(--kreeda-text-muted)]">{t?.hub}</div>
+                      </div>
+                    </div>
+                  </React.Fragment>
+                ))}
+              </div>
+
+              <div className="relative mt-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-t border-white/10 pt-5">
+                <span className="inline-flex items-center gap-2 text-sm text-[var(--kreeda-text-secondary)]"><MapPin className="w-4 h-4 text-accent-ink" />{featured.venue}, {featured.city}</span>
+                <div className="flex flex-wrap gap-3">
+                  <button onClick={() => act(featured)} className="inline-flex items-center gap-2 px-5 py-3 bg-accent hover:bg-accent-hover text-white font-bold text-sm btn-tactile">
+                    {featured.ticketsAvailable ? <><Ticket className="w-4 h-4" /> Book tickets</> : <><Radio className="w-4 h-4" /> Follow live on Kreeda</>}
+                  </button>
+                  <button
+                    onClick={() => openKreedaBoundaryModal({ title: 'Scorecard on Kreeda', message: 'Official scorecards and points are recorded in the Kreeda app.' })}
+                    className="px-5 py-3 border border-white/25 text-white hover:border-accent font-semibold text-sm btn-tactile"
+                  >
+                    Scorecard
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            {/* Upcoming list */}
+            {rest.length > 0 && (
+              <div className="lg:col-span-4 flex flex-col gap-3">
+                {rest.map((m) => {
+                  const a = team(m.team1Id), b = team(m.team2Id);
+                  return (
+                    <button key={m.id} onClick={() => act(m)} className="panel group text-left p-4 flex items-center gap-4">
+                      <div className="flex -space-x-2">
+                        <Crest team={a} size="w-11 h-11" />
+                        <Crest team={b} size="w-11 h-11" />
+                      </div>
+                      <div className="min-w-0 flex-1">
+                        <div className="font-bold text-sm text-white truncate">{a?.shortCode ?? a?.name} vs {b?.shortCode ?? b?.name}</div>
+                        <div className="text-xs text-[var(--kreeda-text-muted)] truncate">{m.date} · {m.city}</div>
+                      </div>
+                      <ChevronRight className="w-4 h-4 text-accent-ink group-hover:translate-x-1 transition-transform" />
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+        ) : (
+          <div className="panel p-10 text-center text-[var(--kreeda-text-secondary)]">The fixture list will appear here once the schedule is published.</div>
+        )}
       </div>
     </section>
   );
