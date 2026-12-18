@@ -30,6 +30,9 @@ import { MediaCentreView } from './components/media/MediaCentreView';
 import { SponsorsView } from './components/sponsors/SponsorsView';
 import { HelpdeskView } from './components/help/HelpdeskView';
 import { AdminDashboard } from './components/admin/AdminDashboard';
+import { LeagueView } from './components/league/LeagueView';
+import { PlayersView } from './components/players/PlayersView';
+import { FranchiseView } from './components/franchise/FranchiseView';
 import { LegalView } from './components/legal/LegalView';
 
 const HomePage: React.FC = () => (
@@ -52,6 +55,9 @@ const MainContent: React.FC = () => {
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/about" element={<AboutLeagueView />} />
+        <Route path="/league" element={<LeagueView />} />
+        <Route path="/players" element={<PlayersView />} />
+        <Route path="/franchise" element={<FranchiseView />} />
         <Route path="/teams" element={<TeamsView />} />
         <Route path="/franchises" element={<Navigate to="/teams" replace />} />
         <Route path="/districts" element={<ZonesView />} />
