@@ -54,7 +54,7 @@ export const PrizePoolSection: React.FC = () => (
       <div className="lg:col-span-5 relative flex justify-center">
         <div aria-hidden="true" className="absolute inset-0 m-auto h-72 w-72 sm:h-96 sm:w-96 rounded-full bg-accent/30 blur-[90px]" />
         <img
-          src="/assets/trophy.png?v=4"
+          src="/assets/trophy_icl.webp"
           alt="ICL T10 winged gold trophy"
           className="relative w-56 sm:w-72 lg:w-[22rem] object-contain drop-shadow-[0_30px_60px_rgba(0,0,0,0.6)]"
         />
