@@ -1,33 +1,24 @@
 import React, { useState } from 'react';
-import { NEWS_DATA } from '../../data/mediaData';
+import { PageHero } from '../ui/Section';
+import { useNews } from '../../hooks/useLeagueData';
 import { NewsItem } from '../../types';
 import { Newspaper, Clock, Share2, X, ChevronRight } from "lucide-react";
 
 export const MediaCentreView: React.FC = () => {
+  const { items: news } = useNews();
   const [selectedCategory, setSelectedCategory] = useState<string>('ALL');
   const [activeArticle, setActiveArticle] = useState<NewsItem | null>(null);
 
-  const filteredNews = NEWS_DATA.filter((item) => {
+  const filteredNews = news.filter((item) => {
     if (selectedCategory === 'ALL') return true;
     return item.category === selectedCategory;
   });
 
   return (
-    <div className="w-full py-10 sm:py-14 px-4 sm:px-8 lg:px-12 xl:px-16 space-y-8">
+    <div className="w-full pt-0 pb-10 sm:pb-14 px-4 sm:px-8 lg:px-12 xl:px-16 space-y-8">
       
       {/* Header */}
-      <div>
-        <div className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold uppercase tracking-widest text-[#FF5500] mb-1">
-          <Newspaper className="w-4 h-4 text-[#F59E0B]" />
-          <span>Official Communications Hub</span>
-        </div>
-        <h1 className="text-2xl sm:text-3xl md:text-4xl font-bebas text-[var(--kreeda-text-primary)] tracking-wide">
-          MEDIA CENTRE &amp; PRESS RELEASES
-        </h1>
-        <p className="text-sm sm:text-base text-[var(--kreeda-text-secondary)] mt-1 max-w-2xl leading-relaxed">
-          Tournament announcements, team launches, open trials bulletins, and high-definition cricket stories from the heart of Telugu sports.
-        </p>
-      </div>
+      <PageHero title="MEDIA CENTRE &amp; PRESS RELEASES" description="Tournament announcements, team launches, open trials bulletins, and high-definition cricket stories from the heart of Telugu sports." watermark="MEDIA" image="/assets/media_uppal_grand_finale.jpg" />
 
       {/* Filter Tabs */}
       <div className="flex flex-wrap items-center gap-2">
@@ -37,7 +28,7 @@ export const MediaCentreView: React.FC = () => {
             onClick={() => setSelectedCategory(cat)}
             className={`px-4 py-2 rounded-none text-xs sm:text-sm font-bold whitespace-nowrap transition btn-tactile ${
               selectedCategory === cat
-                ? 'bg-gradient-to-r from-[#FF5500] to-[#FF661A] text-white font-black shadow-orange-glow'
+                ? 'bg-accent text-white font-black'
                 : 'text-[var(--kreeda-text-secondary)] hover:text-[var(--kreeda-text-primary)] bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10'
             }`}
           >
@@ -67,7 +58,7 @@ export const MediaCentreView: React.FC = () => {
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent pointer-events-none" />
               <div className="absolute top-4 left-4">
-                <span className="px-3 py-1 rounded-none bg-white/95 dark:bg-black/85 backdrop-blur-md border border-[#FF5500]/40 text-xs font-bebas tracking-widest uppercase text-[#FF5500] dark:text-[#FFCD80] font-black shadow-md">
+                <span className="px-3 py-1 rounded-none bg-white/95 dark:bg-black/85 backdrop-blur-md border border-accent/40 text-xs font-bebas tracking-widest uppercase text-accent-ink dark:text-accent-ink font-black shadow-md">
                   {article.category}
                 </span>
               </div>
@@ -76,7 +67,7 @@ export const MediaCentreView: React.FC = () => {
             <div className="p-6 space-y-3 flex-1 flex flex-col justify-between">
               <div>
                 <div className="flex items-center gap-3 text-xs text-[var(--kreeda-text-muted)] mb-2">
-                  <span className="flex items-center gap-1.5 font-semibold text-[#FF5500]">
+                  <span className="flex items-center gap-1.5 font-semibold text-accent-ink">
                     <Clock className="w-3.5 h-3.5" />
                     <span>{article.readTime}</span>
                   </span>
@@ -84,7 +75,7 @@ export const MediaCentreView: React.FC = () => {
                   <span>{article.date}</span>
                 </div>
 
-                <h3 className="text-lg sm:text-xl font-bold text-[var(--kreeda-text-primary)] group-hover:text-[#FF5500] transition leading-snug">
+                <h3 className="text-lg sm:text-xl font-bold text-[var(--kreeda-text-primary)] group-hover:text-accent-ink transition leading-snug">
                   {article.title}
                 </h3>
 
@@ -93,7 +84,7 @@ export const MediaCentreView: React.FC = () => {
                 </p>
               </div>
 
-              <div className="pt-4 border-t border-black/10 dark:border-white/10 flex items-center justify-between text-xs sm:text-sm font-bold text-[#FF5500]">
+              <div className="pt-4 border-t border-black/10 dark:border-white/10 flex items-center justify-between text-xs sm:text-sm font-bold text-accent-ink">
                 <span className="font-bebas text-base uppercase tracking-wider">Read Full Bulletin</span>
                 <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
               </div>
@@ -105,20 +96,20 @@ export const MediaCentreView: React.FC = () => {
       {/* Article Detail Reader Modal */}
       {activeArticle && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/85 backdrop-blur-md animate-in fade-in duration-200">
-          <div className="bg-[var(--kreeda-surface)] border-2 border-black/10 dark:border-white/15 rounded-none max-w-3xl w-full p-6 sm:p-8 shadow-2xl relative max-h-[92vh] overflow-y-auto space-y-5">
+          <div className="arena grid-fx modal-shell max-w-3xl w-full p-6 sm:p-8 relative max-h-[92vh] overflow-y-auto space-y-5">
             
             <button
               onClick={() => setActiveArticle(null)}
               className="absolute top-5 right-5 p-2 rounded-none text-[var(--kreeda-text-muted)] hover:text-[var(--kreeda-text-primary)] hover:bg-black/5 dark:hover:bg-white/10 transition z-10 btn-tactile"
             >
-              <X className="w-6 h-6 text-[#FF5500]" />
+              <X className="w-6 h-6 text-accent-ink" />
             </button>
 
             <div className="space-y-2">
-              <span className="px-3 py-1 rounded-none bg-[#FF5500]/15 text-[#FF5500] text-xs font-black uppercase font-bebas tracking-wider">
+              <span className="px-3 py-1 rounded-none bg-accent/15 text-accent-ink text-xs font-black uppercase font-bebas tracking-wider">
                 {activeArticle.category}
               </span>
-              <h2 className="text-xl sm:text-2xl font-bebas text-[var(--kreeda-text-primary)] tracking-wide leading-tight pr-8">
+              <h2 className="font-bebas text-3xl sm:text-4xl lg:text-5xl leading-[1.05] tracking-wide text-[var(--kreeda-text-primary)]">
                 {activeArticle.title}
               </h2>
               <div className="flex items-center gap-3 text-xs sm:text-sm text-[var(--kreeda-text-secondary)] font-medium">
@@ -152,13 +143,13 @@ export const MediaCentreView: React.FC = () => {
                 }}
                 className="py-2.5 px-4 rounded-none bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 text-[var(--kreeda-text-primary)] text-sm font-semibold flex items-center gap-2 border border-black/10 dark:border-white/10 transition btn-tactile"
               >
-                <Share2 className="w-4 h-4 text-[#F4B738]" />
+                <Share2 className="w-4 h-4 text-accent-ink" />
                 <span>Share Article</span>
               </button>
 
               <button
                 onClick={() => setActiveArticle(null)}
-                className="py-2.5 px-6 rounded-none bg-gradient-to-r from-[#FF5500] to-[#FF661A] text-white font-bebas text-base uppercase tracking-wider font-black transition btn-tactile shadow-orange-glow"
+                className="py-2.5 px-6 rounded-none bg-accent text-white font-bebas text-base uppercase tracking-wider font-black transition btn-tactile"
               >
                 Done Reading
               </button>
