@@ -87,11 +87,11 @@ export const FranchiseGrid: React.FC = () => {
                     <p className="mt-1 text-xs text-[var(--kreeda-text-secondary)] line-clamp-1">{team.tagline}</p>
                   </div>
                   <dl className="grid grid-cols-2 gap-px bg-white/10 border border-white/10 text-xs">
-                    <div className="cell p-2.5">
+                    <div className="cell p-2.5 min-w-0 overflow-hidden">
                       <dt className="text-[var(--kreeda-text-muted)]">Home hub</dt>
-                      <dd className="mt-0.5 font-semibold text-white flex items-start gap-1 leading-tight"><MapPin className="w-3 h-3 text-accent-ink flex-shrink-0" />{team.hub}</dd>
+                      <dd className="mt-0.5 font-semibold text-white flex items-start gap-1 leading-tight min-w-0 break-words"><MapPin className="w-3 h-3 text-accent-ink flex-shrink-0" />{team.hub}</dd>
                     </div>
-                    <div className="cell p-2.5">
+                    <div className="cell p-2.5 min-w-0 overflow-hidden">
                       <dt className="text-[var(--kreeda-text-muted)]">Districts</dt>
                       <dd className="mt-0.5 font-bebas text-xl leading-none text-accent-ink">{team.catchmentDistricts.length}</dd>
                     </div>
