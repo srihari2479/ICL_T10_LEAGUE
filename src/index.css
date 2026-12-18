@@ -693,3 +693,6 @@ html.light footer a.bg-accent, html.light footer a.bg-accent:hover { color: #070
 
 /* any .panel on a light page is a white card with a visible edge, wherever it sits */
 html.light .panel { background-color: #FFFFFF; border-left-color: rgba(13,43,96,0.14); border-right-color: rgba(13,43,96,0.14); border-bottom-color: rgba(13,43,96,0.14); box-shadow: 0 14px 34px -24px rgba(13,43,96,0.35); }
+
+/* dialogs in light theme: solid pale card, soft navy shadow */
+html.light .arena.adaptive.modal-shell { background: #F7F9FD; border: 1px solid rgba(13,43,96,0.18); border-top: 3px solid rgb(var(--accent-rgb)); box-shadow: 0 40px 90px -30px rgba(13,43,96,0.45); }

@@ -322,7 +322,7 @@ export const SponsorsView: React.FC = () => {
       {/* Sponsorship Inquiry Modal */}
       {inquiryModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/85 backdrop-blur-md animate-in fade-in duration-200">
-          <div className="arena grid-fx modal-shell max-w-xl w-full p-6 sm:p-8 relative space-y-5">
+          <div className="arena adaptive grid-fx modal-shell max-w-xl w-full p-6 sm:p-8 relative space-y-5">
             
             <button
               onClick={() => setInquiryModalOpen(false)}

@@ -21,7 +21,7 @@ export const GateScannerModal: React.FC<{ isOpen: boolean; onClose: () => void }
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/80 backdrop-blur-md animate-in fade-in duration-200">
-      <div className="arena grid-fx modal-shell max-w-lg w-full p-5 sm:p-6 relative space-y-4">
+      <div className="arena adaptive grid-fx modal-shell max-w-lg w-full p-5 sm:p-6 relative space-y-4">
         
         <button
           onClick={onClose}

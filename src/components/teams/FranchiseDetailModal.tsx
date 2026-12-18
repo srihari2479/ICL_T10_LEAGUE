@@ -19,7 +19,7 @@ export const FranchiseDetailModal: React.FC = () => {
 
   return (
     <div className="fixed inset-0 z-50 flex items-start sm:items-center justify-center p-2.5 xs:p-3 sm:p-6 bg-black/80 backdrop-blur-md animate-in fade-in duration-200 overflow-y-auto">
-      <div className="arena grid-fx modal-shell max-w-3xl w-full p-4 xs:p-5 sm:p-8 relative my-auto max-h-[92vh] overflow-y-auto">
+      <div className="arena adaptive grid-fx modal-shell max-w-3xl w-full p-4 xs:p-5 sm:p-8 relative my-auto max-h-[92vh] overflow-y-auto">
         
         {/* Close Button */}
         <button

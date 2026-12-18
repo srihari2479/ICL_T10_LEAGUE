@@ -9,7 +9,7 @@ export const KreedaModal: React.FC = () => {
 
   return (
     <div className="fixed inset-0 z-50 flex items-start sm:items-center justify-center p-2.5 xs:p-3 sm:p-6 bg-black/80 backdrop-blur-md animate-in fade-in duration-200 overflow-y-auto">
-      <div className="arena grid-fx modal-shell max-w-xl w-full p-4 xs:p-5 sm:p-8 relative my-auto max-h-[92vh] overflow-y-auto space-y-4 sm:space-y-5">
+      <div className="arena adaptive grid-fx modal-shell max-w-xl w-full p-4 xs:p-5 sm:p-8 relative my-auto max-h-[92vh] overflow-y-auto space-y-4 sm:space-y-5">
         
         {/* Glow orb */}
         <div className="absolute -top-24 -right-24 w-56 h-56 bg-accent/15 rounded-none blur-3xl pointer-events-none" />
