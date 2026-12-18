@@ -26,7 +26,7 @@ export const ZoneCatchmentMatrix: React.FC = () => {
           return (
             <div
               key={zone.zoneId}
-              className="glass-card p-3.5 xs:p-5 sm:p-6 flex flex-col justify-between space-y-3.5 xs:space-y-4 border-2 border-black/10 dark:border-white/10 hover:border-[#FF5500]/40 transition-all duration-200 shadow-sm dark:shadow-tactile"
+              className="glass-card p-3.5 xs:p-5 sm:p-6 flex flex-col justify-between space-y-3.5 xs:space-y-4 border-2 border-black/10 dark:border-white/10 hover:border-accent/40 transition-all duration-200 shadow-sm dark:shadow-tactile"
             >
               <div className="space-y-3">
                 <div className="flex items-start justify-between gap-3">
@@ -41,7 +41,7 @@ export const ZoneCatchmentMatrix: React.FC = () => {
                       )}
                     </div>
                     <div>
-                      <span className="text-xs font-bold uppercase tracking-wider text-[#FF5500]">
+                      <span className="text-xs font-bold uppercase tracking-wider text-accent-ink">
                         {zone.zoneName}
                       </span>
                       <h3 className="font-bebas text-2xl sm:text-3xl text-[var(--kreeda-text-primary)] mt-0.5">
@@ -52,8 +52,8 @@ export const ZoneCatchmentMatrix: React.FC = () => {
 
                   <div className="text-right">
                     <span className="text-[11px] text-[var(--kreeda-text-muted)] block font-medium">Hub City</span>
-                    <span className="text-xs sm:text-sm font-bold text-[#FF5500] flex items-center justify-end gap-1">
-                      <MapPin className="w-3.5 h-3.5 text-[#FF5500]" />
+                    <span className="text-xs sm:text-sm font-bold text-accent-ink flex items-center justify-end gap-1">
+                      <MapPin className="w-3.5 h-3.5 text-accent-ink" />
                       {zone.hub}
                     </span>
                   </div>
@@ -80,7 +80,7 @@ export const ZoneCatchmentMatrix: React.FC = () => {
               <div className="pt-3 border-t border-black/10 dark:border-white/10 flex items-center justify-between">
                 <button
                   onClick={() => franchise && setSelectedFranchise(franchise)}
-                  className="font-bebas text-base tracking-wider uppercase font-bold text-[#FF5500] hover:text-[#FF661A] flex items-center gap-1.5 transition btn-tactile"
+                  className="font-bebas text-base tracking-wider uppercase font-bold text-accent-ink hover:text-accent-ink flex items-center gap-1.5 transition btn-tactile"
                 >
                   <span>View Franchise Roster</span>
                   <ChevronRight className="w-4 h-4" />
@@ -96,10 +96,10 @@ export const ZoneCatchmentMatrix: React.FC = () => {
   return (
     <div className="space-y-10">
       {/* Andhra Pradesh Matrix */}
-      {renderZoneSection('Andhra Pradesh Regional Matrix (DPR Table 19)', apZones, 'bg-[#FF5500]/15 text-[#FF5500] border border-[#FF5500]/30 font-black')}
+      {renderZoneSection('Andhra Pradesh Regional Matrix (DPR Table 19)', apZones, 'bg-accent/15 text-accent-ink border border-accent/30 font-black')}
 
       {/* Telangana Matrix */}
-      {renderZoneSection('Telangana Regional Grid (DPR Table 20)', tgZones, 'bg-[#F59E0B]/15 text-[#F59E0B] border border-[#F59E0B]/30 font-black')}
+      {renderZoneSection('Telangana Regional Grid (DPR Table 20)', tgZones, 'bg-accent/15 text-accent-ink border border-accent/30 font-black')}
     </div>
   );
 };
