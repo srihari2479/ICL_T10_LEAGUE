@@ -1,15 +1,17 @@
 import React, { useState } from 'react';
+import { PageHero } from '../ui/Section';
 import { useApp } from '../../context/AppContext';
-import { FIXTURES_DATA } from '../../data/fixturesData';
-import { FRANCHISES_DATA } from '../../data/franchisesData';
+import { useFranchises, useFixtures } from '../../hooks/useLeagueData';
 import { Calendar, Filter, ExternalLink } from 'lucide-react';
 
 export const FixturesView: React.FC = () => {
   const { navigateToBookingForMatch, openKreedaBoundaryModal } = useApp();
+  const { franchises } = useFranchises();
+  const { fixtures } = useFixtures();
   const [selectedStage, setSelectedStage] = useState<string>('ALL');
   const [selectedFranchiseId, setSelectedFranchiseId] = useState<string>('ALL');
 
-  const filteredMatches = FIXTURES_DATA.filter((match) => {
+  const filteredMatches = fixtures.filter((match) => {
     const matchesStage = selectedStage === 'ALL' || match.stage === selectedStage;
     const matchesTeam = selectedFranchiseId === 'ALL' || 
                         match.team1Id === selectedFranchiseId || 
@@ -18,22 +20,12 @@ export const FixturesView: React.FC = () => {
   });
 
   return (
-    <div className="w-full py-6 sm:py-14 px-2.5 xs:px-4 sm:px-8 lg:px-12 xl:px-16 space-y-6 sm:space-y-8 pb-8 sm:pb-12">
+    <div className="w-full pt-0 pb-10 sm:pb-14 px-2.5 xs:px-4 sm:px-8 lg:px-12 xl:px-16 space-y-6 sm:space-y-8 pb-8 sm:pb-12">
       
+      <PageHero title="MATCH FIXTURES &amp; LIVE SCHEDULES" description="Follow the high-octane 10-over action across Andhra Pradesh &amp; Telangana. Book box office passes or launch live telemetry in Kreeda App." watermark="FIXTURES" image="/assets/cricket_stadium_broadcast.jpg" />
+
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-5">
-        <div>
-          <div className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold uppercase tracking-widest text-[#FF5500] mb-1">
-            <Calendar className="w-4 h-4 text-[#F59E0B]" />
-            <span>Official Tournament Calendar</span>
-          </div>
-          <h1 className="text-2xl sm:text-3xl md:text-4xl font-bebas text-[var(--kreeda-text-primary)] tracking-wide">
-            MATCH FIXTURES &amp; LIVE SCHEDULES
-          </h1>
-          <p className="text-sm sm:text-base text-[var(--kreeda-text-secondary)] mt-1 max-w-2xl leading-relaxed">
-            Follow the high-octane 10-over action across Andhra Pradesh &amp; Telangana. Book box office passes or launch live telemetry in Kreeda App.
-          </p>
-        </div>
 
         {/* Live Kreeda Quick Trigger */}
         <button
@@ -44,7 +36,7 @@ export const FixturesView: React.FC = () => {
           className="self-start md:self-auto py-2.5 sm:py-3 px-5 rounded-none bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 text-[var(--kreeda-text-primary)] border border-black/10 dark:border-white/15 text-xs sm:text-sm font-bold flex items-center gap-2 transition btn-tactile"
         >
           <span>Launch Kreeda Scorecenter</span>
-          <ExternalLink className="w-3.5 h-3.5 text-[#FF5500]" />
+          <ExternalLink className="w-3.5 h-3.5 text-accent-ink" />
         </button>
       </div>
 
@@ -59,7 +51,7 @@ export const FixturesView: React.FC = () => {
               onClick={() => setSelectedStage(stage)}
               className={`px-3 sm:px-4 py-2 rounded-none text-xs sm:text-sm font-bold whitespace-nowrap transition btn-tactile ${
                 selectedStage === stage
-                  ? 'bg-gradient-to-r from-[#FF5500] to-[#FF661A] text-white font-black shadow-orange-glow'
+                  ? 'bg-accent text-white font-black'
                   : 'text-[var(--kreeda-text-secondary)] hover:text-[var(--kreeda-text-primary)] hover:bg-black/5 dark:hover:bg-white/5'
               }`}
             >
@@ -74,10 +66,10 @@ export const FixturesView: React.FC = () => {
           <select
             value={selectedFranchiseId}
             onChange={(e) => setSelectedFranchiseId(e.target.value)}
-            className="px-3 py-1.5 rounded-none bg-[var(--kreeda-surface-elevated)] border border-black/10 dark:border-white/10 text-[var(--kreeda-text-primary)] text-xs sm:text-sm focus:outline-none focus:border-[#FF5500]"
+            className="px-3 py-1.5 rounded-none bg-[var(--kreeda-surface-elevated)] border border-black/10 dark:border-white/10 text-[var(--kreeda-text-primary)] text-xs sm:text-sm focus:outline-none focus:border-accent"
           >
             <option value="ALL">All 8 Franchises</option>
-            {FRANCHISES_DATA.map((f) => (
+            {franchises.map((f) => (
               <option key={f.id} value={f.id}>
                 {f.name}
               </option>
@@ -89,8 +81,8 @@ export const FixturesView: React.FC = () => {
       {/* Match Cards List (Symmetric, High-UX, Level Proportions) */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 sm:gap-6">
         {filteredMatches.map((match) => {
-          const team1 = FRANCHISES_DATA.find((f) => f.id === match.team1Id);
-          const team2 = FRANCHISES_DATA.find((f) => f.id === match.team2Id);
+          const team1 = franchises.find((f) => f.id === match.team1Id);
+          const team2 = franchises.find((f) => f.id === match.team2Id);
           const isLive = match.status === 'live';
 
           return (
@@ -98,8 +90,8 @@ export const FixturesView: React.FC = () => {
               key={match.id}
               className={`glass-card p-3.5 xs:p-4 sm:p-6 flex flex-col justify-between border-2 transition-all duration-300 shadow-sm dark:shadow-tactile ${
                 isLive 
-                  ? 'border-rose-500/50 bg-rose-500/5 dark:bg-rose-950/20 shadow-md' 
-                  : 'border-black/10 dark:border-white/10 hover:border-[#FF5500]/40'
+                  ? 'border-danger/50 bg-danger/5 dark:bg-danger/20 shadow-md' 
+                  : 'border-black/10 dark:border-white/10 hover:border-accent/40'
               }`}
             >
               <div className="space-y-3 sm:space-y-4">
@@ -111,8 +103,8 @@ export const FixturesView: React.FC = () => {
                   </span>
 
                   {isLive ? (
-                    <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-none bg-rose-500/15 border border-rose-500/30 text-rose-600 dark:text-rose-400 font-extrabold text-[10px] xs:text-[11px] tracking-wider uppercase animate-pulse">
-                      <span className="w-1.5 h-1.5 rounded-none bg-rose-500 animate-ping" />
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-none bg-danger/15 border border-danger/30 text-danger dark:text-danger font-extrabold text-[10px] xs:text-[11px] tracking-wider uppercase animate-pulse">
+                      <span className="w-1.5 h-1.5 rounded-none bg-danger animate-ping" />
                       LIVE
                     </span>
                   ) : (
@@ -150,7 +142,7 @@ export const FixturesView: React.FC = () => {
                   <div className="col-span-4 sm:col-span-2 text-center flex flex-col items-center justify-center px-1">
                     {isLive && match.team1Score && match.team2Score ? (
                       <div className="space-y-0.5">
-                        <div className="font-bebas text-sm xs:text-base sm:text-xl tracking-wider text-[#FF5500] leading-none whitespace-nowrap">
+                        <div className="font-bebas text-sm xs:text-base sm:text-xl tracking-wider text-accent-ink leading-none whitespace-nowrap">
                           {match.team1Score.split(' ')[0]} <span className="text-[var(--kreeda-text-muted)] text-[10px] xs:text-xs font-sans font-normal">vs</span> {match.team2Score.split(' ')[0]}
                         </div>
                         <div className="text-[10px] text-[var(--kreeda-text-muted)] font-mono">
@@ -158,7 +150,7 @@ export const FixturesView: React.FC = () => {
                         </div>
                       </div>
                     ) : (
-                      <span className="w-6 h-6 xs:w-7 xs:h-7 rounded-none bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 flex items-center justify-center text-[10px] font-black text-[#FF5500] shadow-sm">
+                      <span className="w-6 h-6 xs:w-7 xs:h-7 rounded-none bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 flex items-center justify-center text-[10px] font-black text-accent-ink shadow-sm">
                         VS
                       </span>
                     )}
@@ -188,7 +180,7 @@ export const FixturesView: React.FC = () => {
 
                 {/* Match Situation / Result */}
                 {match.result && (
-                  <div className="text-xs font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 py-1.5 px-3 rounded-none border border-emerald-500/20 text-center">
+                  <div className="text-xs font-bold text-success dark:text-success bg-success/10 py-1.5 px-3 rounded-none border border-success/20 text-center">
                     {match.result}
                   </div>
                 )}
@@ -204,7 +196,7 @@ export const FixturesView: React.FC = () => {
                 {match.ticketsAvailable ? (
                   <button
                     onClick={() => navigateToBookingForMatch(match.id)}
-                    className="w-full py-2.5 px-4 rounded-none bg-gradient-to-r from-[#FF5500] to-[#FF661A] hover:brightness-110 text-white font-black text-xs sm:text-sm uppercase tracking-wider shadow-orange-glow transition btn-tactile text-center"
+                    className="w-full py-2.5 px-4 rounded-none bg-accent hover:brightness-110 text-white font-black text-xs sm:text-sm uppercase tracking-wider transition btn-tactile text-center"
                   >
                     Book Match Tickets
                   </button>
@@ -214,7 +206,7 @@ export const FixturesView: React.FC = () => {
                       title: 'Live Telemetry via Kreeda App',
                       message: `Match #${match.matchNo} is live! Official ball-by-ball scoring and wagon wheels are served via Kreeda App.`
                     })}
-                    className="w-full py-2.5 px-4 rounded-none bg-gradient-to-r from-rose-600 to-rose-500 hover:brightness-110 text-white font-black text-xs sm:text-sm uppercase tracking-wider shadow-md transition btn-tactile text-center"
+                    className="w-full py-2.5 px-4 rounded-none bg-danger hover:brightness-110 text-white font-black text-xs sm:text-sm uppercase tracking-wider shadow-md transition btn-tactile text-center"
                   >
                     Launch Live Match Center ↗
                   </button>
@@ -227,7 +219,7 @@ export const FixturesView: React.FC = () => {
                       title: 'Kreeda App Scoring',
                       message: `Official match scorecards and points are registered exclusively in Kreeda App.`
                     })}
-                    className="text-[#FF5500] hover:underline font-semibold"
+                    className="text-accent-ink hover:underline font-semibold"
                   >
                     Scorecard on Kreeda ↗
                   </button>
