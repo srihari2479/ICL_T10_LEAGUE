@@ -19,14 +19,14 @@ export const FranchiseDetailModal: React.FC = () => {
 
   return (
     <div className="fixed inset-0 z-50 flex items-start sm:items-center justify-center p-2.5 xs:p-3 sm:p-6 bg-black/80 backdrop-blur-md animate-in fade-in duration-200 overflow-y-auto">
-      <div className="bg-[var(--kreeda-surface)] border-2 border-black/10 dark:border-white/15 rounded-none sm:rounded-none max-w-3xl w-full p-4 xs:p-5 sm:p-8 shadow-2xl relative my-auto max-h-[92vh] overflow-y-auto">
+      <div className="arena grid-fx modal-shell max-w-3xl w-full p-4 xs:p-5 sm:p-8 relative my-auto max-h-[92vh] overflow-y-auto">
         
         {/* Close Button */}
         <button
           onClick={() => setSelectedFranchise(null)}
           className="absolute top-5 right-5 p-2 rounded-none text-[var(--kreeda-text-muted)] hover:text-[var(--kreeda-text-primary)] hover:bg-black/5 dark:hover:bg-white/10 transition z-10 btn-tactile"
         >
-          <X className="w-6 h-6 text-[#FF5500]" />
+          <X className="w-6 h-6 text-accent-ink" />
         </button>
 
         {/* Modal Header */}
@@ -35,10 +35,7 @@ export const FranchiseDetailModal: React.FC = () => {
             {selectedFranchise.crestImage ? (
               <img src={selectedFranchise.crestImage} alt={selectedFranchise.name} className="w-full h-full object-cover" />
             ) : (
-              <div 
-                className="w-full h-full flex items-center justify-center font-bebas text-3xl font-bold text-[var(--kreeda-text-primary)]"
-                style={{ backgroundColor: `${selectedFranchise.primaryColor}30` }}
-              >
+              <div className="w-full h-full flex items-center justify-center font-bebas text-3xl font-bold text-[var(--kreeda-text-primary)] bg-accent/15">
                 {selectedFranchise.shortCode}
               </div>
             )}
@@ -49,14 +46,14 @@ export const FranchiseDetailModal: React.FC = () => {
               <span className="px-3 py-0.5 rounded-none text-xs font-bold uppercase tracking-wider bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 text-[var(--kreeda-text-primary)]">
                 {selectedFranchise.state}
               </span>
-              <span className="text-xs sm:text-sm text-[#FF5500] font-bold">
+              <span className="text-xs sm:text-sm text-accent-ink font-bold">
                 {selectedFranchise.zone}
               </span>
             </div>
-            <h2 className="text-xl sm:text-2xl font-bebas text-[var(--kreeda-text-primary)] tracking-wide">
+            <h2 className="font-bebas text-3xl sm:text-4xl lg:text-5xl leading-[1.05] tracking-wide text-[var(--kreeda-text-primary)]">
               {selectedFranchise.name}
             </h2>
-            <p className="text-xs sm:text-sm text-[#FF5500] italic font-semibold">
+            <p className="text-xs sm:text-sm text-accent-ink italic font-semibold">
               "{selectedFranchise.tagline}"
             </p>
           </div>
@@ -73,8 +70,8 @@ export const FranchiseDetailModal: React.FC = () => {
           {/* Key Facts Grid */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="p-4 rounded-none bg-black/[0.02] dark:bg-white/[0.03] border border-black/10 dark:border-white/10 space-y-2">
-              <div className="flex items-center gap-2 font-bold text-[#FF5500] text-xs uppercase tracking-wider">
-                <MapPin className="w-4 h-4 text-[#F59E0B]" />
+              <div className="flex items-center gap-2 font-bold text-accent-ink text-xs uppercase tracking-wider">
+                <MapPin className="w-4 h-4 text-accent-ink" />
                 <span>Regional Hub &amp; Home Venue</span>
               </div>
               <div className="text-[var(--kreeda-text-primary)] font-extrabold text-base">{selectedFranchise.hub}</div>
@@ -82,11 +79,11 @@ export const FranchiseDetailModal: React.FC = () => {
             </div>
 
             <div className="p-4 rounded-none bg-black/[0.02] dark:bg-white/[0.03] border border-black/10 dark:border-white/10 space-y-2">
-              <div className="flex items-center gap-2 font-bold text-[#F59E0B] text-xs uppercase tracking-wider">
-                <Building2 className="w-4 h-4 text-[#F59E0B]" />
+              <div className="flex items-center gap-2 font-bold text-accent-ink text-xs uppercase tracking-wider">
+                <Building2 className="w-4 h-4 text-accent-ink" />
                 <span>Leadership &amp; Mentorship</span>
               </div>
-              <div className="text-[var(--kreeda-text-primary)] font-bold">Mentor: <span className="text-[#FF5500]">{selectedFranchise.mentor}</span></div>
+              <div className="text-[var(--kreeda-text-primary)] font-bold">Mentor: <span className="text-accent-ink">{selectedFranchise.mentor}</span></div>
               <div className="text-xs text-[var(--kreeda-text-secondary)]">Head Coach: {selectedFranchise.headCoach}</div>
               <div className="text-[11px] text-[var(--kreeda-text-muted)]">{selectedFranchise.ownerGroup}</div>
             </div>
@@ -96,7 +93,7 @@ export const FranchiseDetailModal: React.FC = () => {
           <div className="space-y-3">
             <div className="font-bebas text-xl text-[var(--kreeda-text-primary)] tracking-wider flex items-center justify-between">
               <span>APPROVED DISTRICT CATCHMENTS</span>
-              <span className="text-[#FF5500] font-sans text-xs font-black">
+              <span className="text-accent-ink font-sans text-xs font-black">
                 {selectedFranchise.catchmentDistricts.length} Districts Mapped
               </span>
             </div>
@@ -119,7 +116,7 @@ export const FranchiseDetailModal: React.FC = () => {
           <div className="space-y-3">
             <div className="font-bebas text-lg xs:text-xl text-[var(--kreeda-text-primary)] tracking-wider flex items-center justify-between gap-2">
               <span>ACTIVE SQUAD ROSTER</span>
-              <span className="text-[#F59E0B] font-sans text-[11px] xs:text-xs font-bold whitespace-nowrap">16-18 Player Roster</span>
+              <span className="text-accent-ink font-sans text-[11px] xs:text-xs font-bold whitespace-nowrap">16-Player Squad</span>
             </div>
 
             <div className="space-y-2 max-h-64 overflow-y-auto pr-2">
@@ -129,19 +126,19 @@ export const FranchiseDetailModal: React.FC = () => {
                   className="p-3 xs:p-3.5 rounded-none bg-black/[0.02] dark:bg-white/[0.03] hover:bg-black/[0.05] dark:hover:bg-white/[0.06] border border-black/5 dark:border-white/5 flex flex-col xs:flex-row xs:items-center justify-between gap-2 sm:gap-3 transition"
                 >
                   <div className="flex items-start xs:items-center gap-2.5 sm:gap-3 min-w-0">
-                    <span className="w-8 h-8 rounded-none bg-[#FF5500]/15 border border-[#FF5500]/30 flex items-center justify-center font-bebas text-sm sm:text-base text-[#FF5500] flex-shrink-0">
+                    <span className="w-8 h-8 rounded-none bg-accent/15 border border-accent/30 flex items-center justify-center font-bebas text-sm sm:text-base text-accent-ink flex-shrink-0">
                       #{player.jerseyNumber}
                     </span>
                     <div className="min-w-0 flex-1">
                       <div className="font-bold text-[var(--kreeda-text-primary)] text-sm flex flex-wrap items-center gap-1.5 sm:gap-2">
                         <span className="leading-snug">{player.name}</span>
                         {player.isCaptain && (
-                          <span className="px-2 py-0.5 rounded-none bg-[#FF5500]/20 text-[#FF5500] text-[10px] font-black tracking-wider uppercase whitespace-nowrap flex-shrink-0">
+                          <span className="px-2 py-0.5 rounded-none bg-accent/20 text-accent-ink text-[10px] font-black tracking-wider uppercase whitespace-nowrap flex-shrink-0">
                             CAPTAIN
                           </span>
                         )}
                         {player.isViceCaptain && (
-                          <span className="px-2 py-0.5 rounded-none bg-[#F59E0B]/20 text-[#F59E0B] text-[10px] font-black tracking-wider uppercase whitespace-nowrap flex-shrink-0">
+                          <span className="px-2 py-0.5 rounded-none bg-accent/20 text-accent-ink text-[10px] font-black tracking-wider uppercase whitespace-nowrap flex-shrink-0">
                             VICE CAPTAIN
                           </span>
                         )}
@@ -168,7 +165,7 @@ export const FranchiseDetailModal: React.FC = () => {
         <div className="pt-4 border-t border-black/10 dark:border-white/10 flex flex-col sm:flex-row gap-2.5 sm:gap-3">
           <button
             onClick={handleApplyTrials}
-            className="flex-1 py-3 px-4 sm:px-6 rounded-none sm:rounded-none bg-gradient-to-r from-[#FF5500] to-[#FF661A] hover:brightness-110 text-white font-bebas text-sm xs:text-base tracking-wider uppercase font-black flex items-center justify-center gap-2 shadow-orange-glow btn-tactile text-center leading-tight"
+            className="flex-1 py-3 px-4 sm:px-6 rounded-none sm:rounded-none bg-accent hover:brightness-110 text-white font-bebas text-sm xs:text-base tracking-wider uppercase font-black flex items-center justify-center gap-2 btn-tactile text-center leading-tight"
           >
             <UserPlus className="w-4 h-4 sm:w-5 sm:h-5 text-white flex-shrink-0" />
             <span>Apply for {selectedFranchise.name} Trials</span>
