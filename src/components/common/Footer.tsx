@@ -28,10 +28,14 @@ export const Footer: React.FC = () => {
       {/* Closing CTA band (hidden on task pages so forms stay focused) */}
       {showClosingCta && (
       <div
-        className="keep-dark relative overflow-hidden bg-[#0A0F1D] text-white border-b border-white/10"
-        style={{ backgroundImage: "url('/assets/icl/banners/closing-cta-bg.webp')", backgroundSize: 'cover', backgroundPosition: 'center' }}
+        className="arena adaptive grid-fx relative overflow-hidden text-white border-b border-white/10"
       >
-        <div className="absolute inset-0 bg-[#0A0F1D]/55" />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 [html.light_&]:hidden"
+          style={{ backgroundImage: "url('/assets/icl/banners/closing-cta-bg.webp')", backgroundSize: 'cover', backgroundPosition: 'center' }}
+        />
+        <div className="absolute inset-0 bg-[#0A0F1D]/55 [html.light_&]:hidden" />
         <div className="relative px-4 sm:px-8 lg:px-12 xl:px-16 py-8 sm:py-10 flex flex-col md:flex-row items-center justify-between gap-5 text-center md:text-left">
           <div>
             <div className="text-white font-bebas text-2xl sm:text-4xl tracking-wide">
@@ -42,7 +46,7 @@ export const Footer: React.FC = () => {
             </p>
           </div>
           <div className="flex flex-col xs:flex-row gap-3 w-full md:w-auto">
-            <Link to="/register-player" className="px-5 py-3 bg-accent hover:bg-accent-hover text-white font-bebas tracking-wider text-base text-center transition">
+            <Link to="/register-player" className="px-5 py-3 bg-accent hover:bg-accent-hover text-[#070B14] font-bebas tracking-wider text-base text-center transition">
               Register for Trials
             </Link>
             <Link to="/sponsors" className="px-5 py-3 border border-white/40 hover:border-accent hover:text-accent-ink font-bebas tracking-wider text-base text-center transition">
