@@ -11,8 +11,8 @@ export const Footer: React.FC = () => {
   const { franchises } = useFranchises();
   const iclFooterLogo =
     theme === 'light'
-      ? '/assets/brand/icl-logo.png'
-      : '/assets/brand/icl-logo-on-dark.png';
+      ? '/assets/brand/icl-logo.webp'
+      : '/assets/brand/icl-logo-on-dark.webp';
 
   const handleFranchiseClick = (franchiseId: string) => {
     const f = franchises.find((item) => item.id === franchiseId);

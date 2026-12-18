@@ -46,8 +46,8 @@ export const ZonesView: React.FC = () => {
       {/* Regional hubs: two compact banner cards */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {[
-          { img: '/assets/icl/venues/city-stadium.png', glyph: '/assets/icl/venues/charminar.png', kicker: 'Telangana hub', title: 'Hyderabad and metropolitan circuits', alt: 'Hyderabad skyline' },
-          { img: '/assets/icl/venues/krishna-river.png', glyph: '/assets/icl/venues/buddha.png', kicker: 'Andhra Pradesh hub', title: 'Amaravati, Vijayawada and the coastal belt', alt: 'Amaravati riverfront' },
+          { img: '/assets/icl/venues/city-stadium.webp', glyph: '/assets/icl/venues/charminar.webp', kicker: 'Telangana hub', title: 'Hyderabad and metropolitan circuits', alt: 'Hyderabad skyline' },
+          { img: '/assets/icl/venues/krishna-river.webp', glyph: '/assets/icl/venues/buddha.webp', kicker: 'Andhra Pradesh hub', title: 'Amaravati, Vijayawada and the coastal belt', alt: 'Amaravati riverfront' },
         ].map((h) => (
           <div key={h.title} className="img-night group relative h-36 sm:h-40 border border-[var(--kreeda-border)]">
             <img src={h.img} alt={h.alt} className="absolute inset-0 h-full w-full object-cover" />

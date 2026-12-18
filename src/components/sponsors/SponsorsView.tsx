@@ -196,7 +196,7 @@ export const SponsorsView: React.FC = () => {
               </p>
             </div>
             <div className="hidden lg:flex justify-end">
-              <img src="/assets/icl/branding/icl-t10-logo-color-dark.png" alt="ICL T10" className="h-28 w-auto object-contain" />
+              <img src="/assets/icl/branding/icl-t10-logo-color-dark.webp" alt="ICL T10" className="h-28 w-auto object-contain" />
             </div>
           </div>
         </div>
@@ -282,9 +282,9 @@ export const SponsorsView: React.FC = () => {
         <h2 className="font-bebas text-3xl sm:text-4xl tracking-wide text-[var(--kreeda-text-primary)]">Stadium inventory and jersey placements</h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
           {[
-            { img: '/assets/icl/banners/stadium-floating.png', title: 'Stadium and perimeter LED', text: 'Digital sightscreens, dugout boards and fan hospitality tents.', pad: 'p-6' },
-            { img: '/assets/icl/team_sponsorship/hyderabad.png', title: 'Chest and sleeve jersey rights', text: 'Primary apparel branding across all eight franchise kits.', pad: 'p-8' },
-            { img: '/assets/player_trials_3d.png', title: 'Official apparel and gear', text: 'Co-branded training tops, caps, bats, pads and matchday equipment.', pad: 'p-8' },
+            { img: '/assets/icl/banners/stadium-floating.webp', title: 'Stadium and perimeter LED', text: 'Digital sightscreens, dugout boards and fan hospitality tents.', pad: 'p-6' },
+            { img: '/assets/icl/team_sponsorship/hyderabad.webp', title: 'Chest and sleeve jersey rights', text: 'Primary apparel branding across all eight franchise kits.', pad: 'p-8' },
+            { img: '/assets/player_trials_3d.webp', title: 'Official apparel and gear', text: 'Co-branded training tops, caps, bats, pads and matchday equipment.', pad: 'p-8' },
           ].map((c) => (
             <article key={c.title} className="group border border-[var(--kreeda-border)] overflow-hidden bg-[var(--kreeda-surface)] hover:border-accent transition-colors">
               <div className="arena grid-fx h-60 flex items-center justify-center">

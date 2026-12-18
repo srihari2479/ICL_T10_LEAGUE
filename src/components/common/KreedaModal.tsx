@@ -18,7 +18,7 @@ export const KreedaModal: React.FC = () => {
         <div className="flex items-start justify-between gap-3 pb-3 sm:pb-4 border-b border-black/10 dark:border-white/10">
           <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
             <div className="h-10 xs:h-11 sm:h-12 w-auto bg-black/5 dark:bg-white/10 p-1.5 sm:p-2 rounded-none sm:rounded-none border border-black/10 dark:border-white/10 flex items-center justify-center flex-shrink-0">
-              <img src="/assets/kreeda/kreeda.png" alt="Kreeda App" className="h-5 xs:h-6 sm:h-7 object-contain" />
+              <img src="/assets/kreeda/kreeda.webp" alt="Kreeda App" className="h-5 xs:h-6 sm:h-7 object-contain" />
             </div>
             <div className="min-w-0">
               <h3 className="font-bebas text-lg xs:text-xl sm:text-2xl text-[var(--kreeda-text-primary)] tracking-wide leading-tight">

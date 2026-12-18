@@ -86,7 +86,7 @@ export const LegalView: React.FC = () => {
     <div className="w-full">
       <div
         className="arena grid-fx keep-dark relative overflow-hidden bg-[#0A0F1D] text-white"
-        style={{ backgroundImage: "url('/assets/icl/legal/refund-banner.png')", backgroundSize: 'cover', backgroundPosition: 'center' }}
+        style={{ backgroundImage: "url('/assets/icl/legal/refund-banner.webp')", backgroundSize: 'cover', backgroundPosition: 'center' }}
       >
         <div className="absolute inset-0 bg-[#0A0F1D]/80" />
         <div className="relative px-4 sm:px-8 lg:px-12 xl:px-16 py-10 sm:py-14 flex items-center gap-5">

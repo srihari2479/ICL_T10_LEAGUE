@@ -157,7 +157,7 @@ export const LeagueShowcaseStrip: React.FC = () => {
                 className="group shrink-0 w-[44%] snap-start sm:w-auto border border-[var(--kreeda-border)] bg-[var(--kreeda-bg)] p-3 flex flex-col items-center gap-2 hover:border-accent transition-colors"
               >
                 <img
-                  src={`/assets/icl/team_sponsorship/${k.slug}.png`}
+                  src={`/assets/icl/team_sponsorship/${k.slug}.webp`}
                   alt={`ICL T10 ${k.city} jersey`}
                   className="h-32 sm:h-40 w-auto object-contain group-hover:-translate-y-1 transition-transform duration-300"
                 />

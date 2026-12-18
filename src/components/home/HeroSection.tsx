@@ -162,7 +162,7 @@ export const HeroSection: React.FC = () => {
               
               {/* Grand 3D Championship Trophy Asset with clean alpha */}
               <img 
-                src="/assets/trophy.png?v=4" 
+                src="/assets/trophy.webp?v=4" 
                 alt="ICL T10 Official Championship Silverware" 
                 className="w-auto h-48 xs:h-56 sm:h-72 md:h-84 lg:h-92 object-contain filter drop-shadow-[0_20px_40px_rgba(0,0,0,0.7)] group-hover:scale-105 transition-transform duration-500 relative z-10" 
               />

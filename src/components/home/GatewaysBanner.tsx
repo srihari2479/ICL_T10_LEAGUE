@@ -20,7 +20,7 @@ const GATEWAYS: {
     title: 'Your talent deserves a bigger stage',
     description:
       'Play for a regional franchise as an influencer, icon or civilian player and grow your name across both Telugu states.',
-    image: '/assets/player_trials_3d.png',
+    image: '/assets/player_trials_3d.webp',
     imageAlt: 'Official player cricket equipment',
     icon: UserPlus,
     perks: [
@@ -36,7 +36,7 @@ const GATEWAYS: {
     title: 'Own your region. Build your team.',
     description:
       'Take one of eight regional franchises and grow your brand network across a mapped set of districts.',
-    image: '/assets/icl/team_sponsorship/hyderabad.png',
+    image: '/assets/icl/team_sponsorship/hyderabad.webp',
     imageAlt: 'ICL T10 franchise jersey',
     icon: Flame,
     perks: [
@@ -52,7 +52,7 @@ const GATEWAYS: {
     title: 'Put your brand in the heart of Telugu cricket',
     description:
       'Sponsor the league, a single team or a creator campaign, from a starter pilot to a fully integrated season.',
-    image: '/assets/icl/banners/stadium-floating.png',
+    image: '/assets/icl/banners/stadium-floating.webp',
     imageAlt: 'ICL T10 stadium',
     icon: Handshake,
     perks: [

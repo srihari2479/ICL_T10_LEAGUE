@@ -7,8 +7,8 @@ export const PARTNERS_DATA: Partner[] = [
     tier: 'Title Partner',
     tagline: 'Powering Telugu Sporting Excellence & Future Infrastructure',
     logo: '⚡',
-    logoUrl: '/assets/sponsors/amara_raja_light.png',
-    logoDarkUrl: '/assets/sponsors/amara_raja_dark.png',
+    logoUrl: '/assets/sponsors/amara_raja_light.webp',
+    logoDarkUrl: '/assets/sponsors/amara_raja_dark.webp',
     website: 'https://amararaja.com'
   },
   {
@@ -17,8 +17,8 @@ export const PARTNERS_DATA: Partner[] = [
     tier: 'Powered By',
     tagline: 'Building Dreams, Championing Telugu Talent',
     logo: '🏢',
-    logoUrl: '/assets/sponsors/my_home_light.png',
-    logoDarkUrl: '/assets/sponsors/my_home_dark.png',
+    logoUrl: '/assets/sponsors/my_home_light.webp',
+    logoDarkUrl: '/assets/sponsors/my_home_dark.webp',
     website: 'https://myhomeconstructions.com'
   },
   {
@@ -27,8 +27,8 @@ export const PARTNERS_DATA: Partner[] = [
     tier: 'Digital Scoring Partner',
     tagline: 'Official System of Record for Live Cricket Scores & Analytics',
     logo: '🏏',
-    logoUrl: '/assets/kreeda/4_1_ratio.png',
-    logoDarkUrl: '/assets/kreeda/4_1_ratio_dark.png',
+    logoUrl: '/assets/kreeda/4_1_ratio.webp',
+    logoDarkUrl: '/assets/kreeda/4_1_ratio_dark.webp',
     website: 'https://kreedaapp.com'
   },
   {
@@ -37,8 +37,8 @@ export const PARTNERS_DATA: Partner[] = [
     tier: 'Broadcast Partner',
     tagline: 'Exclusive High-Definition Regional Live Telecast',
     logo: '📺',
-    logoUrl: '/assets/sponsors/star_maa_etv_light.png',
-    logoDarkUrl: '/assets/sponsors/star_maa_etv_dark.png',
+    logoUrl: '/assets/sponsors/star_maa_etv_light.webp',
+    logoDarkUrl: '/assets/sponsors/star_maa_etv_dark.webp',
     website: 'https://disneystar.com'
   },
   {
@@ -47,8 +47,8 @@ export const PARTNERS_DATA: Partner[] = [
     tier: 'Kit Partner',
     tagline: 'Precision Crafted Cricket Armor & Match Gear',
     logo: '🛡️',
-    logoUrl: '/assets/sponsors/sg_cricket_light.png',
-    logoDarkUrl: '/assets/sponsors/sg_cricket_dark.png',
+    logoUrl: '/assets/sponsors/sg_cricket_light.webp',
+    logoDarkUrl: '/assets/sponsors/sg_cricket_dark.webp',
     website: 'https://sgcricket.com'
   },
   {
@@ -57,8 +57,8 @@ export const PARTNERS_DATA: Partner[] = [
     tier: 'Healthcare Partner',
     tagline: 'World-Class Sports Medicine & Pitchside Emergency Care',
     logo: '🏥',
-    logoUrl: '/assets/sponsors/yashoda_hospitals_light.png',
-    logoDarkUrl: '/assets/sponsors/yashoda_hospitals_dark.png',
+    logoUrl: '/assets/sponsors/yashoda_hospitals_light.webp',
+    logoDarkUrl: '/assets/sponsors/yashoda_hospitals_dark.webp',
     website: 'https://yashodahospitals.com'
   }
 ];

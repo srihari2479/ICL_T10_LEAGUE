@@ -20,8 +20,8 @@ export const Navbar: React.FC = () => {
 
   const iclLogoSrc =
     theme === 'light'
-      ? '/assets/brand/icl-logo.png'
-      : '/assets/brand/icl-logo-on-dark.png';
+      ? '/assets/brand/icl-logo.webp'
+      : '/assets/brand/icl-logo-on-dark.webp';
 
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [registerDropdownOpen, setRegisterDropdownOpen] = useState(false);
@@ -251,7 +251,7 @@ export const Navbar: React.FC = () => {
           <aside className="arena grid-fx keep-dark absolute right-0 top-0 h-full w-[88%] max-w-[340px] border-l border-white/10 shadow-2xl flex flex-col animate-in slide-in-from-right duration-200">
             <div className="flex items-center justify-between px-5 h-20 flex-shrink-0">
               <img
-                src="/assets/brand/icl-logo-on-dark.png"
+                src="/assets/brand/icl-logo-on-dark.webp"
                 alt="ICL T10"
                 className="h-11 w-auto object-contain"
               />
