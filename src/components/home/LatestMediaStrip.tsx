@@ -1,22 +1,21 @@
 import React from 'react';
 import { useApp } from '../../context/AppContext';
-import { NEWS_DATA } from '../../data/mediaData';
+import { useNews } from '../../hooks/useLeagueData';
 import { Newspaper, ChevronRight, Clock } from "lucide-react";
 
 export const LatestMediaStrip: React.FC = () => {
   const { setCurrentPage } = useApp();
+  const { items: news } = useNews();
 
   return (
-    <section className="py-10 sm:py-14 w-full px-4 sm:px-8 lg:px-12 xl:px-16 border-b border-black/10 dark:border-white/10 bg-[var(--kreeda-surface)]/30 transition-colors duration-200">
-      <div className="w-full space-y-6 sm:space-y-8">
+    <section className="world-light grid-fx relative overflow-hidden w-full border-b border-[var(--kreeda-border-subtle)] px-4 sm:px-8 lg:px-12 xl:px-16 py-14 sm:py-20 lg:py-24">
+      <span aria-hidden="true" className="watermark right-[-2%] top-6 hidden sm:block">NEWS</span>
+      <div className="mx-auto w-full max-w-7xl space-y-10 sm:space-y-12">
         
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div>
-            <div className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold uppercase tracking-widest text-[#FF5500] mb-1">
-              <Newspaper className="w-4 h-4 text-[#F59E0B]" />
-              <span>Media &amp; Announcements</span>
-            </div>
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bebas text-[var(--kreeda-text-primary)] tracking-wide">
+            <span className="block h-1 w-12 bg-accent mb-3" aria-hidden="true" />
+            <h2 className="font-bebas text-4xl sm:text-5xl lg:text-6xl leading-[0.98] tracking-wide text-[var(--kreeda-text-primary)]">
               LATEST FROM THE LEAGUE
             </h2>
             <p className="text-xs sm:text-sm md:text-base text-[var(--kreeda-text-secondary)] max-w-xl mt-1">
@@ -26,21 +25,21 @@ export const LatestMediaStrip: React.FC = () => {
 
           <button
             onClick={() => setCurrentPage('media')}
-            className="text-xs sm:text-sm font-bold text-[#FF5500] hover:text-[#FF661A] flex items-center gap-1.5 transition self-start md:self-auto uppercase tracking-wider"
+            className="text-xs sm:text-sm font-bold text-accent-ink hover:text-accent-ink flex items-center gap-1.5 transition self-start md:self-auto uppercase tracking-wider"
           >
             <span>Visit Media Centre</span>
             <ChevronRight className="w-4 h-4" />
           </button>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {NEWS_DATA.slice(0, 3).map((article) => (
+        <div className="flex sm:grid overflow-x-auto sm:overflow-visible snap-x snap-mandatory sm:snap-none -mx-4 px-4 sm:mx-0 sm:px-0 pb-3 sm:pb-0 no-scrollbar sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          {news.slice(0, 3).map((article, idx) => (
             <div
               key={article.id}
               onClick={() => setCurrentPage('media')}
-              className="glass-card-interactive group cursor-pointer overflow-hidden flex flex-col justify-between shadow-sm dark:shadow-tactile border border-black/10 dark:border-white/10"
+              className={`glass-card-interactive group cursor-pointer overflow-hidden flex flex-col justify-between shrink-0 w-[82%] snap-start sm:w-auto border border-[var(--kreeda-border)] `}
             >
-              <div className="relative h-48 sm:h-52 overflow-hidden bg-[var(--kreeda-surface-elevated)]">
+              <div className={`relative overflow-hidden bg-[var(--kreeda-surface-elevated)] h-44 sm:h-48`}>
                 <img
                   src={article.imageUrl}
                   alt={article.title}
@@ -53,16 +52,16 @@ export const LatestMediaStrip: React.FC = () => {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent pointer-events-none" />
                 <div className="absolute top-3.5 left-3.5">
-                  <span className="px-2.5 py-1 rounded-none bg-white/95 dark:bg-black/85 backdrop-blur-md border border-[#FF5500]/40 text-[10px] font-bold tracking-widest uppercase text-[#FF5500] dark:text-[#FFCD80] shadow-md">
+                  <span className="px-2.5 py-1 rounded-none bg-white/95 dark:bg-black/85 backdrop-blur-md border border-accent/40 text-[10px] font-bold tracking-widest uppercase text-accent-ink dark:text-accent-ink shadow-md">
                     {article.category}
                   </span>
                 </div>
               </div>
 
-              <div className="p-6 space-y-3 flex-1 flex flex-col justify-between">
+              <div className="p-5 space-y-3 flex-1 flex flex-col justify-between">
                 <div>
                   <div className="flex items-center gap-3 text-xs text-[var(--kreeda-text-muted)] mb-2">
-                    <span className="flex items-center gap-1.5 font-semibold text-[#FF5500]">
+                    <span className="flex items-center gap-1.5 font-semibold text-accent-ink">
                       <Clock className="w-3.5 h-3.5" />
                       <span>{article.readTime}</span>
                     </span>
@@ -70,7 +69,7 @@ export const LatestMediaStrip: React.FC = () => {
                     <span>{article.date}</span>
                   </div>
 
-                  <h3 className="text-lg sm:text-xl font-bold text-[var(--kreeda-text-primary)] group-hover:text-[#FF5500] transition leading-snug">
+                  <h3 className="text-base sm:text-lg font-bold text-[var(--kreeda-text-primary)] group-hover:text-accent-ink transition leading-snug">
                     {article.title}
                   </h3>
 
@@ -79,7 +78,7 @@ export const LatestMediaStrip: React.FC = () => {
                   </p>
                 </div>
 
-                <div className="pt-4 border-t border-black/10 dark:border-white/10 flex items-center justify-between text-xs sm:text-sm font-bold text-[#FF5500]">
+                <div className="pt-4 border-t border-black/10 dark:border-white/10 flex items-center justify-between text-xs sm:text-sm font-bold text-accent-ink">
                   <span className="font-bebas text-base uppercase tracking-wider">Read Full Bulletin</span>
                   <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                 </div>
