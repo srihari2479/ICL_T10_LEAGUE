@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useApp, NavigationPage } from '../../context/AppContext';
+import { ThemeSwitcher, ThemeInline, ThemeSegmented, ENABLE_BLUE_THEME } from './ThemeSwitcher';
 import { 
   Menu, 
   X, 
@@ -206,15 +207,21 @@ export const Navbar: React.FC = () => {
             {/* Utility Divider & Controls */}
             <div className="flex items-center gap-1 xs:gap-1.5 pl-1.5 xs:pl-2 border-l border-black/10 dark:border-white/10">
               
-              {/* Light / Dark theme toggle */}
-              <button
-                onClick={(e) => toggleTheme(e)}
-                className="hidden sm:inline-flex p-2.5 rounded-none bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 text-[var(--kreeda-text-primary)] border border-black/10 dark:border-white/15 transition btn-tactile"
-                aria-label={theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme'}
-                title={theme === 'light' ? 'Dark theme' : 'Light theme'}
-              >
-                {theme === 'light' ? <Moon className="w-4 h-4" /> : <Sun className="w-4 h-4 text-accent-ink" />}
-              </button>
+              {ENABLE_BLUE_THEME ? (
+                <>
+                  <ThemeInline />
+                  <ThemeSwitcher />
+                </>
+              ) : (
+                <button
+                  onClick={(e) => toggleTheme(e)}
+                  className="hidden sm:inline-flex p-2.5 rounded-none bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 text-[var(--kreeda-text-primary)] border border-black/10 dark:border-white/15 transition btn-tactile"
+                  aria-label={theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme'}
+                  title={theme === 'light' ? 'Dark theme' : 'Light theme'}
+                >
+                  {theme === 'light' ? <Moon className="w-4 h-4" /> : <Sun className="w-4 h-4 text-accent-ink" />}
+                </button>
+              )}
 
               {/* Admin Desk Link Button */}
               <Link
@@ -301,14 +308,18 @@ export const Navbar: React.FC = () => {
                 );
               })}
 
-              <div className="flex items-center gap-2 pt-4">
-                <button
-                  onClick={(e) => toggleTheme(e)}
-                  className="flex-1 py-2.5 px-2 border border-white/25 text-white text-[11px] font-bold uppercase tracking-wide whitespace-nowrap flex items-center justify-center gap-2 rounded-lg"
-                >
-                  {theme === 'light' ? <Moon className="w-4 h-4" /> : <Sun className="w-4 h-4 text-accent-ink" />}
-                  {theme === 'light' ? 'Dark Theme' : 'Light Theme'}
-                </button>
+              <div className="pt-4 space-y-2.5">
+                {ENABLE_BLUE_THEME ? (
+                  <ThemeSegmented />
+                ) : (
+                  <button
+                    onClick={(e) => toggleTheme(e)}
+                    className="w-full py-2.5 px-2 border border-white/25 text-white text-[11px] font-bold uppercase tracking-wide whitespace-nowrap flex items-center justify-center gap-2 rounded-lg"
+                  >
+                    {theme === 'light' ? <Moon className="w-4 h-4" /> : <Sun className="w-4 h-4 text-accent-ink" />}
+                    {theme === 'light' ? 'Dark Theme' : 'Light Theme'}
+                  </button>
+                )}
                 <Link
                   to="/admin"
                   onClick={() => setMobileMenuOpen(false)}

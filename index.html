@@ -16,9 +16,9 @@
       (function () {
         try {
           var q = new URLSearchParams(location.search).get('theme');
-          var t = (location.hostname === 'localhost' && (q === 'light' || q === 'dark')) ? q : localStorage.getItem('kreeda_theme');
+          var t = (location.hostname === 'localhost' && (q === 'light' || q === 'dark' || q === 'blue')) ? q : localStorage.getItem('kreeda_theme');
           var r = document.documentElement;
-          if (t === 'light') { r.classList.add('light'); r.classList.remove('dark'); } else { r.classList.add('dark'); r.classList.remove('light'); }
+          if (t === 'light' || t === 'blue') { r.classList.add('light'); r.classList.remove('dark'); if (t === 'blue' && q === 'blue') r.classList.add('blue'); } else { r.classList.add('dark'); r.classList.remove('light'); }
         } catch (e) {}
       })();
     </script>

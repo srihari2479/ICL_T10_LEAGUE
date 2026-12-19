@@ -696,3 +696,80 @@ html.light .panel { background-color: #FFFFFF; border-left-color: rgba(13,43,96,
 
 /* dialogs in light theme: solid pale card, soft navy shadow */
 html.light .arena.adaptive.modal-shell { background: #F7F9FD; border: 1px solid rgba(13,43,96,0.18); border-top: 3px solid rgb(var(--accent-rgb)); box-shadow: 0 40px 90px -30px rgba(13,43,96,0.45); }
+
+/* =====================================================================
+   BLUE & WHITE THEME  (html.light.blue)
+   Palette taken from tat10.in: navy #011238 / #0D2B60, royal blue #1D3987,
+   light blue #A7BCE0, ice #ECF2FF, grey #F3F5F9, body grey #525B6D, orange #F28705 / #FFAA33.
+   ===================================================================== */
+html.light.blue {
+  --kreeda-bg: #FFFFFF;
+  --kreeda-surface: #FFFFFF;
+  --kreeda-surface-elevated: #ECF2FF;
+  --kreeda-text-primary: #0D2B60;
+  --kreeda-text-secondary: #525B6D;
+  --kreeda-text-muted: #66718A;
+  --kreeda-border: rgba(13, 43, 96, 0.20);
+  --kreeda-border-subtle: rgba(13, 43, 96, 0.11);
+  --kreeda-active-pill: #FFF3E0;
+  --kreeda-nav-bg: rgba(255, 255, 255, 0.97);
+  --kreeda-ticker-bg: #FFFFFF;
+  --kreeda-card-bg: #FFFFFF;
+  --kreeda-card-border: rgba(13, 43, 96, 0.14);
+  --kreeda-orange: #F28705;
+  --kreeda-orange-light: #FFAA33;
+  --accent-rgb: 242 135 5;
+  --accent-hover-rgb: 255 170 51;
+  --accent-ink-rgb: 176 92 0;
+}
+html.light.blue body { background-color: #FFFFFF; background-image: none; }
+
+/* section worlds: white, ice blue, soft blue: no coloured glows */
+html.light.blue .world-light { background: #FFFFFF; }
+html.light.blue .world-light-alt { background: #ECF2FF; }
+html.light.blue .watermark { -webkit-text-stroke-color: rgba(29,57,135,0.13); }
+html.light.blue .grid-fx::before, html.light.blue .grid-fx::after { opacity: .35; }
+
+html.light.blue .arena.adaptive, html.light.blue .arena.adaptive.arena-ember {
+  --kreeda-bg: #E4ECFB; --kreeda-surface: #FFFFFF; --kreeda-surface-elevated: #D6E3F9;
+  --kreeda-text-primary: #0D2B60; --kreeda-text-secondary: #3F4B66; --kreeda-text-muted: #4E5A75;
+  --accent-ink-rgb: 176 92 0;
+  color: #0D2B60;
+  background: linear-gradient(180deg, #E8EFFC 0%, #D9E5F9 100%);
+}
+html.light.blue .arena.adaptive .text-slate-200, html.light.blue .arena.adaptive .text-slate-300, html.light.blue .arena.adaptive .text-slate-400 { color: #3F4B66 !important; }
+
+/* cards: white with a navy hairline */
+html.light.blue .panel, html.light.blue .world-light .panel, html.light.blue .world-light-alt .panel {
+  background-color: #FFFFFF; border-left-color: rgba(13,43,96,.16); border-right-color: rgba(13,43,96,.16); border-bottom-color: rgba(13,43,96,.16);
+  box-shadow: 0 10px 28px -20px rgba(13,43,96,.35);
+}
+html.light.blue .arena.adaptive .cell:hover { background-color: #ECF2FF; }
+
+/* orange fills carry navy text (white on #F28705 is too weak) */
+html.light.blue .bg-accent:not(.keep-white), html.light.blue .arena.adaptive .bg-accent { color: #011238; }
+html.light.blue footer a.bg-accent, html.light.blue footer a.bg-accent:hover { color: #011238 !important; }
+
+/* dialogs */
+html.light.blue .arena.adaptive.modal-shell { background: #FFFFFF; border: 1px solid rgba(13,43,96,0.18); border-top: 3px solid rgb(var(--accent-rgb)); box-shadow: 0 40px 90px -30px rgba(1,18,56,0.55); }
+
+/* footer: deep navy like tat10.in */
+html.light.blue footer { background-color: #011238 !important; color: #C9D4EA !important; border-color: rgba(255,255,255,.10) !important; }
+html.light.blue footer .footer-top-banner { background-color: #0D2B60 !important; border-color: rgba(255,255,255,.12) !important; color: #E2E9F7 !important; }
+html.light.blue footer .footer-bottom-strip { background-color: #00091F !important; border-color: rgba(255,255,255,.10) !important; color: #A7BCE0 !important; }
+html.light.blue footer :is(p, li, span, strong, div, a, button, h3, h4):not(.bg-accent) { color: #C9D4EA !important; }
+html.light.blue footer strong { color: #FFFFFF !important; }
+html.light.blue footer a:hover, html.light.blue footer button:hover { color: #FFAA33 !important; }
+html.light.blue footer .text-accent-ink, html.light.blue footer h3, html.light.blue footer h4 { color: #FFAA33 !important; }
+html.light.blue footer a.bg-accent { color: #011238 !important; }
+/* closing call-to-action band inside the footer: royal blue */
+html.light.blue footer .arena.adaptive { background: linear-gradient(135deg, #0D2B60 0%, #1D3987 100%); }
+html.light.blue footer .arena.adaptive :is(.text-white, [class*="text-white/"], h1, h2, h3, p, div, span):not(.bg-accent):not(.text-accent-ink) { color: #FFFFFF !important; }
+html.light.blue footer .arena.adaptive .text-slate-200 { color: #DCE6F7 !important; }
+html.light.blue footer .arena.adaptive .text-accent-ink { color: #FFAA33 !important; }
+html.light.blue footer .arena.adaptive a:not(.bg-accent) { color: #FFFFFF !important; border-color: rgba(255,255,255,.55) !important; }
+
+/* mobile menu drawer: royal-blue panel on blue theme stays light like the page */
+html.light.blue .arena.adaptive.modal-shell .watermark { display: none; }
+html.light.blue footer .arena.adaptive .font-bebas:not(.text-accent-ink) { color: #FFFFFF !important; }
+html.light.blue footer .arena.adaptive .font-bebas .text-accent-ink { color: #FFAA33 !important; }

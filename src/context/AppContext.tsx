@@ -83,6 +83,8 @@ export const PAGE_TO_ROUTE: Record<NavigationPage, string> = {
   'legal': '/legal/privacy',
 };
 
+export type ThemeChoice = 'light' | 'dark' | 'blue';
+
 export type AdminRole = 'SUPER_ADMIN' | 'FRANCHISE_MANAGER' | 'VERIFICATION_OFFICER';
 
 interface ToastMessage {
@@ -97,7 +99,11 @@ interface AppContextType {
   setCurrentPage: (page: NavigationPage) => void;
 
   // Kreeda App Exact Theme System (Light & Dark)
+  /** effective brightness: 'blue' (Blue & White) counts as 'light' */
   theme: 'light' | 'dark';
+  /** the palette the visitor picked */
+  themeChoice: ThemeChoice;
+  setThemeChoice: (choice: ThemeChoice, event?: React.MouseEvent) => void;
   toggleTheme: (event?: React.MouseEvent) => void;
   setTheme: (theme: 'light' | 'dark') => void;
   
@@ -168,34 +174,36 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
   }, [location.pathname]);
 
-  const [theme, setThemeState] = useState<'light' | 'dark'>(() => {
-    const forced = import.meta.env.DEV ? new URLSearchParams(window.location.search).get('theme') : null; // dev-only: ?theme=light for visual checks
-    if (forced === 'light' || forced === 'dark') return forced;
+  const [themeChoice, setChoiceState] = useState<ThemeChoice>(() => {
+    const forced = import.meta.env.DEV ? new URLSearchParams(window.location.search).get('theme') : null; // dev-only: ?theme=light|dark|blue for visual checks
+    if (forced === 'light' || forced === 'dark' || forced === 'blue') return forced;
     const saved = localStorage.getItem('kreeda_theme');
     if (saved === 'light' || saved === 'dark') return saved;
+    if (saved === 'blue') return 'light'; // Blue & White is hidden for now; see ENABLE_BLUE_THEME
     return 'dark'; // Default deep stadium midnight
   });
+  const theme: 'light' | 'dark' = themeChoice === 'dark' ? 'dark' : 'light';
+
+  const applyClasses = (choice: ThemeChoice) => {
+    const root = document.documentElement;
+    root.classList.toggle('dark', choice === 'dark');
+    root.classList.toggle('light', choice !== 'dark');
+    root.classList.toggle('blue', choice === 'blue');
+  };
 
   useEffect(() => {
-    localStorage.setItem('kreeda_theme', theme);
-    if (theme === 'light') {
-      document.documentElement.classList.add('light');
-      document.documentElement.classList.remove('dark');
-    } else {
-      document.documentElement.classList.remove('light');
-      document.documentElement.classList.add('dark');
-    }
-  }, [theme]);
+    localStorage.setItem('kreeda_theme', themeChoice);
+    applyClasses(themeChoice);
+  }, [themeChoice]);
 
-  const toggleTheme = (event?: React.MouseEvent) => {
-    const nextTheme = theme === 'dark' ? 'light' : 'dark';
+  const setThemeChoice = (nextChoice: ThemeChoice, event?: React.MouseEvent) => {
+    if (nextChoice === themeChoice) return;
     const root = document.documentElement;
 
     // Apply the theme class synchronously so the browser snapshots the final state.
     const apply = () => {
-      flushSync(() => setThemeState(nextTheme));
-      root.classList.toggle('light', nextTheme === 'light');
-      root.classList.toggle('dark', nextTheme === 'dark');
+      flushSync(() => setChoiceState(nextChoice));
+      applyClasses(nextChoice);
     };
 
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -205,7 +213,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     const vtDoc = document as ViewTransitionDocument;
 
     if (!reduceMotion && typeof vtDoc.startViewTransition === 'function') {
-      // Circular reveal from the clicked button, identical in both directions.
+      // Circular reveal from the clicked control.
       const rect = (event?.currentTarget as HTMLElement | undefined)?.getBoundingClientRect?.();
       const x = rect ? rect.left + rect.width / 2 : window.innerWidth - 60;
       const y = rect ? rect.top + rect.height / 2 : 60;
@@ -237,9 +245,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     }
   };
 
-  const setTheme = (newTheme: 'light' | 'dark') => {
-    setThemeState(newTheme);
-  };
+  const toggleTheme = (event?: React.MouseEvent) => setThemeChoice(theme === 'dark' ? 'light' : 'dark', event);
+  const setTheme = (newTheme: 'light' | 'dark') => setChoiceState(newTheme);
 
   const [selectedFranchise, setSelectedFranchise] = useState<Franchise | null>(null);
   const [selectedFixture, setSelectedFixture] = useState<Fixture | null>(null);
@@ -377,6 +384,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         currentPage,
         setCurrentPage,
         theme,
+        themeChoice,
+        setThemeChoice,
         toggleTheme,
         setTheme,
         selectedFranchise,

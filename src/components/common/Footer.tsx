@@ -7,10 +7,10 @@ import { Shield, ExternalLink, Mail, MapPin } from 'lucide-react';
 export const Footer: React.FC = () => {
   const { pathname } = useLocation();
   const showClosingCta = !['/register-player', '/register', '/register-influencer', '/creators', '/tickets', '/box-office', '/tracker', '/track', '/admin'].includes(pathname.toLowerCase());
-  const { theme, setCurrentPage, setSelectedFranchise, openKreedaBoundaryModal } = useApp();
+  const { theme, themeChoice, setCurrentPage, setSelectedFranchise, openKreedaBoundaryModal } = useApp();
   const { franchises } = useFranchises();
   const iclFooterLogo =
-    theme === 'light'
+    theme === 'light' && themeChoice !== 'blue'
       ? '/assets/brand/icl-logo.webp'
       : '/assets/brand/icl-logo-on-dark.webp';
 
