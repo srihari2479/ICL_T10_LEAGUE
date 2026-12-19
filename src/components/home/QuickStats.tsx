@@ -1,4 +1,5 @@
-import React from 'react';
+import React, { useRef } from 'react';
+import { useCountUp } from '../../hooks/useScrollReveal';
 
 const MARQUEE_TAGS = [
   'ICL T10 · SEASON 1',
@@ -19,21 +20,28 @@ const STATS = [
   { label: 'Total prize pool', value: '₹1 Cr', sub: 'Season 1 awards' },
 ];
 
+const StatValue: React.FC<{ value: string }> = ({ value }) => {
+  const ref = useRef<HTMLSpanElement>(null);
+  useCountUp(ref, value);
+  return <span ref={ref}>{value}</span>;
+};
+
 export const QuickStats: React.FC = () => {
   return (
     <section className="arena adaptive grid-fx w-full border-b border-white/10">
       <div className="px-4 sm:px-8 lg:px-12 xl:px-16 py-10 sm:py-14">
-        <dl className="mx-auto max-w-7xl grid grid-cols-2 lg:grid-cols-5 gap-px bg-white/10 border border-white/10">
+        <dl data-stagger className="mx-auto max-w-7xl grid grid-cols-2 lg:grid-cols-5 gap-px bg-white/10 border border-white/10">
           {STATS.map((item, i) => (
             <div
               key={item.label}
+              data-reveal="rise"
               className={`group cell relative p-5 sm:p-6 flex flex-col gap-2 overflow-hidden transition-colors ${
                 i === STATS.length - 1 ? 'col-span-2 lg:col-span-1' : ''
               }`}
             >
               <span aria-hidden="true" className="absolute left-0 top-0 h-full w-0.5 bg-accent scale-y-0 group-hover:scale-y-100 origin-top transition-transform duration-300" />
               <dd className="font-bebas text-6xl sm:text-7xl leading-none tracking-wide text-white">
-                {item.value}
+                <StatValue value={item.value} />
               </dd>
               <dt className="text-sm font-bold text-accent-ink">{item.label}</dt>
               <p className="text-xs leading-snug text-[var(--kreeda-text-muted)]">{item.sub}</p>

@@ -10,7 +10,7 @@ export const SponsorsStrip: React.FC = () => {
 
   return (
     <section className="world-light-alt grid-fx relative overflow-hidden w-full border-b border-[var(--kreeda-border-subtle)] px-4 sm:px-8 lg:px-12 xl:px-16 py-14 sm:py-20">
-      <div className="mx-auto w-full max-w-7xl space-y-8">
+      <div data-reveal="rise" className="mx-auto w-full max-w-7xl space-y-8">
         
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div>

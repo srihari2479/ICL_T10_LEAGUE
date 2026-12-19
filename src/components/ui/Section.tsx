@@ -37,7 +37,7 @@ export const Section: React.FC<SectionProps> = ({ id, tone = 'base', watermark, 
         {watermark}
       </span>
     )}
-    <div className="mx-auto w-full max-w-7xl space-y-10 sm:space-y-12">{children}</div>
+    <div data-reveal="rise" className="mx-auto w-full max-w-7xl space-y-10 sm:space-y-12">{children}</div>
   </section>
 );
 
@@ -62,7 +62,7 @@ export const SectionHeader: React.FC<SectionHeaderProps> = ({ title, description
     }`}
   >
     <div className={`space-y-3 ${align === 'center' ? 'max-w-3xl' : 'max-w-2xl'}`}>
-      <span className={`block h-1 w-14 bg-accent ${align === 'center' ? 'mx-auto' : ''}`} aria-hidden="true" />
+      <span className={`rule-wipe block h-1 w-14 bg-accent ${align === 'center' ? 'mx-auto' : ''}`} aria-hidden="true" />
       {note && <p className="text-sm font-semibold text-accent-ink">{note}</p>}
       <h2 className="font-bebas text-4xl sm:text-5xl lg:text-6xl leading-[0.98] tracking-wide text-[var(--kreeda-text-primary)]">
         {title}
@@ -98,8 +98,8 @@ export const PageHero: React.FC<PageHeroProps> = ({ title, description, watermar
       <img src={image} alt="" aria-hidden="true" className="absolute inset-0 -z-10 h-full w-full object-cover opacity-25 mix-blend-luminosity" />
     )}
     <span aria-hidden="true" className="watermark right-[-1%] bottom-[-1.5rem] hidden sm:block">{watermark}</span>
-    <div className="mx-auto w-full max-w-7xl space-y-4">
-      <span className="block h-1 w-14 bg-accent" aria-hidden="true" />
+    <div data-reveal="rise" className="mx-auto w-full max-w-7xl space-y-4">
+      <span className="rule-wipe block h-1 w-14 bg-accent" aria-hidden="true" />
       <h1 className="font-bebas text-5xl sm:text-6xl lg:text-7xl leading-[0.95] tracking-wide text-white max-w-4xl">{title}</h1>
       {description && <p className="max-w-2xl text-sm sm:text-base leading-relaxed text-[var(--kreeda-text-secondary)]">{description}</p>}
       {children}
