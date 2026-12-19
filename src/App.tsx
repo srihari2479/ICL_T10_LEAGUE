@@ -5,6 +5,7 @@ import { Navbar } from './components/common/Navbar';
 import { Footer } from './components/common/Footer';
 import { KreedaModal } from './components/common/KreedaModal';
 import { ToastContainer } from './components/common/Toast';
+import { ScrollRevealManager } from './hooks/useScrollReveal';
 
 // Views
 import { HeroSection } from './components/home/HeroSection';
@@ -95,6 +96,7 @@ export function App() {
   return (
     <AppProvider>
       <div className="min-h-screen flex flex-col bg-[var(--kreeda-bg)] text-[var(--kreeda-text-primary)] font-sans selection:bg-[#FF5500] selection:text-white overflow-x-hidden min-w-[300px] transition-colors duration-200">
+        <ScrollRevealManager />
         <Navbar />
         <MainContent />
         <Footer />

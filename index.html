@@ -20,6 +20,7 @@
           var r = document.documentElement;
           if (t === 'light' || t === 'blue') { r.classList.add('light'); r.classList.remove('dark'); if (t === 'blue' && q === 'blue') r.classList.add('blue'); } else { r.classList.add('dark'); r.classList.remove('light'); }
         } catch (e) {}
+        try { document.documentElement.classList.add('rv-enabled'); } catch (e) {}
       })();
     </script>
   </head>
