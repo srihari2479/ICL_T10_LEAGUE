@@ -773,3 +773,69 @@ html.light.blue footer .arena.adaptive a:not(.bg-accent) { color: #FFFFFF !impor
 html.light.blue .arena.adaptive.modal-shell .watermark { display: none; }
 html.light.blue footer .arena.adaptive .font-bebas:not(.text-accent-ink) { color: #FFFFFF !important; }
 html.light.blue footer .arena.adaptive .font-bebas .text-accent-ink { color: #FFAA33 !important; }
+
+/* =====================================================================
+   SCROLL REVEAL ENGINE  (transform + opacity only; see useScrollReveal.ts)
+   Start-states apply only under html.rv-enabled, so if the JS bundle ever
+   fails to run, content is never left permanently hidden.
+   ===================================================================== */
+html.rv-enabled [data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 26px, 0);
+  transition: opacity .7s cubic-bezier(.16,1,.3,1), transform .7s cubic-bezier(.16,1,.3,1);
+  will-change: opacity, transform;
+}
+html.rv-enabled [data-reveal="fade"]  { transform: none; }
+html.rv-enabled [data-reveal="left"]  { transform: translate3d(-34px, 0, 0); }
+html.rv-enabled [data-reveal="right"] { transform: translate3d(34px, 0, 0); }
+html.rv-enabled [data-reveal="zoom"]  { transform: scale(.94); }
+html.rv-enabled [data-reveal="rise-lg"] { transform: translate3d(0, 48px, 0); }
+
+html.rv-enabled [data-reveal].rv-in {
+  opacity: 1;
+  transform: none;
+  will-change: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.rv-enabled [data-reveal] { opacity: 1 !important; transform: none !important; transition: none !important; }
+}
+
+/* ---- module header: the accent rule wipes in, then the title settles ---- */
+html.rv-enabled .rule-wipe { transform-origin: left center; transition: transform .6s cubic-bezier(.16,1,.3,1) .05s, opacity .4s ease; }
+html.rv-enabled [data-reveal]:not(.rv-in) .rule-wipe { transform: scaleX(0); opacity: 0; }
+html.rv-enabled [data-reveal].rv-in .rule-wipe { transform: scaleX(1); opacity: 1; }
+
+/* ---- watermark drifts up a touch slower than its module, for depth ---- */
+html.rv-enabled .watermark { transition: opacity .9s ease .15s, transform .9s cubic-bezier(.16,1,.3,1) .15s; }
+html.rv-enabled [data-reveal]:not(.rv-in) .watermark { opacity: 0; transform: translateY(26px); }
+
+/* ---- signature interactions (global, no per-component edits) ---- */
+/* cards lift and gain an accent edge on hover */
+.panel, .glass-card, .glass-card-interactive, .cell { transition: transform .28s cubic-bezier(.16,1,.3,1), box-shadow .28s ease, border-color .25s ease, background-color .25s ease; }
+.panel:hover, .glass-card-interactive:hover { transform: translateY(-4px); }
+
+/* primary / secondary buttons: press + sheen */
+.btn-tactile { position: relative; overflow: hidden; transition: transform .18s cubic-bezier(.16,1,.3,1), box-shadow .22s ease, filter .18s ease; }
+.btn-tactile:hover { transform: translateY(-2px); }
+.btn-tactile:active { transform: translateY(0) scale(.98); }
+.btn-tactile::after {
+  content: ''; position: absolute; top: 0; left: -140%; width: 60%; height: 100%;
+  background: linear-gradient(100deg, transparent, rgba(255,255,255,.28), transparent);
+  transform: skewX(-18deg); transition: left .6s cubic-bezier(.16,1,.3,1); pointer-events: none;
+}
+.btn-tactile:hover::after { left: 160%; }
+@media (prefers-reduced-motion: reduce) {
+  .panel:hover, .glass-card-interactive:hover, .btn-tactile:hover, .btn-tactile:active { transform: none; }
+  .btn-tactile::after { display: none; }
+}
+
+/* nav links: an accent underline that grows from the left on hover */
+.nav-underline { position: relative; }
+.nav-underline::after {
+  content: ''; position: absolute; left: 0; bottom: -2px; height: 2px; width: 100%;
+  background: rgb(var(--accent-rgb)); transform: scaleX(0); transform-origin: left center;
+  transition: transform .28s cubic-bezier(.16,1,.3,1);
+}
+.nav-underline:hover::after { transform: scaleX(1); }
+@media (prefers-reduced-motion: reduce) { .nav-underline::after { display: none; } }
