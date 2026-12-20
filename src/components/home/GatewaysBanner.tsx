@@ -67,17 +67,17 @@ const GATEWAYS: {
 
 export const GatewaysBanner: React.FC = () => {
   return (
-    <Section tone="base" watermark="JOIN">
+    <Section tone="base" watermark="JOIN" reveal="fade">
       <SectionHeader
         title="Step onto the cricket stage"
         description="Invest. Own. Play. Partner. Grow. Three ways to be part of Season 1: play, own a team or back the league."
       />
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 lg:gap-6">
+      <div data-stagger className="grid grid-cols-1 lg:grid-cols-3 gap-5 lg:gap-6">
         {GATEWAYS.map((g) => {
           const Icon = g.icon;
           return (
-            <article key={g.title} className="group flex flex-col overflow-hidden border border-[var(--kreeda-border)] bg-[var(--kreeda-surface)] hover:border-accent transition-colors shadow-[0_20px_50px_-30px_rgba(13,43,96,0.35)]">
+            <article key={g.title} data-reveal="rise-lg" className="group flex flex-col overflow-hidden border border-[var(--kreeda-border)] bg-[var(--kreeda-surface)] hover:border-accent transition-colors shadow-[0_20px_50px_-30px_rgba(13,43,96,0.35)]">
               <div className="arena relative h-48 sm:h-52 overflow-hidden flex items-center justify-between px-6 sm:px-8">
                 <span aria-hidden="true" className="absolute -right-4 -bottom-6 font-bebas text-[7rem] leading-none text-transparent [-webkit-text-stroke:1.5px_rgba(255,255,255,0.1)]">{g.tag.split(' ')[0].toUpperCase()}</span>
                 <div className="relative space-y-3 max-w-[58%]">
@@ -121,10 +121,10 @@ export const GatewaysBanner: React.FC = () => {
           <h3 className="font-bebas text-3xl sm:text-4xl tracking-wide text-[var(--kreeda-text-primary)]">Every franchise, one squad formula</h3>
           <p className="mt-1 text-sm text-[var(--kreeda-text-secondary)]">Sixteen players per team, plus a female brand icon who represents the franchise.</p>
         </div>
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-px bg-[var(--kreeda-border-subtle)] border border-[var(--kreeda-border-subtle)]">
+        <div data-stagger className="grid grid-cols-2 lg:grid-cols-4 gap-px bg-[var(--kreeda-border-subtle)] border border-[var(--kreeda-border-subtle)]">
           {ROSTER_MODEL.map((r) => (
-            <div key={r.title} className="cell p-4 sm:p-5 bg-[var(--kreeda-surface)]">
-              <div className="font-bebas text-5xl sm:text-6xl leading-none text-accent-ink">{r.count}</div>
+            <div key={r.title} data-reveal="pop" className="cell p-4 sm:p-5 bg-[var(--kreeda-surface)]">
+              <div className="font-bebas text-5xl sm:text-6xl leading-none text-accent-ink tabular-nums">{r.count}</div>
               <div className="mt-1 text-sm sm:text-base font-bold text-[var(--kreeda-text-primary)]">{r.title}</div>
             </div>
           ))}

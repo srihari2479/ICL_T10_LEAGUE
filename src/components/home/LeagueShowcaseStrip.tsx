@@ -71,7 +71,7 @@ export const LeagueShowcaseStrip: React.FC = () => {
   return (
     <section className="world-light-alt grid-fx relative overflow-hidden w-full border-b border-[var(--kreeda-border-subtle)] px-4 sm:px-8 lg:px-12 xl:px-16 py-14 sm:py-20 lg:py-24">
       <span aria-hidden="true" className="watermark right-[-2%] top-6 hidden sm:block">WORLD</span>
-      <div data-reveal="rise" className="max-w-7xl mx-auto space-y-12">
+      <div data-reveal="fade" className="max-w-7xl mx-auto space-y-12">
         {/* Section Header */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
@@ -91,12 +91,13 @@ export const LeagueShowcaseStrip: React.FC = () => {
         </div>
 
         {/* 4 Broadcast Pillar Cards (0px sharp geometry) */}
-        <div className="flex sm:grid overflow-x-auto sm:overflow-visible snap-x snap-mandatory sm:snap-none -mx-4 px-4 sm:mx-0 sm:px-0 pb-3 sm:pb-0 no-scrollbar sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
-          {SEASON_PILLARS.map((item, i) => (
+        <div data-stagger className="flex sm:grid overflow-x-auto sm:overflow-visible snap-x snap-mandatory sm:snap-none -mx-4 px-4 sm:mx-0 sm:px-0 pb-3 sm:pb-0 no-scrollbar sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+          {SEASON_PILLARS.map((item) => (
             <Link
               key={item.title}
               to={item.to}
-              className={`keep-dark group relative shrink-0 w-[80%] snap-start sm:w-auto overflow-hidden bg-[#0A0F1D] min-h-[18rem] sm:min-h-[20rem] flex flex-col justify-end border border-black/10 hover:border-accent transition-colors ${i % 2 === 1 ? 'lg:translate-y-8' : ''}`}
+              data-reveal="wipe"
+              className="keep-dark group relative shrink-0 w-[80%] snap-start sm:w-auto overflow-hidden bg-[#0A0F1D] min-h-[18rem] sm:min-h-[20rem] flex flex-col justify-end border border-black/10 hover:border-accent transition-colors"
             >
               <img src={item.img} alt="" className="absolute inset-0 w-full h-full object-cover opacity-80 group-hover:scale-105 group-hover:opacity-100 transition duration-700" />
               <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-[#070B14] via-[#070B14]/55 to-transparent" />
@@ -116,9 +117,9 @@ export const LeagueShowcaseStrip: React.FC = () => {
             className="pointer-events-none absolute inset-0 opacity-20 bg-cover bg-center [html.light_&]:hidden"
             style={{ backgroundImage: "url('/assets/icl/banners/own-cricket-franchise-bg.webp')" }}
           />
-          <div className="relative grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div data-stagger className="relative grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {OWNERSHIP_BENEFITS.map((b) => (
-              <div key={b.title} className="flex items-start gap-3.5 border border-white/10 bg-white/[0.04] [html.light_&]:!bg-white [html.light_&]:border-[rgba(13,43,96,0.16)] [html.light_&]:shadow-[0_12px_28px_-20px_rgba(13,43,96,0.4)] p-4 rounded-none">
+              <div key={b.title} data-reveal="rise" className="flex items-start gap-3.5 border border-white/10 bg-white/[0.04] [html.light_&]:!bg-white [html.light_&]:border-[rgba(13,43,96,0.16)] [html.light_&]:shadow-[0_12px_28px_-20px_rgba(13,43,96,0.4)] p-4 rounded-none">
                 <img src={b.icon} alt={b.title} className="w-10 h-10 object-contain shrink-0 [html.light_&]:brightness-0 [html.light_&]:opacity-80" />
                 <div>
                   <div className="font-bebas text-lg tracking-wide text-accent-ink">{b.title}</div>
@@ -149,11 +150,12 @@ export const LeagueShowcaseStrip: React.FC = () => {
             </Link>
           </div>
 
-          <div className="flex sm:grid overflow-x-auto sm:overflow-visible snap-x snap-mandatory sm:snap-none -mx-4 px-4 sm:mx-0 sm:px-0 pb-3 sm:pb-0 no-scrollbar sm:grid-cols-4 gap-3.5">
+          <div data-stagger className="flex sm:grid overflow-x-auto sm:overflow-visible snap-x snap-mandatory sm:snap-none -mx-4 px-4 sm:mx-0 sm:px-0 pb-3 sm:pb-0 no-scrollbar sm:grid-cols-4 gap-3.5">
             {KITS.map((k) => (
               <Link
                 key={k.slug}
                 to="/teams"
+                data-reveal="pop"
                 className="group shrink-0 w-[44%] snap-start sm:w-auto border border-[var(--kreeda-border)] bg-[var(--kreeda-bg)] p-3 flex flex-col items-center gap-2 hover:border-accent transition-colors"
               >
                 <img

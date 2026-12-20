@@ -35,7 +35,7 @@ export const UpcomingFixturesStrip: React.FC = () => {
   return (
     <section className="arena adaptive grid-fx relative overflow-hidden w-full border-b border-white/10 px-4 sm:px-8 lg:px-12 xl:px-16 py-14 sm:py-20 lg:py-24">
       <span aria-hidden="true" className="watermark right-[-2%] top-6 hidden sm:block">MATCHDAY</span>
-      <div data-reveal="rise" className="mx-auto w-full max-w-7xl space-y-10">
+      <div data-reveal="fade" className="mx-auto w-full max-w-7xl space-y-10">
         <header className="flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div className="space-y-3 max-w-2xl">
             <span className="block h-1 w-14 bg-accent" aria-hidden="true" />
@@ -50,9 +50,9 @@ export const UpcomingFixturesStrip: React.FC = () => {
         </header>
 
         {featured ? (
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <div data-stagger="split" className="grid grid-cols-1 lg:grid-cols-12 gap-5">
             {/* Featured match */}
-            <article className={`panel ${rest.length ? 'lg:col-span-8' : 'lg:col-span-12'} relative overflow-hidden p-6 sm:p-9 ${featured.status === 'live' ? '!border-danger/70 pulse-ring' : ''}`}>
+            <article data-reveal="left" className={`panel ${rest.length ? 'lg:col-span-8' : 'lg:col-span-12'} relative overflow-hidden p-6 sm:p-9 ${featured.status === 'live' ? '!border-danger/70 pulse-ring' : ''}`}>
               <span aria-hidden="true" className="absolute -left-4 -bottom-10 font-bebas text-[14rem] leading-none text-transparent [-webkit-text-stroke:1.5px_rgba(255,255,255,0.06)]">VS</span>
               <div className="relative flex items-center justify-between gap-3 text-xs sm:text-sm">
                 <span className="font-semibold text-[var(--kreeda-text-secondary)]">{featured.stage} · Match {featured.matchNo}</span>
@@ -104,7 +104,7 @@ export const UpcomingFixturesStrip: React.FC = () => {
 
             {/* Upcoming list */}
             {rest.length > 0 && (
-              <div className="lg:col-span-4 flex flex-col gap-3">
+              <div data-reveal="right" className="lg:col-span-4 flex flex-col gap-3">
                 {rest.map((m) => {
                   const a = team(m.team1Id), b = team(m.team2Id);
                   return (

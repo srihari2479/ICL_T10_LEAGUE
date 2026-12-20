@@ -90,6 +90,17 @@ function scan() {
   if (!frame) frame = window.requestAnimationFrame(check);
 }
 
+/**
+ * Re-run the reveal scan after the DOM changes without a route change — e.g. a
+ * filter that mounts fresh cards. New `[data-reveal]` nodes would otherwise keep
+ * their hidden start-state, because the listeners detach once everything on
+ * screen has revealed. Call this in an effect keyed on the thing that changed.
+ */
+export function rescanReveals() {
+  if (typeof window === 'undefined') return;
+  window.requestAnimationFrame(() => scan());
+}
+
 export const ScrollRevealManager: React.FC = () => {
   const { pathname } = useLocation();
   useEffect(() => {

@@ -10,7 +10,7 @@ export const LatestMediaStrip: React.FC = () => {
   return (
     <section className="world-light grid-fx relative overflow-hidden w-full border-b border-[var(--kreeda-border-subtle)] px-4 sm:px-8 lg:px-12 xl:px-16 py-14 sm:py-20 lg:py-24">
       <span aria-hidden="true" className="watermark right-[-2%] top-6 hidden sm:block">NEWS</span>
-      <div data-reveal="rise" className="mx-auto w-full max-w-7xl space-y-10 sm:space-y-12">
+      <div data-reveal="fade" className="mx-auto w-full max-w-7xl space-y-10 sm:space-y-12">
         
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div>
@@ -32,10 +32,11 @@ export const LatestMediaStrip: React.FC = () => {
           </button>
         </div>
 
-        <div className="flex sm:grid overflow-x-auto sm:overflow-visible snap-x snap-mandatory sm:snap-none -mx-4 px-4 sm:mx-0 sm:px-0 pb-3 sm:pb-0 no-scrollbar sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div data-stagger className="flex sm:grid overflow-x-auto sm:overflow-visible snap-x snap-mandatory sm:snap-none -mx-4 px-4 sm:mx-0 sm:px-0 pb-3 sm:pb-0 no-scrollbar sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {news.slice(0, 3).map((article, idx) => (
             <div
               key={article.id}
+              data-reveal="zoom"
               onClick={() => setCurrentPage('media')}
               className={`glass-card-interactive group cursor-pointer overflow-hidden flex flex-col justify-between shrink-0 w-[82%] snap-start sm:w-auto border border-[var(--kreeda-border)] `}
             >

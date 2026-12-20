@@ -1,6 +1,14 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import { Trophy, Award, Flame, Star } from 'lucide-react';
 import { Section } from '../ui/Section';
+import { useCountUp } from '../../hooks/useScrollReveal';
+
+/** Counts a prize figure up (e.g. "₹50 Lakhs") when it scrolls into view. */
+const AmountCount: React.FC<{ value: string }> = ({ value }) => {
+  const ref = useRef<HTMLSpanElement>(null);
+  useCountUp(ref, value);
+  return <span ref={ref}>{value}</span>;
+};
 
 /**
  * Data visual rule: one accent, shown at different intensities.
@@ -19,10 +27,10 @@ const PRIZES = [
 ] as const;
 
 export const PrizePoolSection: React.FC = () => (
-  <Section id="prize-pool" tone="ember" watermark="PRIZE">
+  <Section id="prize-pool" tone="ember" watermark="PRIZE" reveal="none">
     {/* The vault: the one big number, the trophy, and the split of the pool */}
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-6 items-center">
-      <div className="lg:col-span-7 space-y-6">
+      <div data-reveal="rise-lg" className="lg:col-span-7 space-y-6">
         <span className="block h-1 w-14 bg-accent" aria-hidden="true" />
         <p className="text-sm sm:text-base font-semibold text-accent-ink">Season 1 prize pool</p>
         <h2 className="font-bebas leading-[0.82] tracking-wide text-white">
@@ -51,7 +59,7 @@ export const PrizePoolSection: React.FC = () => (
         </div>
       </div>
 
-      <div className="lg:col-span-5 relative flex justify-center">
+      <div data-reveal="zoom" className="lg:col-span-5 relative flex justify-center">
         <div aria-hidden="true" className="absolute inset-0 m-auto h-72 w-72 sm:h-96 sm:w-96 rounded-full bg-accent/30 blur-[90px]" />
         <img
           src="/assets/trophy_icl.webp"
@@ -62,11 +70,11 @@ export const PrizePoolSection: React.FC = () => (
     </div>
 
     {/* Payout ladder: one aligned table, so rank, award, description, amount and share always line up */}
-    <div className="panel divide-y divide-white/10">
+    <div data-stagger className="panel divide-y divide-white/10">
       {PRIZES.map((p, i) => {
         const Icon = p.icon;
         return (
-          <article key={p.id} className={`grid grid-cols-[auto_1fr_auto] md:grid-cols-[3rem_14rem_1fr_11rem_9rem] items-center gap-x-4 gap-y-2 p-5 sm:px-7 ${i === 0 ? 'bg-accent/10' : ''}`}>
+          <article key={p.id} data-reveal="right" className={`grid grid-cols-[auto_1fr_auto] md:grid-cols-[3rem_14rem_1fr_11rem_9rem] items-center gap-x-4 gap-y-2 p-5 sm:px-7 ${i === 0 ? 'bg-accent/10' : ''}`}>
             <span className={`w-11 h-11 flex items-center justify-center ${i === 0 ? 'bg-accent text-white' : 'border border-white/20 text-accent-ink'}`}>
               <Icon className="w-5 h-5" />
             </span>
@@ -74,11 +82,11 @@ export const PrizePoolSection: React.FC = () => (
               <div className="font-bebas text-2xl leading-none tracking-wide text-white">{p.title}</div>
               <div className="mt-1 text-xs text-[var(--kreeda-text-muted)]">{p.rank}</div>
             </div>
-            <div className="font-bebas text-3xl sm:text-4xl leading-none tracking-wide text-white text-right md:order-4">{p.amount}</div>
+            <div className="font-bebas text-3xl sm:text-4xl leading-none tracking-wide text-white text-right md:order-4 tabular-nums"><AmountCount value={p.amount} /></div>
             <p className="col-span-3 md:col-span-1 md:order-3 text-sm leading-relaxed text-[var(--kreeda-text-secondary)]">{p.description}</p>
             <div className="col-span-3 md:col-span-1 md:order-5">
               <div className="flex items-center justify-between text-xs text-[var(--kreeda-text-muted)] mb-1"><span>Share of pool</span><span className="text-white font-semibold">{p.share}%</span></div>
-              <div className="h-1.5 bg-white/10"><div className={`h-full ${p.shade}`} style={{ width: `${p.share}%` }} /></div>
+              <div className="h-1.5 bg-white/10"><div className={`rv-bar h-full ${p.shade}`} style={{ width: `${p.share}%` }} /></div>
             </div>
           </article>
         );

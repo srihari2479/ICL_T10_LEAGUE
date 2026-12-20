@@ -14,6 +14,12 @@ interface SectionProps {
   watermark?: string;
   /** Cut the top edge at an angle so this world slides in over the previous one. */
   slant?: boolean;
+  /**
+   * Scroll-reveal entrance for the module's content wrapper. Use `'fade'` (opacity
+   * only, no movement) when the module staggers its own cards, so the wrapper does
+   * not compete with them; `'none'` opts out entirely.
+   */
+  reveal?: 'rise' | 'fade' | 'zoom' | 'left' | 'right' | 'rise-lg' | 'none';
   className?: string;
   children: React.ReactNode;
 }
@@ -25,7 +31,7 @@ const WORLD: Record<Tone, string> = {
   ember: 'arena adaptive arena-ember grid-fx',
 };
 
-export const Section: React.FC<SectionProps> = ({ id, tone = 'base', watermark, slant, className = '', children }) => (
+export const Section: React.FC<SectionProps> = ({ id, tone = 'base', watermark, slant, reveal = 'rise', className = '', children }) => (
   <section
     id={id}
     className={`relative isolate overflow-hidden w-full px-4 sm:px-8 lg:px-12 xl:px-16 py-14 sm:py-20 lg:py-24 ${WORLD[tone]} ${
@@ -37,7 +43,12 @@ export const Section: React.FC<SectionProps> = ({ id, tone = 'base', watermark, 
         {watermark}
       </span>
     )}
-    <div data-reveal="rise" className="mx-auto w-full max-w-7xl space-y-10 sm:space-y-12">{children}</div>
+    <div
+      {...(reveal === 'none' ? {} : { 'data-reveal': reveal })}
+      className="mx-auto w-full max-w-7xl space-y-10 sm:space-y-12"
+    >
+      {children}
+    </div>
   </section>
 );
 

@@ -10,7 +10,7 @@ export const SponsorsStrip: React.FC = () => {
 
   return (
     <section className="world-light-alt grid-fx relative overflow-hidden w-full border-b border-[var(--kreeda-border-subtle)] px-4 sm:px-8 lg:px-12 xl:px-16 py-14 sm:py-20">
-      <div data-reveal="rise" className="mx-auto w-full max-w-7xl space-y-8">
+      <div data-reveal="fade" className="mx-auto w-full max-w-7xl space-y-8">
         
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div>
@@ -39,6 +39,7 @@ export const SponsorsStrip: React.FC = () => {
               {title && (
                 <button
                   onClick={() => setCurrentPage('sponsors')}
+                  data-reveal="rise-lg"
                   className="group w-full text-left relative overflow-hidden rounded-none border-2 border-accent/40 hover:border-accent arena adaptive p-6 sm:p-10 flex flex-col sm:flex-row items-center justify-between gap-5 shadow-md hover:shadow-orange-glow transition-all duration-200"
                 >
                   <div className="space-y-1.5 text-center sm:text-left">
@@ -56,10 +57,11 @@ export const SponsorsStrip: React.FC = () => {
                 </button>
               )}
 
-              <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-5 gap-3 sm:gap-4">
+              <div data-stagger className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-5 gap-3 sm:gap-4">
                 {others.map((partner) => (
                   <div
                     key={partner.id}
+                    data-reveal="pop"
                     onClick={() => setCurrentPage('sponsors')}
                     className="glass-card-interactive px-3 py-4 min-h-[170px] text-center flex flex-col items-center justify-between cursor-pointer group shadow-md border border-black/10 dark:border-white/10 rounded-none hover:border-accent/60 hover:shadow-orange-glow transition-all duration-200"
                   >

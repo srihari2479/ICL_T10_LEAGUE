@@ -34,13 +34,13 @@ export const QuickStats: React.FC = () => {
           {STATS.map((item, i) => (
             <div
               key={item.label}
-              data-reveal="rise"
+              data-reveal="flip"
               className={`group cell relative p-5 sm:p-6 flex flex-col gap-2 overflow-hidden transition-colors ${
                 i === STATS.length - 1 ? 'col-span-2 lg:col-span-1' : ''
               }`}
             >
               <span aria-hidden="true" className="absolute left-0 top-0 h-full w-0.5 bg-accent scale-y-0 group-hover:scale-y-100 origin-top transition-transform duration-300" />
-              <dd className="font-bebas text-6xl sm:text-7xl leading-none tracking-wide text-white">
+              <dd className="font-bebas text-6xl sm:text-7xl leading-none tracking-wide text-white tabular-nums">
                 <StatValue value={item.value} />
               </dd>
               <dt className="text-sm font-bold text-accent-ink">{item.label}</dt>
