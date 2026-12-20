@@ -1604,3 +1604,14 @@ dialog.tat-modal .tat-form__grid{grid-template-columns:1fr!important}
 .sp-stats{grid-template-columns:1fr 1fr}.sp-stats li{min-width:0;padding:10px 12px}
 .cp-side{padding:24px 18px!important}.cp-side h3{font-size:28px!important}
 }
+
+/* ===== Phone polish: flat stats card, no blank collage while loading ===== */
+@media (max-width:767.98px){
+  .season-glance__grid{clip-path:none!important;border-radius:18px;overflow:hidden}
+  .season-glance__band{clip-path:none!important;margin-top:24px;padding:30px 0 26px}
+  .pl-pending .pl-ground__media figure{opacity:1!important;transform:none!important}
+  .pl-ground__media::before{z-index:0}
+  .pl-ground__stadium{z-index:1}
+}
+.ab-season__logo{height:64px!important;width:auto!important}
+@media (max-width:480px){.ab-season__dates{font-size:clamp(28px,9vw,40px)!important;flex-wrap:wrap}}
