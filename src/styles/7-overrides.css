@@ -1622,3 +1622,9 @@ dialog.tat-modal .tat-form__grid{grid-template-columns:1fr!important}
   .hero{padding-top:calc(var(--tat-hero-media-h) * .5)!important}
   .hero__overlay{background:linear-gradient(180deg,#0113472e 0%,#01134700 25%,#0113477a 58%,var(--tat-hero-navy,#011347) 100%)!important}
 }
+
+/* ===== Players and Franchise heroes on phones: shorter empty image band ===== */
+@media (max-width:767.98px){
+  .players-hero{--players-band-h:196px!important}
+  .franchise-hero{--franchise-band-h:196px!important}
+}
