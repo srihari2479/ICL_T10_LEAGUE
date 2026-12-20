@@ -1628,3 +1628,14 @@ dialog.tat-modal .tat-form__grid{grid-template-columns:1fr!important}
   .players-hero{--players-band-h:196px!important}
   .franchise-hero{--franchise-band-h:196px!important}
 }
+
+/* ===== Prize pool trophy: nudge up on desktop, down on phones ===== */
+@media (min-width:992px){.prize-pool__trophy{margin:-72px 0 -4px!important}}
+@media (max-width:991.98px){.prize-pool__trophy{margin:-22px 0 0!important}}
+
+/* ===== Prize pool on phones: bottom 20% of the trophy sits in the ₹1 CR row (size unchanged) ===== */
+@media (max-width:991.98px){
+  .prize-pool__trophy{margin:-22px 0 -42px!important;position:relative;z-index:0}
+  .prize-pool__amount,.prize-pool__label{position:relative;z-index:1}
+}
+@media (max-width:991.98px){.roadmap-steps{margin-bottom:48px!important}}
