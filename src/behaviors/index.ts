@@ -1,7 +1,7 @@
 import { createScope } from './scope';
 import { initFaq } from './faq';
 import { initReveal } from './reveal';
-import { initAboutLeague, initSquadSteps, initSelectionTrials, initRoadmap, initExplore, initFaqCta, initPlayersModules, initFranchiseModules } from './aboutLeague';
+import { initAboutLeague, initSquadSteps, initSelectionTrials, initRoadmap, initExplore, initFaqCta, initPlayersModules, initFranchiseModules, initSponsorModules } from './aboutLeague';
 import { initCountdown } from './countdown';
 import { initLed } from './led';
 import { initPackages, initCitySlots, initRoles, initJourney } from './franchise';
@@ -24,6 +24,7 @@ export function initPageBehaviors() {
     initFaqCta(scope),
     initPlayersModules(scope),
     initFranchiseModules(scope),
+    initSponsorModules(scope),
     initCountdown(scope),
     initLed(scope),
     initPackages(scope),

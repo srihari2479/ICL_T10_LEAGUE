@@ -129,3 +129,9 @@ export function initFranchiseModules(scope: Scope) {
   els.forEach((el) => revealOnce(scope, el, 'fr-pending', 'fr-in', 0.12));
   return () => els.forEach((el) => el.classList.remove('fr-pending', 'fr-in'));
 }
+
+export function initSponsorModules(scope: Scope) {
+  const els = Array.from(document.querySelectorAll<HTMLElement>('.sp-tiers,.sp-reach,.sp-deal'));
+  els.forEach((el) => revealOnce(scope, el, 'sp-pending', 'sp-in', 0.12));
+  return () => els.forEach((el) => el.classList.remove('sp-pending', 'sp-in'));
+}
