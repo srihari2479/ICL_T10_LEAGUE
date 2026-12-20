@@ -1615,3 +1615,10 @@ dialog.tat-modal .tat-form__grid{grid-template-columns:1fr!important}
 }
 .ab-season__logo{height:64px!important;width:auto!important}
 @media (max-width:480px){.ab-season__dates{font-size:clamp(28px,9vw,40px)!important;flex-wrap:wrap}}
+
+/* ===== Home hero on phones: shorter image, headline sits on it, soft fade into navy ===== */
+@media (max-width:767.98px){
+  :root{--tat-hero-media-h:clamp(300px,82vw,400px)}
+  .hero{padding-top:calc(var(--tat-hero-media-h) * .5)!important}
+  .hero__overlay{background:linear-gradient(180deg,#0113472e 0%,#01134700 25%,#0113477a 58%,var(--tat-hero-navy,#011347) 100%)!important}
+}
