@@ -206,14 +206,21 @@ export function PickTeam() {
   const { city, setCity } = useContext(TeamCtx);
   return (
     <>
-      <div className="ts-pick-controls">
-        <label className="visually-hidden" htmlFor="ts-pick-city">Choose your team</label>
-        <select id="ts-pick-city" value={city} onChange={(e) => setCity(e.target.value)}>
-          {Object.entries(CITIES).map(([state, list]) => (
-            <optgroup key={state} label={state}>{list.map((c) => (<option key={c}>{c}</option>))}</optgroup>
-          ))}
-        </select>
-        <SponsorTeamLink>Sponsor this Team →</SponsorTeamLink>
+      <div className="ts-pick">
+        {Object.entries(CITIES).map(([state, list]) => (
+          <div className="ts-pick__group" key={state}>
+            <h3>{state}</h3>
+            <div role="group" aria-label={`${state} teams`}>
+              {list.map((c) => (
+                <button key={c} type="button" aria-pressed={city === c} onClick={() => setCity(c)}>{c}</button>
+              ))}
+            </div>
+          </div>
+        ))}
+        <div className="ts-pick__go">
+          <span>Selected team<strong>{city}</strong></span>
+          <SponsorTeamLink>Sponsor this team</SponsorTeamLink>
+        </div>
       </div>
       <a className="ts-call" href="mailto:operations@iclt10cricket.com">Email operations@iclt10cricket.com →</a>
     </>
@@ -413,7 +420,22 @@ export function RegistrationForm() {
   };
 
   return (
-    <div className="tat-container" style={{ paddingTop: 'calc(var(--tat-header-h, 125px) + 32px)', paddingBottom: 72, maxWidth: 760 }}>
+    <div className="reg-shell">
+      <aside className="reg-aside">
+        <div className="reg-aside__inner">
+          <p className="reg-aside__tag">Season 1 · 25 Feb to 7 Mar 2027</p>
+          <h1 className="reg-aside__title">Your place in the league starts here</h1>
+          <p className="reg-aside__lead">Register once. Verified players are told their district hub and trial dates as soon as they are fixed.</p>
+          <ol className="reg-aside__steps">
+            <li><i className="bi bi-pencil-square"></i><div><strong>Register</strong><small>Pick your pathway and role</small></div></li>
+            <li><i className="bi bi-patch-check-fill"></i><div><strong>Get verified</strong><small>Identity, age and follower checks</small></div></li>
+            <li><i className="bi bi-geo-alt-fill"></i><div><strong>District trials</strong><small>Show your cricket in your hub</small></div></li>
+            <li><i className="bi bi-trophy-fill"></i><div><strong>Auction, 25 to 30 Jan</strong><small>Franchises pick their squads</small></div></li>
+          </ol>
+          <img className="reg-aside__trophy" src="/images/about/icl-trophy.webp" alt="" width="900" height="835" loading="lazy" />
+        </div>
+      </aside>
+      <div className="reg-main">
       {done ? (
         <div className="tat-form-success" tabIndex={-1}>
           <svg className="tat-form-success__icon" viewBox="0 0 48 48" width="56" height="56" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="22" fill="#ff5500" /><path d="M14 24.5l7 7 13-14" fill="none" stroke="#011238" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" /></svg>
@@ -423,7 +445,7 @@ export function RegistrationForm() {
         </div>
       ) : (
         <>
-          <h2 className="tat-modal__title" style={{ marginRight: 0 }}>Register as an ICL T10 Player</h2>
+          <h2 className="reg-main__title">Register as an ICL T10 player</h2>
           <p className="tat-modal__intro">Choose your pathway and register once. Verified players are told their district hub and trial dates as soon as they are fixed.</p>
           <form ref={formRef} className="tat-form tat-form--register" data-form-name="register" noValidate onSubmit={onSubmit} onInput={onChange} onChange={onChange}>
             <div className="tat-form__grid">
@@ -487,6 +509,7 @@ export function RegistrationForm() {
           </form>
         </>
       )}
+      </div>
     </div>
   );
 }

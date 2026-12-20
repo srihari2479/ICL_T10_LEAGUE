@@ -7,7 +7,7 @@ export const meta = { title: "Player Registration | ICL T10", description: "Regi
 export default function PlayerRegistrationPage() {
   return (
     <>
-      <h1 className="visually-hidden">Player Registration</h1><RegistrationForm />
+      <RegistrationForm />
     </>
   );
 }
