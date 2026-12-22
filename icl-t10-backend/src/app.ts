@@ -7,6 +7,8 @@ import { ZodError } from 'zod';
 import type { Db } from 'mongodb';
 import { Config, config as defaultConfig } from './config.js';
 import { AppError } from './shared/errors.js';
+import { registerAuth } from './plugins/auth.js';
+import { authRoutes } from './modules/auth/routes.js';
 
 declare module 'fastify' {
   interface FastifyInstance {
@@ -32,6 +34,8 @@ export async function buildApp(opts: BuildOpts): Promise<FastifyInstance> {
   await app.register(cookie);
   await app.register(rateLimit, { global: true, max: 300, timeWindow: '1 minute' });
 
+  await registerAuth(app);
+
   app.setErrorHandler((err: any, _req, reply) => {
     if (err instanceof ZodError) {
       return reply.status(400).send({ error: { code: 'VALIDATION', message: 'Invalid input', details: err.issues } });
@@ -47,6 +51,7 @@ export async function buildApp(opts: BuildOpts): Promise<FastifyInstance> {
   await app.register(
     async (api) => {
       api.get('/health', async () => ({ ok: true }));
+      await api.register(authRoutes);
     },
     { prefix: '/api/v1' },
   );
