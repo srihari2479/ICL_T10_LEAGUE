@@ -441,12 +441,14 @@ export function RegistrationForm() {
           <svg className="tat-form-success__icon" viewBox="0 0 48 48" width="56" height="56" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="22" fill="#ff5500" /><path d="M14 24.5l7 7 13-14" fill="none" stroke="#011238" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" /></svg>
           <h2 className="tat-form-success__title">You are registered.</h2>
           <p className="tat-form-success__text">We will contact you about verification, your district hub and trial dates as soon as they are fixed.</p>
-          <a className="tat-btn tat-btn--primary" href="/players">Back to Players</a>
+          <a className="tat-btn tat-btn--primary" href="/login?as=player&next=/portal">Continue your application</a>
+          <p className="reg-success__alt"><a href="/players">Back to Players</a></p>
         </div>
       ) : (
         <>
           <h2 className="reg-main__title">Register as an ICL T10 player</h2>
           <p className="tat-modal__intro">Choose your pathway and register once. Verified players are told their district hub and trial dates as soon as they are fixed.</p>
+          <p className="reg-main__portal">Want to upload documents and track your application online? <a href="/login?as=player&next=/portal">Apply in the player portal</a></p>
           <form ref={formRef} className="tat-form tat-form--register" data-form-name="register" noValidate onSubmit={onSubmit} onInput={onChange} onChange={onChange}>
             <div className="tat-form__grid">
               <RegField id="regName" name="Last Name" label="Full Name" wide attrs={{ autoComplete: 'name', maxLength: '80' }} />

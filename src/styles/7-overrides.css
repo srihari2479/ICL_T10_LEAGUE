@@ -1639,3 +1639,8 @@ dialog.tat-modal .tat-form__grid{grid-template-columns:1fr!important}
   .prize-pool__amount,.prize-pool__label{position:relative;z-index:1}
 }
 @media (max-width:991.98px){.roadmap-steps{margin-bottom:48px!important}}
+
+/* Header: player and brand login entry */
+.site-nav__login{color:#fff;font-weight:600;font-size:15px;text-decoration:none;padding:10px 8px;white-space:nowrap}
+.site-nav__login:hover,.site-nav__login:focus-visible{color:var(--tat-orange)}
+.reg-main__portal{margin:0 0 4px;font-size:14px;color:#4a5878}.reg-main__portal a{color:#ff5500;font-weight:700;text-decoration:underline;text-underline-offset:2px}.reg-main__portal a:hover{color:#011238}.reg-success__alt{margin:16px 0 0;font-size:14px}.reg-success__alt a{color:#011238;font-weight:600;text-decoration:underline}

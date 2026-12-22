@@ -157,6 +157,7 @@ export default function Header() {
                 })}
               </ul>
               <div className="site-nav__actions">
+                <Link className="site-nav__login" to="/login">Log in</Link>{' '}
                 {SHOW_PARTNER_BUTTON.includes(path) && (<><Link className="tat-btn tat-btn--outline site-nav__partner" to="/partnerships">Partner With Us</Link>{' '}</>)}
                 <a className="tat-btn tat-btn--primary" href={cta.href} data-form={cta.form}>{cta.label}</a>
               </div>
