@@ -18,3 +18,14 @@ describe('health and db', () => {
     expect(idx.some((i) => i.key.identifier === 1 && i.unique)).toBe(true);
   });
 });
+
+describe('cors', () => {
+  it('allows the browser to preflight PUT, PATCH and DELETE from the web app', async () => {
+    for (const method of ['PUT', 'PATCH', 'DELETE']) {
+      const r = await t.app.inject({ method: 'OPTIONS', url: '/api/v1/players/me', headers: { origin: 'http://localhost:3001', 'access-control-request-method': method, 'access-control-request-headers': 'authorization,content-type' } });
+      expect(r.statusCode).toBe(204);
+      expect(r.headers['access-control-allow-methods']).toContain(method);
+      expect(r.headers['access-control-allow-origin']).toBe('http://localhost:3001');
+    }
+  });
+});

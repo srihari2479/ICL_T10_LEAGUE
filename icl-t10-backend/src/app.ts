@@ -34,7 +34,7 @@ export async function buildApp(opts: BuildOpts): Promise<FastifyInstance> {
   app.decorate('cfg', cfg);
 
   await app.register(helmet);
-  await app.register(cors, { origin: cfg.corsOrigin, credentials: true });
+  await app.register(cors, { origin: cfg.corsOrigin, credentials: true, methods: ['GET', 'HEAD', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'] });
   await app.register(cookie);
   await app.register(rateLimit, { global: true, max: 300, timeWindow: '1 minute' });
 
