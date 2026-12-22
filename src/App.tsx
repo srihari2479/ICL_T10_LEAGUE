@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, type ComponentType } from 'react';
+import { lazy, Suspense, useEffect, useLayoutEffect, type ComponentType } from 'react';
 import { Routes, Route, useLocation, useNavigate } from 'react-router-dom';
 import Header from './components/Header';
 import Footer from './components/Footer';
@@ -26,6 +26,9 @@ import Cookie, * as CookieM from './pages/Cookie';
 import Disclaimer, * as DisclaimerM from './pages/Disclaimer';
 import Refund, * as RefundM from './pages/Refund';
 import NotFound, * as NotFoundM from './pages/NotFound';
+
+// Login, player dashboard and admin console load on demand so the marketing site stays light.
+const PortalApp = lazy(() => import('./portal/PortalApp'));
 
 interface PageModule { mainClass: string; mainStyle?: React.CSSProperties; meta: { title: string; description: string } }
 interface PageDef { Page: ComponentType; m: PageModule }
@@ -88,7 +91,7 @@ function PageView({ page }: { page: PageDef }) {
 
 export default function App() {
   const navigate = useNavigate();
-  const { search } = useLocation();
+  const { search, pathname } = useLocation();
 
   useEffect(() => { setNavigator((p) => navigate(p)); return initForms(); }, [navigate]);
 
@@ -119,6 +122,10 @@ export default function App() {
     document.addEventListener('click', onClick, { capture: true });
     return () => document.removeEventListener('click', onClick, { capture: true });
   }, [navigate]);
+
+  if (/^\/(login|portal|admin)(\/|$)/.test(pathname)) {
+    return <Suspense fallback={<div style={{ minHeight: '100vh', background: '#011238' }} />}><PortalApp /></Suspense>;
+  }
 
   const coming = new URLSearchParams(search).get('page') === 'news' ? PAGES.csNews : PAGES.csSeason;
 
