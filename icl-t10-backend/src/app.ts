@@ -10,6 +10,7 @@ import { AppError } from './shared/errors.js';
 import { registerAuth } from './plugins/auth.js';
 import { authRoutes } from './modules/auth/routes.js';
 import { adminUserRoutes } from './modules/admin-users/routes.js';
+import { enquiryRoutes } from './modules/enquiries/routes.js';
 
 declare module 'fastify' {
   interface FastifyInstance {
@@ -54,6 +55,7 @@ export async function buildApp(opts: BuildOpts): Promise<FastifyInstance> {
       api.get('/health', async () => ({ ok: true }));
       await api.register(authRoutes);
       await api.register(adminUserRoutes);
+      await api.register(enquiryRoutes);
     },
     { prefix: '/api/v1' },
   );
