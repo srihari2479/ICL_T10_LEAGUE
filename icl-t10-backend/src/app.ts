@@ -11,6 +11,7 @@ import { registerAuth } from './plugins/auth.js';
 import { authRoutes } from './modules/auth/routes.js';
 import { adminUserRoutes } from './modules/admin-users/routes.js';
 import { enquiryRoutes } from './modules/enquiries/routes.js';
+import { playerRoutes } from './modules/players/routes.js';
 
 declare module 'fastify' {
   interface FastifyInstance {
@@ -56,6 +57,7 @@ export async function buildApp(opts: BuildOpts): Promise<FastifyInstance> {
       await api.register(authRoutes);
       await api.register(adminUserRoutes);
       await api.register(enquiryRoutes);
+      await api.register(playerRoutes);
     },
     { prefix: '/api/v1' },
   );
