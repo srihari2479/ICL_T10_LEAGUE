@@ -1,3 +1,6 @@
+// Load .env when present (Node 20.12+). Real environment variables win.
+try { process.loadEnvFile(); } catch { /* no .env file */ }
+
 export interface Config {
   port: number;
   nodeEnv: string;
