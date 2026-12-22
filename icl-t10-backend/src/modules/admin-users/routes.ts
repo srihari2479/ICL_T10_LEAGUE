@@ -1,4 +1,5 @@
 import type { FastifyInstance } from 'fastify';
+import { ObjectId } from 'mongodb';
 import { createAdminSchema, loginSchema, mfaSchema, patchAdminSchema } from './schema.js';
 import { checkMfa, checkPassword, createAdmin, patchAdmin, publicAdmin, toPrincipal } from './service.js';
 import { signAccess } from '../../plugins/auth.js';
@@ -52,6 +53,9 @@ export async function adminUserRoutes(app: FastifyInstance) {
 
   app.get('/admin/audit', { preHandler: main }, async (req) => {
     const { limit = '50' } = req.query as { limit?: string };
-    return { items: await app.db.collection('audit_logs').find().sort({ at: -1 }).limit(Math.min(Number(limit) || 50, 200)).toArray() };
+    const items = await app.db.collection('audit_logs').find().sort({ at: -1 }).limit(Math.min(Number(limit) || 50, 200)).toArray();
+    const ids = [...new Set(items.map((i) => i.actorId).filter((x) => ObjectId.isValid(x)))].map((x) => new ObjectId(x));
+    const names = new Map((await app.db.collection('admin_users').find({ _id: { $in: ids } }).toArray()).map((a) => [String(a._id), a.name as string]));
+    return { items: items.map((i) => ({ ...i, actorName: names.get(i.actorId) ?? (i.actorRole === 'system' ? 'System' : undefined) })) };
   });
 }
