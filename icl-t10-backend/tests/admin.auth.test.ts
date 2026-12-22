@@ -56,6 +56,13 @@ describe('admin auth and rbac', () => {
     expect(l.statusCode).toBe(401);
   });
 
+  it('a disabled admin\'s existing access token stops working immediately', async () => {
+    const a = await makeAdmin(t.app, t.db, 'tournament');
+    expect((await t.app.inject({ method: 'GET', url: '/api/v1/admin/me', headers: auth(a.token) })).statusCode).toBe(200);
+    await t.app.inject({ method: 'PATCH', url: `/api/v1/admin/users/${a.id}`, headers: auth(main.token), payload: { disabled: true } });
+    expect((await t.app.inject({ method: 'GET', url: '/api/v1/admin/me', headers: auth(a.token) })).statusCode).toBe(401);
+  });
+
   it('rejects weak passwords and duplicate emails', async () => {
     const weak = await t.app.inject({ method: 'POST', url: '/api/v1/admin/users', headers: auth(main.token), payload: { email: 'w@icl.local', name: 'Weak', password: 'short', adminType: 'media' } });
     expect(weak.statusCode).toBe(400);

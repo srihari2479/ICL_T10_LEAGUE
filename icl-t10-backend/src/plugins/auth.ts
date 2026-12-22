@@ -1,5 +1,6 @@
 import jwt from '@fastify/jwt';
 import type { FastifyInstance, FastifyReply, FastifyRequest } from 'fastify';
+import { ObjectId } from 'mongodb';
 import { unauthorized } from '../shared/errors.js';
 
 export type Role = 'player' | 'franchise' | 'sponsor' | 'fan' | 'admin' | 'main_admin';
@@ -33,6 +34,11 @@ export async function registerAuth(app: FastifyInstance): Promise<void> {
       throw unauthorized();
     }
     if (req.user.typ !== 'access') throw unauthorized();
+    if (req.user.role === 'admin' || req.user.role === 'main_admin') {
+      // Admin access ends the moment an account is disabled, not when the token expires.
+      const a = await app.db.collection('admin_users').findOne({ _id: new ObjectId(req.user.sub) }, { projection: { disabled: 1 } });
+      if (!a || a.disabled) throw unauthorized();
+    }
     req.principal = { id: req.user.sub, role: req.user.role, adminType: req.user.adminType };
   });
 }
