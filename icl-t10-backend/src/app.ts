@@ -9,6 +9,7 @@ import { Config, config as defaultConfig } from './config.js';
 import { AppError } from './shared/errors.js';
 import { registerAuth } from './plugins/auth.js';
 import { authRoutes } from './modules/auth/routes.js';
+import { adminUserRoutes } from './modules/admin-users/routes.js';
 
 declare module 'fastify' {
   interface FastifyInstance {
@@ -52,6 +53,7 @@ export async function buildApp(opts: BuildOpts): Promise<FastifyInstance> {
     async (api) => {
       api.get('/health', async () => ({ ok: true }));
       await api.register(authRoutes);
+      await api.register(adminUserRoutes);
     },
     { prefix: '/api/v1' },
   );
