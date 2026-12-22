@@ -16,7 +16,7 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
   return {
     port: Number(env.PORT ?? 4000),
     nodeEnv: env.NODE_ENV ?? 'development',
-    corsOrigin: (env.CORS_ORIGIN ?? 'http://localhost:5173').split(',').map((s) => s.trim()),
+    corsOrigin: (env.CORS_ORIGIN ?? 'http://localhost:3001,http://localhost:5173').split(',').map((s) => s.trim()),
     jwtSecret: env.JWT_SECRET ?? 'dev-only-secret-dev-only-secret-dev-only',
     mongoUri: env.MONGO_URI ?? '',
     uploadDir: env.UPLOAD_DIR ?? './uploads',

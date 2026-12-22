@@ -1,4 +1,5 @@
 import type { FastifyInstance, FastifyReply } from 'fastify';
+import { ObjectId } from 'mongodb';
 import { otpRequestSchema, otpVerifySchema } from './schema.js';
 import { createRefreshToken, REFRESH_TTL_MS, requestOtp, revokeRefreshToken, rotateRefreshToken, verifyOtp } from './service.js';
 import { signAccess } from '../../plugins/auth.js';
@@ -43,5 +44,8 @@ export async function authRoutes(app: FastifyInstance) {
     return { ok: true };
   });
 
-  app.get('/me', { preHandler: app.authenticate }, async (req) => ({ user: req.principal }));
+  app.get('/me', { preHandler: app.authenticate }, async (req) => {
+    const u = req.principal.role === 'admin' || req.principal.role === 'main_admin' ? null : await app.db.collection('users').findOne({ _id: new ObjectId(req.principal.id) });
+    return { user: req.principal, identifier: u?.identifier };
+  });
 }

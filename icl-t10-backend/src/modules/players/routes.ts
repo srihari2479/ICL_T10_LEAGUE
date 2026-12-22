@@ -2,7 +2,7 @@ import { createReadStream } from 'node:fs';
 import type { FastifyInstance } from 'fastify';
 import multipart from '@fastify/multipart';
 import { adminListSchema, docQuerySchema, draftSchema, statusChangeSchema, submitSchema } from './schema.js';
-import { addDocument, adminChangeStatus, adminGet, adminList, findDocument, getMine, saveDraft, submit } from './service.js';
+import { removeDocument, addDocument, adminChangeStatus, adminGet, adminList, findDocument, getMine, saveDraft, submit } from './service.js';
 import { requireAdmin, requireRole } from '../../plugins/rbac.js';
 import { badRequest } from '../../shared/errors.js';
 
@@ -19,6 +19,10 @@ export async function playerRoutes(app: FastifyInstance) {
     const buf = await file.toBuffer(); // throws 413 when over 5 MB
     const doc = await addDocument(app.db, app.cfg, req.principal.id, kind, file.filename, buf);
     return reply.status(201).send(doc);
+  });
+  app.delete('/players/me/documents/:docId', { preHandler: player }, async (req, reply) => {
+    await removeDocument(app.db, app.cfg, req.principal.id, (req.params as { docId: string }).docId);
+    return reply.status(204).send();
   });
   app.post('/players/me/submit', { preHandler: player }, async (req) => {
     submitSchema.parse(req.body);

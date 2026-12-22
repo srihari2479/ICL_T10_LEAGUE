@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto';
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdir, unlink, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { ObjectId, type Db } from 'mongodb';
 import type { Config } from '../../config.js';
@@ -74,6 +74,15 @@ export async function addDocument(db: Db, cfg: Config, userId: string, kind: str
   const doc = { id, kind, filename: safeName, mime: type.mime, size: buf.length, storedAs: stored, uploadedAt: new Date() };
   await db.collection('players').updateOne({ _id: p._id }, { $push: { documents: doc } as any, $set: { updatedAt: new Date() } });
   return publicDoc(doc);
+}
+
+export async function removeDocument(db: Db, cfg: Config, userId: string, docId: string) {
+  const p = await mine(db, userId);
+  const d = p?.documents?.find((x: any) => x.id === docId);
+  if (!p || !d) throw notFound('Document not found');
+  editableOrThrow(p);
+  await db.collection('players').updateOne({ _id: p._id }, { $pull: { documents: { id: docId } } as any, $set: { updatedAt: new Date() } });
+  await unlink(path.resolve(cfg.uploadDir, 'players', userId, d.storedAs)).catch(() => {});
 }
 
 export async function submit(db: Db, userId: string) {
