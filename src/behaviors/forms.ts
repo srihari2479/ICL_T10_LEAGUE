@@ -20,11 +20,31 @@ export const CITIES: Record<string, string[]> = {
   'Andhra Pradesh': ['Vizag Strikers', 'Amarawathi Titans', 'Rayalaseema Rangers', 'Godavari Kings'],
 };
 
-/** Replace this with a real API call. Resolve to show the success state; reject to show an error. */
+const API_BASE = ((import.meta.env.VITE_API_BASE_URL as string | undefined) || (import.meta.env.DEV ? 'http://localhost:4000/api/v1' : '/api/v1')).replace(/\/$/, '');
+
+/** Maps the modal's field names to the backend's enquiry schema (see icl-t10-backend/src/modules/enquiries/schema.ts). */
+function toEnquiry(kind: FormKind, d: Record<string, string>) {
+  const common = { name: d['Last Name'], email: d.Email, phone: d.Phone, consent: d.consent === 'yes' };
+  if (kind === 'enquiry') {
+    return { type: 'franchise', ...common, company: d.Company || '', preferredState: d.preferred_franchise, franchise: d.LEADCF8, note: d.LEADCF13 || '' };
+  }
+  if (kind === 'sponsor') {
+    return {
+      type: 'sponsor', ...common, brand: d.LEADCF12, designation: d.LEADCF16, category: d.LEADCF14, interest: d.LEADCF15,
+      budget: d.LEADCF9 || '', website: d.Website || '', objectives: d.LEADCF10, message: d.LEADCF11 || '',
+    };
+  }
+  return { type: 'contact', ...common, category: d.LEADCF19, organization: d.LEADCF18 || '', subject: d.LEADCF17, message: d.LEADCF11 || '' };
+}
+
+/** Sends the enquiry to the ICL T10 backend. Rejects on any non-2xx so the modal shows its error state. */
 export async function submitForm(kind: FormKind, data: Record<string, string>): Promise<void> {
-  // eslint-disable-next-line no-console
-  console.info('[ICL T10] form submitted (no backend connected):', kind, data);
-  await new Promise((r) => setTimeout(r, 450));
+  const res = await fetch(API_BASE + '/enquiries', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify(toEnquiry(kind, data)),
+  });
+  if (!res.ok) throw new Error('Enquiry failed: ' + res.status);
 }
 
 let navigateTo: (path: string) => void = (p) => window.location.assign(p);
