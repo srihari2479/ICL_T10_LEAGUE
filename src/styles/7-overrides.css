@@ -1644,3 +1644,4 @@ dialog.tat-modal .tat-form__grid{grid-template-columns:1fr!important}
 .site-nav__login{color:#fff;font-weight:600;font-size:15px;text-decoration:none;padding:10px 8px;white-space:nowrap}
 .site-nav__login:hover,.site-nav__login:focus-visible{color:var(--tat-orange)}
 .reg-main__portal{margin:0 0 4px;font-size:14px;color:#4a5878}.reg-main__portal a{color:#ff5500;font-weight:700;text-decoration:underline;text-underline-offset:2px}.reg-main__portal a:hover{color:#011238}.reg-success__alt{margin:16px 0 0;font-size:14px}.reg-success__alt a{color:#011238;font-weight:600;text-decoration:underline}
+.players-hero__login{margin:18px 0 0;color:#fff;font-size:15px;font-weight:500}.players-hero__login a{color:#ff9a5c;font-weight:700;text-decoration:underline;text-underline-offset:3px}.players-hero__login a:hover{color:#fff}
