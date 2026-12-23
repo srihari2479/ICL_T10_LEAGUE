@@ -119,7 +119,7 @@ export default function Header() {
         <div className="tat-container site-nav__inner">
           {' '}
           <Link className="navbar-brand site-nav__brand" to="/" aria-label="ICL T10 home">
-            {' '}<img className="site-nav__logo" src="/images/logo/icl-logo.webp" alt="ICL T10 logo" width="120" height="113" />{' '}
+            {' '}<img className="site-nav__logo" src="/images/logo/icl-logo.webp" alt="ICL T10 logo" width="120" height="67" />{' '}
           </Link>{' '}
           <div className="site-nav__mobile-actions d-lg-none">
             <a className="tat-btn tat-btn--primary tat-btn--sm d-none d-sm-inline-flex" href={cta.href} data-form={cta.form}>{cta.label}</a>{' '}
@@ -130,7 +130,7 @@ export default function Header() {
           <div className="offcanvas offcanvas-end site-offcanvas" tabIndex={-1} id="mainNav" aria-labelledby="mainNavLabel">
             <div className="offcanvas-header">
               <Link className="site-offcanvas__brand" to="/" aria-label="ICL T10 home">
-                {' '}<img src="/images/logo/icl-logo.webp" alt="ICL T10 logo" width="120" height="113" />{' '}
+                {' '}<img src="/images/logo/icl-logo.webp" alt="ICL T10 logo" width="120" height="67" />{' '}
               </Link>
               <p className="visually-hidden" id="mainNavLabel">Main menu</p>
               <button type="button" className="site-offcanvas__close" data-bs-dismiss="offcanvas" aria-label="Close navigation menu">

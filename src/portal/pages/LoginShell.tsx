@@ -5,7 +5,7 @@ export default function LoginShell({ headline, blurb, children, facts = true }: 
   return (
     <div className="pt-login">
       <aside className="pt-login__art">
-        <Link to="/" aria-label="ICL T10 home"><img src="/images/logo/icl-logo.webp" alt="ICL T10" width="84" height="79" /></Link>
+        <Link to="/" aria-label="ICL T10 home"><img src="/images/logo/icl-logo.webp" alt="ICL T10" width="150" height="84" /></Link>
         <div><h1>{headline}</h1><p>{blurb}</p></div>
         {facts ? (
           <div className="pt-login__facts">

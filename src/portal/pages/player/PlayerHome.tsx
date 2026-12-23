@@ -12,7 +12,7 @@ export function PortalTop({ who }: { who?: string }) {
   return (
     <header className="pt-top">
       <div className="pt-top__in">
-        <Link to="/" aria-label="ICL T10 website"><img src="/images/logo/icl-logo.webp" alt="ICL T10" width="42" height="40" /></Link>
+        <Link to="/" aria-label="ICL T10 website"><img src="/images/logo/icl-logo.webp" alt="ICL T10" width="72" height="40" /></Link>
         <span className="pt-top__sp" />
         {who && <span className="pt-top__who">Signed in as<br /><b style={{ color: '#fff' }}>{who}</b></span>}
         <Button variant="quiet" size="sm" onClick={signOut}>Sign out</Button>

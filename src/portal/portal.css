@@ -113,7 +113,7 @@ body.pt-lock{overflow:hidden}
 .pt-login{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);min-height:100vh}
 .pt-login__art{position:relative;background:var(--navy) url(/images/banners/hero.webp) center/cover;color:#fff;padding:40px 56px;display:flex;flex-direction:column;justify-content:space-between;isolation:isolate}
 .pt-login__art::before{content:"";position:absolute;inset:0;background:linear-gradient(160deg,rgba(1,18,56,.86),rgba(1,18,56,.55) 55%,rgba(1,18,56,.92));z-index:-1}
-.pt-login__art img{width:84px;height:auto}
+.pt-login__art img{width:150px;height:auto}
 .pt-login__art h1{font-family:var(--tat-font-heading,Anton,sans-serif);font-weight:400;font-size:clamp(44px,5.4vw,76px);line-height:1.02;letter-spacing:.01em;max-width:11ch}
 .pt-login__art p{max-width:38ch;color:#cfd9f1;margin-top:16px;font-size:16px}
 .pt-login__facts{display:flex;gap:28px;flex-wrap:wrap;font-size:14px;color:#cfd9f1}
@@ -201,7 +201,7 @@ body.pt-lock{overflow:hidden}
 .pt-admin{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100vh}
 .pt-side{background:var(--navy);color:#cfd9f1;display:flex;flex-direction:column;padding:18px 14px;position:sticky;top:0;height:100vh}
 .pt-side__brand{display:flex;gap:10px;align-items:center;padding:4px 8px 18px;color:#fff;text-decoration:none}
-.pt-side__brand img{width:44px;height:auto}.pt-side__brand b{font-family:var(--tat-font-heading,Anton,sans-serif);font-weight:400;font-size:20px;letter-spacing:.03em;line-height:1}.pt-side__brand small{display:block;color:#8fa2cf;font-size:11.5px;margin-top:3px}
+.pt-side__brand img{width:76px;height:auto}.pt-side__brand b{font-family:var(--tat-font-heading,Anton,sans-serif);font-weight:400;font-size:20px;letter-spacing:.03em;line-height:1}.pt-side__brand small{display:block;color:#8fa2cf;font-size:11.5px;margin-top:3px}
 .pt-nav{display:flex;flex-direction:column;gap:3px}
 .pt-nav a{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:10px;color:#cfd9f1;text-decoration:none;font-weight:500;font-size:14.5px}
 .pt-nav a i{font-size:17px;width:20px}.pt-nav a:hover{background:rgba(255,255,255,.08);color:#fff}

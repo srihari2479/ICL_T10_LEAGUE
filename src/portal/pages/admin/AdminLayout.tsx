@@ -54,7 +54,7 @@ export default function AdminLayout() {
         <a className="skip" href="#main">Skip to content</a>
         <div className={`pt-scrim ${open ? 'is-open' : ''}`} onClick={() => setOpen(false)} />
         <aside className={`pt-side ${open ? 'is-open' : ''}`} aria-label="Admin navigation">
-          <Link to="/admin" className="pt-side__brand"><img src="/images/logo/icl-logo.webp" alt="" width="44" height="41" /><span><b>ICL T10</b><small>Admin console</small></span></Link>
+          <Link to="/admin" className="pt-side__brand"><img src="/images/logo/icl-logo.webp" alt="" width="76" height="42" /><span><b>ICL T10</b><small>Admin console</small></span></Link>
           <nav className="pt-nav">
             {items.map((i) => (
               <NavLink key={i.to} to={i.to} end={i.end}>
