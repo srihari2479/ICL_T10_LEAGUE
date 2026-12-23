@@ -10,15 +10,8 @@ const NAV = [
   { href: '/venues', label: 'Venues' },
   { href: '/about', label: 'About' },
 ];
-const PARTNER_LINKS = [
-  { href: '/partnerships', label: 'Partnerships' },
-  { href: '/sponsorship', label: 'Sponsorship' },
-  { href: '/team-sponsorship', label: 'Team Sponsorship' },
-  { href: '/creator-campaigns', label: 'Creator Campaigns' },
-  { href: '/media-partners', label: 'Media Partners' },
-  { href: '/venues', label: 'Venue Partners' },
-  { href: '/partnerships#sponsor-form', label: 'Partner Enquiry', form: 'sponsor' },
-];
+/** Pages that belong to the Partnerships hub, so the single nav item stays highlighted on them. */
+const PARTNER_PAGES = ['/sponsorship', '/team-sponsorship', '/creator-campaigns', '/media-partners'];
 const VENUE_LINKS = [
   { href: '/venues', label: 'All Venues' },
   { href: '/amaravati', label: 'Amaravati' },
@@ -80,6 +73,7 @@ function activeHref(path: string, search: string) {
     const [n, q] = e.href.split('?');
     if (q !== undefined) { if (p === n && search === '?' + q) return e.href; continue; }
     if (p === n || (n !== '/' && p.startsWith(n + '/'))) return e.href;
+    if (n === '/partnerships' && PARTNER_PAGES.includes(p)) return e.href;
   }
   return null;
 }
@@ -146,8 +140,7 @@ export default function Header() {
             <div className="offcanvas-body">
               <ul className="navbar-nav site-nav__menu">
                 {NAV.map((e) => {
-                  if (e.href === '/partnerships') return <Dropdown key={e.href} path={path} label="Partnerships" id="partnershipNavLinks" links={PARTNER_LINKS} />;
-                  if (e.href === '/venues') return <Dropdown key={e.href} path={path} label="Venues" id="venueNavLinks" links={VENUE_LINKS} />;
+                                  if (e.href === '/venues') return <Dropdown key={e.href} path={path} label="Venues" id="venueNavLinks" links={VENUE_LINKS} />;
                   const on = e.href === active;
                   return (
                     <li className="nav-item" key={e.href}>
