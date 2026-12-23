@@ -46,6 +46,16 @@ export default function Enquiries() {
     finally { setBusy(false); }
   }
 
+  async function startDeal() {
+    if (!sel) return;
+    setBusy(true);
+    try {
+      const d = await api<{ _id: string }>('/admin/deals', { method: 'POST', body: { enquiryId: sel._id } });
+      toast('Deal started'); reloadStats(); nav(`/admin/deals?open=${d._id}`);
+    } catch (e) { toast((e as ApiError).message, 'bad'); }
+    finally { setBusy(false); }
+  }
+
   async function patch(body: { status?: string; assignedTo?: string; note?: string }, ok: string) {
     if (!sel) return;
     setBusy(true);
@@ -113,6 +123,13 @@ export default function Enquiries() {
                 <h3>Franchise onboarding</h3>
                 <p className="pt-hint" style={{ marginBottom: 10 }}>Turn this enquiry into a franchise record with a checklist, documents and an approval step.</p>
                 <Button onClick={startOnboarding} loading={busy}>Start onboarding</Button>
+              </section>
+            )}
+            {sel.type === 'sponsor' && can.deals(me) && (
+              <section className="pt-sec">
+                <h3>Sponsor deal</h3>
+                <p className="pt-hint" style={{ marginBottom: 10 }}>Turn this enquiry into a deal: qualify, send a proposal, collect the contract and first payment.</p>
+                <Button onClick={startDeal} loading={busy}>Start deal</Button>
               </section>
             )}
             <section className="pt-sec">

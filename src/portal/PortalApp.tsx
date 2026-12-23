@@ -12,6 +12,7 @@ import Enquiries from './pages/admin/Enquiries';
 import Players from './pages/admin/Players';
 import Franchises from './pages/admin/Franchises';
 import Approvals from './pages/admin/Approvals';
+import Deals from './pages/admin/Deals';
 import Admins from './pages/admin/Admins';
 import Audit from './pages/admin/Audit';
 
@@ -38,6 +39,7 @@ export default function PortalApp() {
               <Route path="enquiries" element={<Enquiries />} />
               <Route path="players" element={<Players />} />
               <Route path="franchises" element={<Franchises />} />
+              <Route path="deals" element={<Deals />} />
               <Route path="approvals" element={<Approvals />} />
               <Route path="admins" element={<Admins />} />
               <Route path="audit" element={<Audit />} />

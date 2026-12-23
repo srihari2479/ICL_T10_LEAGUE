@@ -5,7 +5,7 @@ import { Button, Chip, Dialog, Empty, ErrorState, fmtDateTime, Pager, SkeletonRo
 import { useAdmin } from './ctx';
 
 interface Approval { _id: string; type: string; entity: string; entityId: string; summary: string; status: string; requestedBy: string; requestedByName?: string; requestedAt: string; decidedByName?: string; decidedAt?: string; reason?: string; canDecide: boolean }
-const TYPE: Record<string, string> = { 'franchise.activate': 'Franchise activation' };
+const TYPE: Record<string, string> = { 'franchise.activate': 'Franchise activation', 'sponsor.proposal': 'Sponsor proposal' };
 const FILTERS = ['PENDING', 'APPROVED', 'REJECTED', 'CANCELLED'];
 type Act = { kind: 'approve' | 'reject' | 'cancel'; a: Approval };
 
@@ -54,7 +54,7 @@ export default function Approvals() {
                 <tbody>
                   {data.items.map((a) => (
                     <tr key={a._id}>
-                      <td className="who"><b>{a.summary}</b><small>{TYPE[a.type] ?? a.type} · {timeAgo(a.requestedAt)}{a.entity === 'franchise' && <> · <Link to={`/admin/franchises?open=${a.entityId}`}>Open franchise</Link></>}</small></td>
+                      <td className="who"><b>{a.summary}</b><small>{TYPE[a.type] ?? a.type} · {timeAgo(a.requestedAt)}{a.entity === 'franchise' && <> · <Link to={`/admin/franchises?open=${a.entityId}`}>Open franchise</Link></>}{a.entity === 'sponsor_deal' && <> · <Link to={`/admin/deals?open=${a.entityId}`}>Open deal</Link></>}</small></td>
                       <td>{a.requestedByName ?? 'Admin'}</td>
                       <td><Chip status={a.status} />{a.decidedByName && <span className="sub" title={a.decidedAt ? fmtDateTime(a.decidedAt) : undefined}>by {a.decidedByName}</span>}{a.reason && <span className="sub">“{a.reason}”</span>}</td>
                       <td>

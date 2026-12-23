@@ -42,6 +42,7 @@ export default function AdminLayout() {
     { to: '/admin/enquiries', icon: 'bi-inbox', label: 'Enquiries', show: can.enquiries(me), count: newEnq },
     { to: '/admin/players', icon: 'bi-people', label: 'Players', show: can.players(me), count: review },
     { to: '/admin/franchises', icon: 'bi-flag', label: 'Franchises', show: can.franchises(me) },
+    { to: '/admin/deals', icon: 'bi-briefcase', label: 'Sponsor deals', show: can.deals(me) },
     { to: '/admin/approvals', icon: 'bi-patch-check', label: 'Approvals', show: true, count: pendingApprovals },
     { to: '/admin/admins', icon: 'bi-shield-lock', label: 'Admin team', show: can.admins(me) },
     { to: '/admin/audit', icon: 'bi-journal-text', label: 'Audit log', show: can.admins(me) },
