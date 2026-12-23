@@ -18,5 +18,6 @@ export const can = {
   enquiries: (m: Me) => m.role === 'main_admin' || ['franchise', 'sponsorship', 'support'].includes(m.adminType ?? ''),
   players: (m: Me) => m.role === 'main_admin' || m.adminType === 'player_ops',
   franchises: (m: Me) => m.role === 'main_admin' || m.adminType === 'franchise',
+  deals: (m: Me) => m.role === 'main_admin' || m.adminType === 'sponsorship',
   admins: (m: Me) => m.role === 'main_admin',
 };
