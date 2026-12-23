@@ -1645,3 +1645,59 @@ dialog.tat-modal .tat-form__grid{grid-template-columns:1fr!important}
 .site-nav__login:hover,.site-nav__login:focus-visible{color:var(--tat-orange)}
 .reg-main__portal{margin:0 0 4px;font-size:14px;color:#4a5878}.reg-main__portal a{color:#ff5500;font-weight:700;text-decoration:underline;text-underline-offset:2px}.reg-main__portal a:hover{color:#011238}.reg-success__alt{margin:16px 0 0;font-size:14px}.reg-success__alt a{color:#011238;font-weight:600;text-decoration:underline}
 .players-hero__login{margin:18px 0 0;color:#fff;font-size:15px;font-weight:500}.players-hero__login a{color:#ff9a5c;font-weight:700;text-decoration:underline;text-underline-offset:3px}.players-hero__login a:hover{color:#fff}
+/* Partnerships hub: compact hero + clean cards that overlap its bottom edge, so everything fits one screen */
+.UCX3CW_hero.pw-herosec{padding:75px 0 165px}
+.UCX3CW_hero.pw-herosec .pw-hero{display:block}
+.pw-hero__copy{display:flex;flex-wrap:wrap;align-items:center;gap:0 28px}
+.pw-hero__copy h1,.pw-hero__copy p{flex:0 0 100%}
+.UCX3CW_hero.pw-herosec h1{font-size:clamp(34px,4.2vw,60px);margin:0 0 10px}
+.UCX3CW_hero.pw-herosec h1 br{display:none}
+.UCX3CW_hero.pw-herosec .pw-hero__copy p{max-width:760px;margin:0 0 18px;font-size:16px}
+.pw-hero__copy .sp-stats{margin:0}
+.pw-hero__copy .sp-stats{display:flex;gap:10px;flex-wrap:nowrap}
+.pw-hero__copy .sp-stats li{padding:8px 14px;min-width:0}
+.pw-hero__copy .sp-stats strong{font-size:26px}
+.pw-hero__copy .sp-stats span{font-size:12.5px;white-space:nowrap}
+.pw-hero__copy .UCX3CW_actions{margin:0;flex-wrap:nowrap;gap:12px}
+.pw-hero__copy .UCX3CW_actions .tat-btn,.pw-hero__copy .UCX3CW_outlineButton{height:52px;padding:0 24px;font-size:16px;white-space:nowrap;display:inline-flex;align-items:center}
+.pw-hero__label{margin:28px 0 0;font-size:15px;font-weight:600;color:#ffd2b8;max-width:none}
+.pw-ways{position:relative;z-index:2;margin-top:-100px;padding-bottom:0;background:linear-gradient(#0000 100px,#eef4fe 100px)}
+.pw-ways__grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.pw-card{position:relative;display:flex;align-items:center;gap:16px;height:100%;min-height:92px;padding:14px 60px 14px 16px;border-radius:16px;background:#fff;border:1px solid #e1e8f5;color:#011238;text-decoration:none;box-shadow:0 12px 32px #01123824;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+.pw-card:hover{transform:translateY(-4px);border-color:#ff5500;box-shadow:0 18px 40px #0112382e;color:#011238}
+.pw-card:focus-visible{outline:3px solid #ff5500;outline-offset:3px}
+.pw-card__icon{flex:none;display:grid;place-items:center;width:52px;height:52px;border-radius:14px;background:#fff1e8;color:#ff5500;font-size:24px;transition:background .2s,color .2s}
+.pw-card:hover .pw-card__icon{background:#ff5500;color:#fff}
+.pw-card__text{display:flex;flex-direction:column;gap:3px;min-width:0}
+.pw-card__text strong{font-size:17px;font-weight:700;line-height:1.25;color:#011238}
+.pw-card__text small{font-size:13.5px;line-height:1.45;color:#5a6480}
+.pw-card__go{position:absolute;right:16px;top:50%;width:34px;height:34px;margin-top:-17px;border-radius:50%;display:grid;place-items:center;background:#f1f5fc;color:#011238;transition:background .2s,color .2s,transform .2s}
+.pw-card:hover .pw-card__go{background:#ff5500;color:#fff;transform:translateX(3px)}
+.pw-card--cta{background:linear-gradient(150deg,#011238,#0d2b60);border-color:#011238}
+.pw-card--cta .pw-card__text strong{color:#fff}.pw-card--cta .pw-card__text small{color:#c9d6f2}
+.pw-card--cta .pw-card__icon{background:#ff5500;color:#fff}.pw-card--cta .pw-card__go{background:#ffffff1f;color:#fff}
+.pw-card--cta:hover{color:#fff}
+@media (max-width:1199.98px){.pw-ways__grid{grid-template-columns:repeat(2,minmax(0,1fr))}.pw-hero__copy{row-gap:16px}.pw-hero__copy .sp-stats{flex-wrap:wrap}}
+@media (max-width:767.98px){.UCX3CW_hero.pw-herosec{padding:32px 0 88px}.pw-ways{margin-top:-60px;background:linear-gradient(#0000 60px,#f4f7fd 60px)}.pw-ways__grid{grid-template-columns:1fr;gap:12px}.pw-card{min-height:88px;padding:14px 60px 14px 14px}}
+@media (prefers-reduced-motion:reduce){.pw-card,.pw-card__go,.pw-card__icon{transition:none}.pw-card:hover{transform:none}}
+@media (max-width:767.98px){.pw-hero__copy .UCX3CW_actions{flex-wrap:wrap;width:100%}.pw-hero__copy .UCX3CW_actions .tat-btn,.pw-hero__copy .UCX3CW_outlineButton{flex:1 1 100%;justify-content:center}.pw-hero__copy .sp-stats{margin-top:6px}.pw-hero__label{margin-top:22px}}
+.pw-ways+.UCX3CW_compare{padding-top:28px!important}
+.pw-ways+.UCX3CW_compare h2{margin-bottom:18px}
+@media (max-width:767.98px){.UCX3CW_hero.pw-herosec{padding:48px 0 108px}.pw-ways{margin-top:-76px;background:linear-gradient(#0000 76px,#eef4fe 76px)}}
+.pw-hero__copy .UCX3CW_actions{order:1}
+.pw-hero__copy .sp-stats{order:2;flex:0 0 100%;margin-top:16px}
+.UCX3CW_hero.pw-herosec h1{letter-spacing:.02em;line-height:1.2}
+.pw-hero__copy .UCX3CW_actions .tat-btn,.pw-hero__copy .UCX3CW_outlineButton{height:44px;padding:0 20px;font-size:14.5px}
+.pw-hero__label{order:3;flex:0 0 100%}
+.UCX3CW_hero.pw-herosec{padding:40px 0 125px}
+@media (max-width:767.98px){.UCX3CW_hero.pw-herosec{padding:36px 0 100px}}
+.UCX3CW_hero.pw-herosec .pw-hero__label{margin-top:30px}
+.UCX3CW_hero.pw-herosec{padding-bottom:111px}
+@media (max-width:767.98px){.UCX3CW_hero.pw-herosec{padding-bottom:100px}}
+.UCX3CW_hero.pw-herosec{padding-bottom:95px}
+.pw-ways{margin-top:-70px;background:linear-gradient(#0000 70px,#eef4fe 70px)}
+@media (max-width:767.98px){.UCX3CW_hero.pw-herosec{padding-bottom:100px}.pw-ways{margin-top:-76px;background:linear-gradient(#0000 76px,#eef4fe 76px)}}
+.UCX3CW_hero.pw-herosec .pw-hero__label{margin-top:50px}
+.UCX3CW_hero.pw-herosec{padding-bottom:75px}
+@media (max-width:767.98px){.UCX3CW_hero.pw-herosec .pw-hero__label{margin-top:30px}.UCX3CW_hero.pw-herosec{padding-bottom:100px}}
+@media (min-width:768px){.UCX3CW_hero.pw-herosec .pw-hero__label{margin-top:30px}.UCX3CW_hero.pw-herosec{padding-bottom:57px}.pw-ways{margin-top:-70px}}

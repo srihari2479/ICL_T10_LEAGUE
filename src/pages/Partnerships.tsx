@@ -1,3 +1,5 @@
+import { Link } from 'react-router-dom';
+
 // Generated from the iclt10.in server-rendered markup. Edit freely: this is the page source now.
 
 export const mainClass = "UCX3CW_page";
@@ -11,6 +13,13 @@ const TIERS = [
   { name: 'Powered By', line: 'Presenting the season', v: [0,2,2,2,2,2,1] },
   { name: 'Associate Partner', line: 'Seen all around the ground', v: [0,1,2,1,2,2,0] },
   { name: 'Official Category Partner', line: 'Own one product category', v: [0,1,1,0,1,2,2] },
+];
+const WAYS = [
+  { icon: 'bi-trophy-fill', h: 'Sponsorship', p: 'League tiers from title to category partner.', to: '/sponsorship' },
+  { icon: 'bi-shield-fill', h: 'Team Sponsorship', p: 'Back one of eight regional franchises.', to: '/team-sponsorship' },
+  { icon: 'bi-camera-video-fill', h: 'Creator Campaigns', p: 'Content and campaigns with player creators.', to: '/creator-campaigns' },
+  { icon: 'bi-broadcast', h: 'Media Partners', p: 'Broadcast, streaming and coverage rights.', to: '/media-partners' },
+  { icon: 'bi-geo-alt-fill', h: 'Venue Partners', p: 'Hyderabad and Amaravati host grounds.', to: '/venues' },
 ];
 const REACH = [
   { icon: 'bi-people-fill', h: 'Players, Creators and Their Families', p: 'Every district belongs to one of eight franchise hubs. Months before the first match, players and creators in Kadapa and Nizamabad discuss the league, compare teams and debate who will lift the trophy. Each registrant brings a family.' },
@@ -26,10 +35,34 @@ const DEAL = [
 export default function PartnershipsPage() {
   return (
     <>
-      <section className="UCX3CW_hero" aria-labelledby="sponsorshipTitle"><div className="tat-container"><h1 id="sponsorshipTitle">Cricket League<br />Sponsorship Packages</h1><p>Four core tiers, one league, two states. Here is what each cricket sponsorship package includes, where your brand is seen and how a deal gets signed, so you can walk into the first call knowing exactly what to ask for.</p><ul className="sp-stats" aria-label="Season 1 at a glance"><li><strong>4</strong><span>core partner tiers</span></li><li><strong>8</strong><span>regional franchises</span></li><li><strong>2</strong><span>states, one league</span></li><li><strong>25 Feb</strong><span>season opener, 2027</span></li></ul><div className="UCX3CW_actions"><a className="tat-btn tat-btn--primary" href="#sponsor-form" data-form="sponsor">Request the Sponsorship Deck</a><a className="UCX3CW_outlineButton" href="#compare-tiers">Compare the Tiers</a></div></div></section><section className="UCX3CW_compare sp-tiers" id="compare-tiers" aria-labelledby="compareTitle">
+      <section className="UCX3CW_hero pw-herosec" aria-labelledby="sponsorshipTitle"><div className="tat-container pw-hero"><div className="pw-hero__copy"><h1 id="sponsorshipTitle">Cricket League{' '}<br />Sponsorship Packages</h1><p>Four core tiers, one league, two states. Here is what each cricket sponsorship package includes, where your brand is seen and how a deal gets signed, so you can walk into the first call knowing exactly what to ask for.</p><ul className="sp-stats" aria-label="Season 1 at a glance"><li><strong>4</strong><span>core partner tiers</span></li><li><strong>8</strong><span>regional franchises</span></li><li><strong>2</strong><span>states, one league</span></li><li><strong>25 Feb</strong><span>season opener, 2027</span></li></ul><div className="UCX3CW_actions"><a className="tat-btn tat-btn--primary" href="#sponsor-form" data-form="sponsor">Request the Sponsorship Deck</a><a className="UCX3CW_outlineButton" href="#compare-tiers">Compare the Tiers</a></div></div>
+          <p className="pw-hero__label">Choose how you want to partner</p>
+        </div></section>
+      <section className="pw-ways" aria-label="Ways to partner with ICL T10">
+        <div className="tat-container">
+          <ul className="pw-ways__grid">
+            {WAYS.map((w) => (
+              <li key={w.h}>
+                <Link className="pw-card" to={w.to}>
+                  <span className="pw-card__icon"><i className={'bi ' + w.icon} aria-hidden="true"></i></span>
+                  <span className="pw-card__text"><strong>{w.h}</strong><small>{w.p}</small></span>
+                  <span className="pw-card__go"><i className="bi bi-arrow-right" aria-hidden="true"></i></span>
+                </Link>
+              </li>
+            ))}
+            <li>
+              <a className="pw-card pw-card--cta" href="#sponsor-form" data-form="sponsor">
+                <span className="pw-card__icon"><i className="bi bi-chat-dots-fill" aria-hidden="true"></i></span>
+                <span className="pw-card__text"><strong>Partner Enquiry</strong><small>Not sure where you fit? Tell us your goals.</small></span>
+                <span className="pw-card__go"><i className="bi bi-arrow-right" aria-hidden="true"></i></span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </section><section className="UCX3CW_compare sp-tiers" id="compare-tiers" aria-labelledby="compareTitle">
         <div className="tat-container">
           <h2 id="compareTitle">Compare the Four Sponsorship Tiers</h2>
-          <p className="UCX3CW_intro">Four core partner tiers for Season 1, from title partner down to official category partner, alongside broadcast, digital, kit and hospitality partners. Every deal is tailored, so read the cards as a guide, not a fixed menu. Packages run from a Starter Pilot to an Integrated Campaign.</p>
+          
           <div className="sp-tier-grid">
             {TIERS.map((t, ti) => {
               const n = t.v.filter((x) => x === 2).length;
