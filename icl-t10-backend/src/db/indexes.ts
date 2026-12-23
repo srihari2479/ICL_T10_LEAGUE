@@ -13,5 +13,7 @@ export async function ensureIndexes(db: Db): Promise<void> {
   await db.collection('franchises').createIndex({ enquiryId: 1 }, { unique: true });
   await db.collection('franchises').createIndex({ status: 1, updatedAt: -1 });
   await db.collection('approvals').createIndex({ status: 1, requestedAt: -1 });
+  await db.collection('sponsor_deals').createIndex({ enquiryId: 1 }, { unique: true });
+  await db.collection('sponsor_deals').createIndex({ stage: 1, updatedAt: -1 });
   await db.collection('audit_logs').createIndex({ at: -1 });
 }
