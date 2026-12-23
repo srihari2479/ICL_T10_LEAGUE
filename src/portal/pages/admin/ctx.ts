@@ -17,5 +17,6 @@ export const roleLabel = (m: Pick<Me, 'role' | 'adminType'>) => (m.role === 'mai
 export const can = {
   enquiries: (m: Me) => m.role === 'main_admin' || ['franchise', 'sponsorship', 'support'].includes(m.adminType ?? ''),
   players: (m: Me) => m.role === 'main_admin' || m.adminType === 'player_ops',
+  franchises: (m: Me) => m.role === 'main_admin' || m.adminType === 'franchise',
   admins: (m: Me) => m.role === 'main_admin',
 };

@@ -83,11 +83,13 @@ export function OtpInput({ value, onChange, onComplete, disabled, invalid }: { v
 /* ---------- status chip ---------- */
 const TONES: Record<string, string> = {
   NEW: 'info', CONTACTED: 'warn', QUALIFIED: 'ok', CLOSED: 'mute',
+  ONBOARDING: 'info', PENDING_APPROVAL: 'warn', ACTIVE: 'ok', PENDING: 'warn', APPROVED: 'ok', CANCELLED: 'mute',
   DRAFT: 'mute', SUBMITTED: 'info', DOCUMENT_QUERY: 'warn', REJECTED: 'bad', VERIFIED: 'ok', TRIAL_INVITED: 'info', SHORTLISTED: 'ok', NOT_SELECTED: 'mute', ELIGIBLE: 'ok',
   active: 'ok', disabled: 'mute',
 };
 export const STATUS_LABEL: Record<string, string> = {
   NEW: 'New', CONTACTED: 'Contacted', QUALIFIED: 'Qualified', CLOSED: 'Closed',
+  ONBOARDING: 'Onboarding', PENDING_APPROVAL: 'Awaiting approval', ACTIVE: 'Active', PENDING: 'Pending', APPROVED: 'Approved', CANCELLED: 'Cancelled',
   DRAFT: 'Draft', SUBMITTED: 'Submitted', DOCUMENT_QUERY: 'Needs documents', REJECTED: 'Rejected', VERIFIED: 'Verified',
   TRIAL_INVITED: 'Trial invited', SHORTLISTED: 'Shortlisted', NOT_SELECTED: 'Not selected', ELIGIBLE: 'Eligible', active: 'Active', disabled: 'Disabled',
 };
