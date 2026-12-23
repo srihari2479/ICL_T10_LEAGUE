@@ -13,6 +13,8 @@ import { adminUserRoutes } from './modules/admin-users/routes.js';
 import { enquiryRoutes } from './modules/enquiries/routes.js';
 import { playerRoutes } from './modules/players/routes.js';
 import { statsRoutes } from './modules/stats/routes.js';
+import { approvalRoutes } from './modules/approvals/routes.js';
+import { franchiseRoutes } from './modules/franchises/routes.js';
 
 declare module 'fastify' {
   interface FastifyInstance {
@@ -60,6 +62,8 @@ export async function buildApp(opts: BuildOpts): Promise<FastifyInstance> {
       await api.register(enquiryRoutes);
       await api.register(playerRoutes);
       await api.register(statsRoutes);
+      await api.register(approvalRoutes);
+      await api.register(franchiseRoutes);
     },
     { prefix: '/api/v1' },
   );
