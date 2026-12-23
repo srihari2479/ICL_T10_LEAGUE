@@ -10,6 +10,8 @@ export interface Config {
   uploadDir: string;
   seedAdminEmail: string;
   seedAdminPassword: string;
+  /** Sponsor proposals at or above this amount (INR) need main admin approval. */
+  sponsorApprovalLimit: number;
 }
 
 export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
@@ -22,6 +24,7 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
     uploadDir: env.UPLOAD_DIR ?? './uploads',
     seedAdminEmail: env.SEED_ADMIN_EMAIL ?? 'admin@icl.local',
     seedAdminPassword: env.SEED_ADMIN_PASSWORD ?? 'ChangeMe!12345',
+    sponsorApprovalLimit: Number(env.SPONSOR_APPROVAL_LIMIT ?? 500000),
   };
 }
 
