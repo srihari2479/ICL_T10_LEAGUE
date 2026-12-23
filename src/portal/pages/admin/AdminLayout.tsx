@@ -10,11 +10,15 @@ export default function AdminLayout() {
   const loc = useLocation();
   const [me, setMe] = useState<Me | null>(null);
   const [stats, setStats] = useState<Stats | null>(null);
+  const [pendingApprovals, setPendingApprovals] = useState(0);
   const [error, setError] = useState('');
   const [open, setOpen] = useState(false);
   const authed = state.status === 'authed' && isAdminRole(state.user.role);
 
-  const reloadStats = useCallback(() => { api<Stats>('/admin/stats').then(setStats).catch(() => {}); }, []);
+  const reloadStats = useCallback(() => {
+    api<Stats>('/admin/stats').then(setStats).catch(() => {});
+    api<{ total: number }>('/admin/approvals', { query: { status: 'PENDING', pageSize: 1 } }).then((r) => setPendingApprovals(r.total)).catch(() => {});
+  }, []);
   const boot = useCallback(() => {
     setError('');
     api<Me>('/admin/me').then(setMe).catch((e) => setError(e.message));
@@ -37,6 +41,8 @@ export default function AdminLayout() {
     { to: '/admin', end: true, icon: 'bi-grid-1x2', label: 'Overview', show: true },
     { to: '/admin/enquiries', icon: 'bi-inbox', label: 'Enquiries', show: can.enquiries(me), count: newEnq },
     { to: '/admin/players', icon: 'bi-people', label: 'Players', show: can.players(me), count: review },
+    { to: '/admin/franchises', icon: 'bi-flag', label: 'Franchises', show: can.franchises(me) },
+    { to: '/admin/approvals', icon: 'bi-patch-check', label: 'Approvals', show: true, count: pendingApprovals },
     { to: '/admin/admins', icon: 'bi-shield-lock', label: 'Admin team', show: can.admins(me) },
     { to: '/admin/audit', icon: 'bi-journal-text', label: 'Audit log', show: can.admins(me) },
   ].filter((i) => i.show);

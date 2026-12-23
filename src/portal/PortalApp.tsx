@@ -10,6 +10,8 @@ import AdminLayout from './pages/admin/AdminLayout';
 import Overview from './pages/admin/Overview';
 import Enquiries from './pages/admin/Enquiries';
 import Players from './pages/admin/Players';
+import Franchises from './pages/admin/Franchises';
+import Approvals from './pages/admin/Approvals';
 import Admins from './pages/admin/Admins';
 import Audit from './pages/admin/Audit';
 
@@ -35,6 +37,8 @@ export default function PortalApp() {
               <Route index element={<Overview />} />
               <Route path="enquiries" element={<Enquiries />} />
               <Route path="players" element={<Players />} />
+              <Route path="franchises" element={<Franchises />} />
+              <Route path="approvals" element={<Approvals />} />
               <Route path="admins" element={<Admins />} />
               <Route path="audit" element={<Audit />} />
               <Route path="*" element={<Navigate to="/admin" replace />} />

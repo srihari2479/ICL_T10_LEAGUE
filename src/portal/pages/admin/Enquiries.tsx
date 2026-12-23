@@ -1,5 +1,5 @@
 import { Fragment, useState } from 'react';
-import { Navigate, useSearchParams } from 'react-router-dom';
+import { Navigate, useNavigate, useSearchParams } from 'react-router-dom';
 import { api, ApiError } from '../../api';
 import { Button, Chip, Drawer, Empty, ErrorState, fmtDateTime, Pager, SkeletonRows, STATUS_LABEL, timeAgo, titleCase, useAsync, useDocTitle, useToast } from '../../ui';
 import { can, useAdmin } from './ctx';
@@ -17,6 +17,7 @@ export default function Enquiries() {
   useDocTitle('Enquiries');
   const { me, stats, reloadStats } = useAdmin();
   const toast = useToast();
+  const nav = useNavigate();
   const [sp, setSp] = useSearchParams();
   const type = sp.get('type') ?? '';
   const status = sp.get('status') ?? '';
@@ -34,6 +35,16 @@ export default function Enquiries() {
 
   const counts = (t: string) => { const s = t ? stats?.enquiries[t] : undefined; return s ? Object.values(s).reduce((a, b) => a + b, 0) : undefined; };
   const open = (e: Enquiry) => { setSel(e); setNote(''); setOwner(e.assignedTo ?? ''); };
+
+  async function startOnboarding() {
+    if (!sel) return;
+    setBusy(true);
+    try {
+      const f = await api<{ _id: string }>('/admin/franchises', { method: 'POST', body: { enquiryId: sel._id } });
+      toast('Onboarding started'); reloadStats(); nav(`/admin/franchises?open=${f._id}`);
+    } catch (e) { toast((e as ApiError).message, 'bad'); }
+    finally { setBusy(false); }
+  }
 
   async function patch(body: { status?: string; assignedTo?: string; note?: string }, ok: string) {
     if (!sel) return;
@@ -97,6 +108,13 @@ export default function Enquiries() {
                 {STATUSES.map((s) => <Button key={s} size="sm" variant={sel.status === s ? 'primary' : 'ghost'} disabled={busy || sel.status === s} onClick={() => patch({ status: s }, `Marked as ${STATUS_LABEL[s].toLowerCase()}`)}>{STATUS_LABEL[s]}</Button>)}
               </div>
             </section>
+            {sel.type === 'franchise' && can.franchises(me) && (
+              <section className="pt-sec">
+                <h3>Franchise onboarding</h3>
+                <p className="pt-hint" style={{ marginBottom: 10 }}>Turn this enquiry into a franchise record with a checklist, documents and an approval step.</p>
+                <Button onClick={startOnboarding} loading={busy}>Start onboarding</Button>
+              </section>
+            )}
             <section className="pt-sec">
               <h3>Contact</h3>
               <dl className="pt-dl">
