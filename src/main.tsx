@@ -11,6 +11,7 @@ import './styles/4-pages-b.css';
 import './styles/5-partnerships.css';
 import './styles/6-registration.css';
 import './styles/7-overrides.css';
+import './styles/8-league.css';
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
