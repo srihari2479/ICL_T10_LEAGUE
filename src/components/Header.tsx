@@ -18,6 +18,14 @@ const VENUE_LINKS = [
   { href: '/hyderabad', label: 'Hyderabad' },
 ];
 
+const MORE_LINKS = [
+  { href: '/videos', label: 'Videos' },
+  { href: '/matches', label: 'Matches' },
+  { href: '/teams', label: 'Teams' },
+  { href: '/stats', label: 'Stats' },
+  { href: '/auction', label: 'Auction' },
+];
+
 const SHOW_PARTNER_BUTTON = ['/', '/coming-soon'];
 const REGISTER = { label: 'Register as a Player', href: '/player-registration' as string, form: undefined as string | undefined };
 const ROUTE_CTA: Record<string, { label: string; href: string; form?: string }> = {
@@ -148,6 +156,7 @@ export default function Header() {
                     </li>
                   );
                 })}
+                <Dropdown path={path} label="More" id="moreNavLinks" links={MORE_LINKS} />
               </ul>
               <div className="site-nav__actions">
                 <Link className="site-nav__login" to="/login">Log in</Link>{' '}

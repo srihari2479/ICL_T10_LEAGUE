@@ -25,6 +25,11 @@ import Terms, * as TermsM from './pages/Terms';
 import Cookie, * as CookieM from './pages/Cookie';
 import Disclaimer, * as DisclaimerM from './pages/Disclaimer';
 import Refund, * as RefundM from './pages/Refund';
+import Videos, * as VideosM from './pages/Videos';
+import Matches, * as MatchesM from './pages/Matches';
+import Teams, * as TeamsM from './pages/Teams';
+import Stats, * as StatsM from './pages/Stats';
+import Auction, * as AuctionM from './pages/Auction';
 import NotFound, * as NotFoundM from './pages/NotFound';
 
 // Login, player dashboard and admin console load on demand so the marketing site stays light.
@@ -35,6 +40,7 @@ interface PageDef { Page: ComponentType; m: PageModule }
 const def = (Page: ComponentType, m: PageModule): PageDef => ({ Page, m });
 
 const PAGES = {
+  videos: def(Videos, VideosM), matches: def(Matches, MatchesM), teams: def(Teams, TeamsM), stats: def(Stats, StatsM), auction: def(Auction, AuctionM),
   home: def(Home, HomeM), about: def(About, AboutM), players: def(Players, PlayersM),
   registration: def(PlayerRegistration, RegM), franchise: def(Franchise, FranchiseM),
   partnerships: def(Partnerships, PartnershipsM), sponsorship: def(Sponsorship, SponsorshipM),
@@ -153,6 +159,11 @@ export default function App() {
         <Route path="/cookie-policy" element={<PageView page={PAGES.cookie} />} />
         <Route path="/disclaimer" element={<PageView page={PAGES.disclaimer} />} />
         <Route path="/refund-and-cancellation-policy" element={<PageView page={PAGES.refund} />} />
+        <Route path="/videos" element={<PageView page={PAGES.videos} />} />
+        <Route path="/matches" element={<PageView page={PAGES.matches} />} />
+        <Route path="/teams" element={<PageView page={PAGES.teams} />} />
+        <Route path="/stats" element={<PageView page={PAGES.stats} />} />
+        <Route path="/auction" element={<PageView page={PAGES.auction} />} />
         <Route path="*" element={<PageView page={PAGES.notFound} />} />
       </Routes>
       <Footer />
