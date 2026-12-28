@@ -4,7 +4,7 @@ import { Crest, Empty, LeagueHead } from '../components/LeagueBits';
 import { AUCTION_START, SOLD, TEAMS, UNSOLD, daysTo, inr, purse, teamById } from '../data/league';
 
 export const mainClass = 'lg-page';
-export const meta = { title: 'Auction | ICL T10', description: 'The ICL T10 Season 1 player auction, 25 to 30 January 2027: eight franchises, ₹6 lakh wallets, 16-player squads.' };
+export const meta = { title: 'Auction | ICL T10', description: 'The ICL T10 Season 1 player auction, 5 March 2027: eight franchises, ₹6 lakh wallets, 16-player squads.' };
 
 const TABS = ['Overview', 'Sold', 'Unsold', 'Teams', 'Videos'] as const;
 
@@ -26,11 +26,11 @@ export default function Auction() {
       </LeagueHead>
       <section className="lg-body">
         <div className="lg-wrap">
-          <p className="lg-info"><span><i className="bi bi-calendar3" aria-hidden="true" /> 25 – 30 Jan 2027</span><span><i className="bi bi-clock" aria-hidden="true" /> {left} days to go</span><span><i className="bi bi-geo-alt" aria-hidden="true" /> Hyderabad</span></p>
+          <p className="lg-info"><span><i className="bi bi-calendar3" aria-hidden="true" /> 5 Mar 2027</span><span><i className="bi bi-clock" aria-hidden="true" /> {left} days to go</span><span><i className="bi bi-geo-alt" aria-hidden="true" /> Hyderabad</span></p>
 
           {tab === 'Overview' && (
             <>
-              <div className="lg-aucthero"><div className="lg-aucthero__art"><b>{inr(top.price)}</b><span>Highest bid so far · {top.name}</span></div><div className="lg-aucthero__side"><small>Most expensive player</small><h3>{top.name}</h3><p className="lg-aucthero__price">{inr(top.price)}</p><p>Sold to {teamById(top.team).name}</p><small>Auction overview</small><p>Preview figures for a ₹6 lakh wallet and 16-player squads. Live results appear here from 25 January 2027.</p><Link to="/player-registration">Register as a player →</Link></div></div>
+              <div className="lg-aucthero"><div className="lg-aucthero__art"><b>{inr(top.price)}</b><span>Highest bid so far · {top.name}</span></div><div className="lg-aucthero__side"><small>Most expensive player</small><h3>{top.name}</h3><p className="lg-aucthero__price">{inr(top.price)}</p><p>Sold to {teamById(top.team).name}</p><small>Auction overview</small><p>Preview figures for a ₹6 lakh wallet and 16-player squads. Live results appear here on 5 March 2027.</p><Link to="/player-registration">Register as a player →</Link></div></div>
               <div className="lg-statrow">{stats.map((s) => <div key={s.l}><b>{s.n}</b><span>{s.l}</span></div>)}</div>
               <div className="lg-two">
                 <div>

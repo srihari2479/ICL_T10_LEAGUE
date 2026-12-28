@@ -25,7 +25,7 @@ export interface Fixture {
 const groupPairs = [[0, 1], [2, 3], [0, 2], [1, 3], [0, 3], [1, 2]];
 const A = TEAMS.filter((t) => t.group === 'A');
 const B = TEAMS.filter((t) => t.group === 'B');
-const days = ['2027-02-25', '2027-02-26', '2027-02-27', '2027-02-28', '2027-03-01', '2027-03-02'];
+const days = ['2027-03-15', '2027-03-16', '2027-03-17', '2027-03-18', '2027-03-19', '2027-03-20'];
 
 function build(): Fixture[] {
   const out: Fixture[] = [];
@@ -35,9 +35,9 @@ function build(): Fixture[] {
     out.push({ no: no++, stage: 'Group A', date: days[i], time: '15:30', venue: 'Hyderabad', a: a.id, b: b.id });
     out.push({ no: no++, stage: 'Group B', date: days[i], time: '19:30', venue: 'Amaravati', a: c.id, b: d.id });
   });
-  out.push({ no: no++, stage: 'Semi-final 1', date: '2027-03-05', time: '19:30', venue: 'Hyderabad', a: 'tbd-a1', b: 'tbd-b2' });
-  out.push({ no: no++, stage: 'Semi-final 2', date: '2027-03-06', time: '19:30', venue: 'Amaravati', a: 'tbd-b1', b: 'tbd-a2' });
-  out.push({ no: no++, stage: 'Final', date: '2027-03-07', time: '19:30', venue: 'Hyderabad', a: 'tbd-sf1', b: 'tbd-sf2' });
+  out.push({ no: no++, stage: 'Semi-final 1', date: '2027-03-23', time: '19:30', venue: 'Hyderabad', a: 'tbd-a1', b: 'tbd-b2' });
+  out.push({ no: no++, stage: 'Semi-final 2', date: '2027-03-24', time: '19:30', venue: 'Amaravati', a: 'tbd-b1', b: 'tbd-a2' });
+  out.push({ no: no++, stage: 'Final', date: '2027-03-25', time: '19:30', venue: 'Hyderabad', a: 'tbd-sf1', b: 'tbd-sf2' });
   return out;
 }
 export const FIXTURES = build();
@@ -54,9 +54,9 @@ export const fmtTime = (t: string) => {
   return `${h % 12 || 12}:${String(m).padStart(2, '0')} ${h >= 12 ? 'PM' : 'AM'} IST`;
 };
 
-export const SEASON_START = '2027-02-25';
-export const AUCTION_START = '2027-01-25';
-export const AUCTION_END = '2027-01-30';
+export const SEASON_START = '2027-03-15';
+export const AUCTION_START = '2027-03-05';
+export const AUCTION_END = '2027-03-05';
 export const daysTo = (iso: string) => Math.ceil((new Date(iso + 'T00:00:00').getTime() - Date.now()) / 86400000);
 
 export interface Video { id: string; title: string; cat: string; team?: string; img: string; len: string; date: string }

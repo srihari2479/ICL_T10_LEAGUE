@@ -3,7 +3,7 @@ import { Crest, Empty, LeagueHead, SampleNote, teamName } from '../components/Le
 import { FIXTURES, RESULTS, TEAMS, fmtDate, fmtTime, teamById } from '../data/league';
 
 export const mainClass = 'lg-page';
-export const meta = { title: 'Matches | ICL T10', description: 'ICL T10 Season 1 fixtures and results: 25 February to 7 March 2027 in Hyderabad and Amaravati.' };
+export const meta = { title: 'Matches | ICL T10', description: 'ICL T10 Season 1 fixtures and results: 15 to 25 March 2027 in Hyderabad and Amaravati.' };
 
 export default function Matches() {
   const [tab, setTab] = useState<'fixtures' | 'results'>('fixtures');
@@ -15,7 +15,7 @@ export default function Matches() {
     (!team || f.a === team || f.b === team) && (!venue || f.venue === venue)), [team, venue]);
   return (
     <>
-      <LeagueHead preview={tab === 'results'} title="Matches" intro="Season 1 runs from 25 February to 7 March 2027, across Hyderabad and Amaravati." here="/matches" />
+      <LeagueHead preview={tab === 'results'} title="Matches" intro="Season 1 runs from 15 to 25 March 2027, across Hyderabad and Amaravati." here="/matches" />
       <section className="lg-body">
         <div className="lg-wrap">
           <div className="lg-toolbar">
@@ -42,7 +42,7 @@ export default function Matches() {
 
           {tab === 'results' ? (
             <>
-              <SampleNote>Preview data: invented scores that show how finished matches will look. Real results start on 25 February 2027.</SampleNote>
+              <SampleNote>Preview data: invented scores that show how finished matches will look. Real results start on 15 March 2027.</SampleNote>
               <div className="lg-month">
                 {RESULTS.filter((r) => (!team || r.a === team || r.b === team)).map((r) => {
                   const f = FIXTURES[r.no - 1]; const A = teamById(r.a), B = teamById(r.b);

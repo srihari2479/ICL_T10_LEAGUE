@@ -84,7 +84,7 @@ export default function Stats() {
                     </tbody>
                   </table>
                 </div>
-                <p className="lg-card__foot"><i className="bi bi-info-circle" aria-hidden="true" /> Preview data. Real leaderboards go live after the first match on 25 February 2027.</p>
+                <p className="lg-card__foot"><i className="bi bi-info-circle" aria-hidden="true" /> Preview data. Real leaderboards go live after the first match on 15 March 2027.</p>
               </div>
             </div>
           </div>
