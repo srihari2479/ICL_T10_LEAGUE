@@ -317,7 +317,7 @@
 .rm-pending .roadmap-step,.rm-pending .season-roadmap__title,.rm-pending .season-roadmap__intro{opacity:0;transform:translateY(26px)}
 .rm-in .roadmap-step,.rm-in .season-roadmap__title,.rm-in .season-roadmap__intro{opacity:1;transform:none;transition:opacity .7s var(--tat-ease),transform .7s var(--tat-ease),border-color .3s,box-shadow .3s}
 .rm-in .season-roadmap__intro{transition-delay:.1s}
-.rm-in .roadmap-step:nth-child(1){transition-delay:.2s}.rm-in .roadmap-step:nth-child(2){transition-delay:.4s}.rm-in .roadmap-step:nth-child(3){transition-delay:.6s}.rm-in .roadmap-step:nth-child(4){transition-delay:.8s}
+.rm-in .roadmap-step:nth-child(1){transition-delay:.2s}.rm-in .roadmap-step:nth-child(2){transition-delay:.4s}.rm-in .roadmap-step:nth-child(3){transition-delay:.6s}.rm-in .roadmap-step:nth-child(4){transition-delay:.8s}.rm-in .roadmap-step:nth-child(5){transition-delay:1s}
 .rm-in .roadmap-step:hover{transition-delay:0s}
 .rm-pending .prize-pool{opacity:0;transform:translateY(40px)}
 .rm-in .prize-pool{opacity:1;transform:none;transition:opacity .8s var(--tat-ease) 1s,transform .9s var(--tat-ease) 1s}
@@ -1467,7 +1467,7 @@ dialog.tat-modal .tat-check{margin-top:14px!important}
 .ab-road{background:linear-gradient(135deg,#0d2b60,#011238 75%);color:#fff;padding:clamp(32px,6vh,64px) 0}
 .ab-road h2{position:relative;padding-top:20px;font-family:var(--tat-font-heading);font-weight:400;text-transform:uppercase;font-size:clamp(30px,3.2vw,46px);margin:0 0 24px;color:#fff}
 .ab-road h2::before{content:"";position:absolute;left:0;top:0;width:64px;height:5px;border-radius:3px;background:linear-gradient(90deg,#ff5500,#ffb23c)}
-.ab-road__list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:18px;position:relative}
+.ab-road__list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:18px;position:relative}
 .ab-road__list::before{content:"";position:absolute;left:0;right:0;top:14px;border-top:2px dashed rgba(255,255,255,.3)}
 .ab-road__list li{position:relative;padding-top:38px}
 .ab-road__list li::before{content:"";position:absolute;left:0;top:4px;width:22px;height:22px;border-radius:50%;background:#ff5500;box-shadow:0 0 0 6px rgba(255,85,0,.25)}

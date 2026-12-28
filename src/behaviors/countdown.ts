@@ -1,7 +1,7 @@
 import type { Scope } from './scope';
 
 const CONFIG = {
-  targetDate: '2026-12-26T00:00:00+05:30',
+  targetDate: '2027-01-10T00:00:00+05:30',
   completeMessage: 'Registration is now open across Telangana and Andhra Pradesh. Register now to secure your spot.',
   invalidDateMessage: 'Official registration dates will be announced soon. Register now to be notified.',
 };
