@@ -26,6 +26,9 @@ const MORE_LINKS = [
   { href: '/auction', label: 'Auction' },
 ];
 
+/** The League pages (Videos, Matches, Teams, Stats, Auction) are still in preview: the menu shows locally and stays hidden on the live site unless VITE_SHOW_LEAGUE=true. */
+const SHOW_MORE = import.meta.env.DEV || import.meta.env.VITE_SHOW_LEAGUE === 'true';
+
 const SHOW_PARTNER_BUTTON = ['/', '/coming-soon'];
 const REGISTER = { label: 'Register as a Player', href: '/player-registration' as string, form: undefined as string | undefined };
 const ROUTE_CTA: Record<string, { label: string; href: string; form?: string }> = {
@@ -156,7 +159,7 @@ export default function Header() {
                     </li>
                   );
                 })}
-                <Dropdown path={path} label="More" id="moreNavLinks" links={MORE_LINKS} />
+                {SHOW_MORE && <Dropdown path={path} label="More" id="moreNavLinks" links={MORE_LINKS} />}
               </ul>
               <div className="site-nav__actions">
                 <Link className="site-nav__login" to="/login">Log in</Link>{' '}
