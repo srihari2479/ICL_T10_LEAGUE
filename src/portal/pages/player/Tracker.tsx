@@ -17,7 +17,7 @@ const COPY: Record<string, { title: string; text: string }> = {
   TRIAL_INVITED: { title: 'You are invited to a trial', text: 'The team will share the venue and time with you. Keep an eye on this page and your phone.' },
   SHORTLISTED: { title: 'You are shortlisted', text: 'You passed the trial. The team is adding you to the player pool.' },
   NOT_SELECTED: { title: 'Not selected this time', text: 'Thank you for coming to the trial. Keep playing, and watch for future seasons.' },
-  ELIGIBLE: { title: 'You are in the player pool', text: 'Franchises will pick their squads at the auction from 25 to 30 January 2027. We will update this page with the result.' },
+  ELIGIBLE: { title: 'You are in the player pool', text: 'Franchises will pick their squads at the auction from 5 March 2027. We will update this page with the result.' },
 };
 
 export function trackerState(status: string | undefined, pathway: Pathway | undefined) {

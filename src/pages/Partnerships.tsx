@@ -29,13 +29,13 @@ const REACH = [
 const DEAL = [
   { h: 'A first call', p: 'We ask about your audience, your launch calendar and the regions that matter most to your sales team.' },
   { h: 'A proposal', p: 'You receive a package built from the placements that fit, with a price and the list of matches it covers.' },
-  { h: 'A contract', p: 'Inclusions, dates and deliverables go in writing. Your artwork goes into production for the 25 February 2027 season opener.' },
+  { h: 'A contract', p: 'Inclusions, dates and deliverables go in writing. Your artwork goes into production for the 15 March 2027 season opener.' },
 ];
 
 export default function PartnershipsPage() {
   return (
     <>
-      <section className="UCX3CW_hero pw-herosec" aria-labelledby="sponsorshipTitle"><div className="tat-container pw-hero"><div className="pw-hero__copy"><h1 id="sponsorshipTitle">Cricket League{' '}<br />Sponsorship Packages</h1><p>Four core tiers, one league, two states. Here is what each cricket sponsorship package includes, where your brand is seen and how a deal gets signed, so you can walk into the first call knowing exactly what to ask for.</p><ul className="sp-stats" aria-label="Season 1 at a glance"><li><strong>4</strong><span>core partner tiers</span></li><li><strong>8</strong><span>regional franchises</span></li><li><strong>2</strong><span>states, one league</span></li><li><strong>25 Feb</strong><span>season opener, 2027</span></li></ul><div className="UCX3CW_actions"><a className="tat-btn tat-btn--primary" href="#sponsor-form" data-form="sponsor">Request the Sponsorship Deck</a><a className="UCX3CW_outlineButton" href="#compare-tiers">Compare the Tiers</a></div></div>
+      <section className="UCX3CW_hero pw-herosec" aria-labelledby="sponsorshipTitle"><div className="tat-container pw-hero"><div className="pw-hero__copy"><h1 id="sponsorshipTitle">Cricket League{' '}<br />Sponsorship Packages</h1><p>Four core tiers, one league, two states. Here is what each cricket sponsorship package includes, where your brand is seen and how a deal gets signed, so you can walk into the first call knowing exactly what to ask for.</p><ul className="sp-stats" aria-label="Season 1 at a glance"><li><strong>4</strong><span>core partner tiers</span></li><li><strong>8</strong><span>regional franchises</span></li><li><strong>2</strong><span>states, one league</span></li><li><strong>15 Mar</strong><span>season opener, 2027</span></li></ul><div className="UCX3CW_actions"><a className="tat-btn tat-btn--primary" href="#sponsor-form" data-form="sponsor">Request the Sponsorship Deck</a><a className="UCX3CW_outlineButton" href="#compare-tiers">Compare the Tiers</a></div></div>
           <p className="pw-hero__label">Choose how you want to partner</p>
         </div></section>
       <section className="pw-ways" aria-label="Ways to partner with ICL T10">
@@ -110,7 +110,7 @@ export default function PartnershipsPage() {
       </section><section className="UCX3CW_process sp-deal" aria-labelledby="processTitle">
         <div className="tat-container">
           <h2 id="processTitle">How a Sponsorship Deal Comes Together</h2>
-          <p className="UCX3CW_intro">Most conversations run in three steps. Brands that sign before the January 2027 player auction get the longest run of visibility, because auction coverage starts weeks before the first ball is bowled.</p>
+          <p className="UCX3CW_intro">Most conversations run in three steps. Brands that sign before the March 2027 player auction get the longest run of visibility, because auction coverage starts weeks before the first ball is bowled.</p>
           <ol className="sp-deal__list">
             {DEAL.map((d, k) => (
               <li key={d.h} style={{ ['--i' as any]: k }}><span className="sp-deal__n">{k + 1}</span><h3>{d.h}</h3><p>{d.p}</p></li>

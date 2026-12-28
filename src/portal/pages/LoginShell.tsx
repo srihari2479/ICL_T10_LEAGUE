@@ -9,7 +9,7 @@ export default function LoginShell({ headline, blurb, children, facts = true }: 
         <div><h1>{headline}</h1><p>{blurb}</p></div>
         {facts ? (
           <div className="pt-login__facts">
-            <span><b>25 Feb - 7 Mar 2027</b>Season 1</span>
+            <span><b>15 - 25 Mar 2027</b>Season 1</span>
             <span><b>8 franchises</b>Telangana and Andhra Pradesh</span>
             <span><b>₹1 crore</b>Prize pool</span>
           </div>

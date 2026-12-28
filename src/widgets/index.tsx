@@ -51,7 +51,7 @@ const NIGHT = [
 ];
 const VENUE_FAQ: [string, string][][] = [
   [
-    ['When do Season 1 tickets go on sale?', 'Ticket sales are announced on league channels ahead of the 25 February 2027 opener. Confirmed dates and gate details are published with each fixture.'],
+    ['When do Season 1 tickets go on sale?', 'Ticket sales are announced on league channels ahead of the 15 March 2027 opener. Confirmed dates and gate details are published with each fixture.'],
     ['Where will tickets be sold?', 'Only through official ICL T10 channels announced on this site. Please avoid unverified resellers.'],
     ['Will there be family tickets?', 'Family pricing is planned for selected match days, with seating in the family stand. Details follow the confirmed ticket announcement.'],
   ],
@@ -126,11 +126,11 @@ export function VenueNightPlan() {
 
 /* ----------------------------- Hyderabad ---------------------------- */
 const HYD = [
-  { title: 'Trial Day', date: 'December 2026 – January 2027 · Planned', text: 'Register once, get verified and attend your district trial in the Deccan Capitals hub. Show your batting, bowling and fielding skills to the selection panel. Confirmed dates and grounds are shared with registered players.' },
-  { title: 'Player Auction', date: '25–30 January 2027 · Planned', text: 'Franchises build their 16-player squads and the eight teams take shape. Players picked by a franchise receive their next steps from the league.' },
-  { title: 'Opening Match', date: '25 February 2027 · Scheduled', text: 'Season 1 opens in Hyderabad: Deccan Capitals against Vizag Strikers at Rajiv Gandhi International Cricket Stadium, Uppal, at 3:30 PM IST.' },
+  { title: 'Trial Day', date: '15 to 28 February 2027 · Planned', text: 'Register once, get verified and attend your district trial in the Deccan Capitals hub. Show your batting, bowling and fielding skills to the selection panel. Confirmed dates and grounds are shared with registered players.' },
+  { title: 'Player Auction', date: '5 March 2027 · Planned', text: 'Franchises build their 16-player squads and the eight teams take shape. Players picked by a franchise receive their next steps from the league.' },
+  { title: 'Opening Match', date: '15 March 2027 · Scheduled', text: 'Season 1 opens in Hyderabad: Deccan Capitals against Vizag Strikers at Rajiv Gandhi International Cricket Stadium, Uppal, at 3:30 PM IST.' },
   { title: 'League Matches', date: 'Season 1 · Scheduled', text: 'Deccan Capitals play their home fixtures at the Uppal stadium, welcoming teams and supporters from across both states. Follow league channels for the confirmed schedule.' },
-  { title: 'Playoffs and Final', date: 'Up to 7 March 2027 · Planned', text: 'The top four teams advance to the playoffs: first plays fourth and second plays third, then the final. Dates and venues are published with the fixtures.' },
+  { title: 'Playoffs and Final', date: 'Up to 25 March 2027 · Planned', text: 'The top four teams advance to the playoffs: first plays fourth and second plays third, then the final. Dates and venues are published with the fixtures.' },
 ];
 
 export function HydTimeline() {
@@ -423,14 +423,14 @@ export function RegistrationForm() {
     <div className="reg-shell">
       <aside className="reg-aside">
         <div className="reg-aside__inner">
-          <p className="reg-aside__tag">Season 1 · 25 Feb to 7 Mar 2027</p>
+          <p className="reg-aside__tag">Season 1 · 15 to 25 Mar 2027</p>
           <h1 className="reg-aside__title">Your place in the league starts here</h1>
           <p className="reg-aside__lead">Register once. Verified players are told their district hub and trial dates as soon as they are fixed.</p>
           <ol className="reg-aside__steps">
             <li><i className="bi bi-pencil-square"></i><div><strong>Register</strong><small>Pick your pathway and role</small></div></li>
             <li><i className="bi bi-patch-check-fill"></i><div><strong>Get verified</strong><small>Identity, age and follower checks</small></div></li>
             <li><i className="bi bi-geo-alt-fill"></i><div><strong>District trials</strong><small>Show your cricket in your hub</small></div></li>
-            <li><i className="bi bi-trophy-fill"></i><div><strong>Auction, 25 to 30 Jan</strong><small>Franchises pick their squads</small></div></li>
+            <li><i className="bi bi-trophy-fill"></i><div><strong>Auction, 5 Mar</strong><small>Franchises pick their squads</small></div></li>
           </ol>
           <img className="reg-aside__trophy" src="/images/about/icl-trophy.webp" alt="" width="900" height="835" loading="lazy" />
         </div>

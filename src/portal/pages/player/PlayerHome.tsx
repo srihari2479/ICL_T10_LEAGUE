@@ -50,7 +50,7 @@ export default function PlayerHome() {
       <main className="pt-main" id="main">
         <div>
           <h1 className="pt-h1">{view?.profile?.fullName ? `Hello, ${String(view.profile.fullName).split(' ')[0]}` : 'Player application'}</h1>
-          <p className="pt-lede">ICL T10 Season 1 runs 25 February to 7 March 2027. Track your application here.</p>
+          <p className="pt-lede">ICL T10 Season 1 runs 15 to 25 March 2027. Track your application here.</p>
         </div>
         {error ? <div className="pt-card"><ErrorState message={error} onRetry={load} /></div> : view === undefined ? <div className="pt-card"><SkeletonRows rows={5} cols={3} /></div> : (
           <>
