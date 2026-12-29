@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import type { ReactNode } from 'react';
-import { TBD_LABEL, teamById } from '../data/league';
+import { SEASON_START, TBD_LABEL, fmtDate, teamById } from '../data/league';
 
 export const LEAGUE_TABS = [
   { href: '/matches', label: 'Matches' },
@@ -16,8 +16,8 @@ export function Crest({ id, size = 56 }: { id: string; size?: number }) {
   }
   const t = teamById(id);
   return (
-    <span className="lg-crest" style={{ width: size, height: size, fontSize: size * 0.3, background: `linear-gradient(145deg, ${t.c2}, ${t.c1})` }} aria-hidden="true">
-      {t.short}
+    <span className="lg-crest lg-crest--img" style={{ width: size, height: size }}>
+      <img src={`/images/teams/${t.id}.webp`} alt={`${t.name} emblem`} width={size} height={size} loading="lazy" decoding="async" />
     </span>
   );
 }
@@ -53,4 +53,17 @@ export function Preview() {
 
 export function SampleNote({ children }: { children: ReactNode }) {
   return <p className="lg-note"><i className="bi bi-info-circle" aria-hidden="true" /> {children}</p>;
+}
+
+export function ComingSoon({ title, here, icon, text }: { title: string; here: string; icon: string; text?: string }) {
+  return (
+    <>
+      <LeagueHead title={title} here={here} />
+      <section className="lg-body">
+        <div className="lg-wrap">
+          <Empty icon={icon} title="Coming soon" text={text ?? `Season 1 starts on ${fmtDate(SEASON_START, { day: 'numeric', month: 'long', year: 'numeric' })}. This page will go live with the season.`} cta={{ href: '/player-registration', label: 'Register as a player' }} />
+        </div>
+      </section>
+    </>
+  );
 }
