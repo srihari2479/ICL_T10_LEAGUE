@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { LeagueHead } from '../components/LeagueBits';
-import { TEAMS, leaderboard, teamById } from '../data/league';
+import { ComingSoon, LeagueHead } from '../components/LeagueBits';
+import { LIVE, TEAMS, leaderboard, teamById } from '../data/league';
 import { Crest } from '../components/LeagueBits';
 
 export const mainClass = 'lg-page';
@@ -31,7 +31,7 @@ const CATS: { group: string; items: { id: string; label: string; cols: string[] 
 const ICON: Record<string, string> = { Batting: 'bi-lightning-charge', Bowling: 'bi-bullseye', Fielding: 'bi-hand-index', Awards: 'bi-award' };
 const CAPS: Record<string, string> = { runs: 'Orange Cap', wkts: 'Purple Cap', mvp: 'MVP' };
 
-export default function Stats() {
+function StatsBoard() {
   const [id, setId] = useState('runs');
   const [team, setTeam] = useState('');
   const rows = leaderboard(id, team);
@@ -92,4 +92,8 @@ export default function Stats() {
       </section>
     </>
   );
+}
+
+export default function Stats() {
+  return LIVE.stats ? <StatsBoard /> : <ComingSoon title="Stats" here="/stats" icon="bi-bar-chart-line" text="Leaderboards and awards appear here once the first match has been played." />;
 }

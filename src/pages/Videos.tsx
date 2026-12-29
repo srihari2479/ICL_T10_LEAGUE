@@ -1,11 +1,11 @@
 import { useMemo, useState } from 'react';
-import { Empty, LeagueHead, SampleNote } from '../components/LeagueBits';
-import { TEAMS, VIDEOS, VIDEO_CATS, fmtDate } from '../data/league';
+import { ComingSoon, Empty, LeagueHead, SampleNote } from '../components/LeagueBits';
+import { LIVE, TEAMS, VIDEOS, VIDEO_CATS, fmtDate } from '../data/league';
 
 export const mainClass = 'lg-page';
 export const meta = { title: 'Videos | ICL T10', description: 'ICL T10 videos: season previews, auction explainers, player spotlights and venue stories.' };
 
-export default function Videos() {
+function VideosBoard() {
   const [cat, setCat] = useState('');
   const [team, setTeam] = useState('');
   const [shown, setShown] = useState(6);
@@ -64,4 +64,8 @@ export default function Videos() {
       </section>
     </>
   );
+}
+
+export default function Videos() {
+  return LIVE.videos ? <VideosBoard /> : <ComingSoon title="Videos" here="/videos" icon="bi-camera-video" text="Season previews, auction explainers and player stories will appear here as they are published." />;
 }

@@ -1,73 +1,76 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Crest, Empty, LeagueHead } from '../components/LeagueBits';
-import { AUCTION_START, SOLD, TEAMS, UNSOLD, daysTo, inr, purse, teamById } from '../data/league';
+import { AUCTION_END, AUCTION_START, SQUAD_SIZE, TEAMS, WALLET, daysTo, fmtDate, inr } from '../data/league';
 
 export const mainClass = 'lg-page';
-export const meta = { title: 'Auction | ICL T10', description: 'The ICL T10 Season 1 player auction, 5 March 2027: eight franchises, ₹6 lakh wallets, 16-player squads.' };
+export const meta = { title: 'Auction | ICL T10', description: 'The ICL T10 Season 1 player auction: eight franchises, ₹6 lakh wallets, 16-player squads.' };
 
 const TABS = ['Overview', 'Sold', 'Unsold', 'Teams', 'Videos'] as const;
+const long = { day: 'numeric', month: 'long', year: 'numeric' } as const;
 
 export default function Auction() {
   const [tab, setTab] = useState<(typeof TABS)[number]>('Overview');
-  const left = Math.max(0, daysTo(AUCTION_START));
-  const spent = SOLD.reduce((t, p) => t + p.price, 0);
-  const stats = [
-    { n: inr(spent), l: 'Total spent' }, { n: String(SOLD.length), l: 'Players sold' }, { n: String(UNSOLD.length), l: 'Players unsold' }, { n: String(128 - SOLD.length), l: 'Squad places to fill' },
-  ];
-  const top = SOLD[0];
+  const toStart = daysTo(AUCTION_START);
+  const toEnd = daysTo(AUCTION_END);
+  const when = AUCTION_START === AUCTION_END
+    ? fmtDate(AUCTION_START, long)
+    : `${fmtDate(AUCTION_START, { day: 'numeric', month: 'long' })} to ${fmtDate(AUCTION_END, long)}`;
+  const status = toStart > 1 ? `${toStart} days to go` : toStart === 1 ? 'Tomorrow' : toEnd >= 0 ? 'Auction day' : 'Completed';
+  const pending = (what: string) => (
+    <Empty icon="bi-hammer" title="Not started yet" text={`${what} appear here once the auction begins on ${fmtDate(AUCTION_START, long)}.`} />
+  );
 
   return (
     <>
-      <LeagueHead preview className="lg-head--auction" here="/auction" title={<>ICL T10 Auction <em>2027</em></>}>
+      <LeagueHead className="lg-head--auction" here="/auction" title={<>ICL T10 Auction <em>{new Date(AUCTION_START).getFullYear()}</em></>}>
         <div className="lg-subtabs" role="tablist" aria-label="Auction sections">
           {TABS.map((t) => <button key={t} role="tab" aria-selected={tab === t} className={tab === t ? 'is-on' : undefined} onClick={() => setTab(t)}>{t}</button>)}
         </div>
       </LeagueHead>
       <section className="lg-body">
         <div className="lg-wrap">
-          <p className="lg-info"><span><i className="bi bi-calendar3" aria-hidden="true" /> 5 Mar 2027</span><span><i className="bi bi-clock" aria-hidden="true" /> {left} days to go</span><span><i className="bi bi-geo-alt" aria-hidden="true" /> Hyderabad</span></p>
+          <p className="lg-info"><span><i className="bi bi-calendar3" aria-hidden="true" /> {when}</span><span><i className="bi bi-clock" aria-hidden="true" /> {status}</span><span><i className="bi bi-geo-alt" aria-hidden="true" /> Hyderabad</span></p>
 
           {tab === 'Overview' && (
             <>
-              <div className="lg-aucthero"><div className="lg-aucthero__art"><b>{inr(top.price)}</b><span>Highest bid so far · {top.name}</span></div><div className="lg-aucthero__side"><small>Most expensive player</small><h3>{top.name}</h3><p className="lg-aucthero__price">{inr(top.price)}</p><p>Sold to {teamById(top.team).name}</p><small>Auction overview</small><p>Preview figures for a ₹6 lakh wallet and 16-player squads. Live results appear here on 5 March 2027.</p><Link to="/player-registration">Register as a player →</Link></div></div>
-              <div className="lg-statrow">{stats.map((s) => <div key={s.l}><b>{s.n}</b><span>{s.l}</span></div>)}</div>
+              <div className="lg-statrow">
+                {[{ n: String(TEAMS.length), l: 'Franchises' }, { n: inr(WALLET), l: 'Wallet per franchise' }, { n: String(SQUAD_SIZE), l: 'Players per squad' }, { n: String(TEAMS.length * SQUAD_SIZE), l: 'Squad places to fill' }].map((s) => <div key={s.l}><b>{s.n}</b><span>{s.l}</span></div>)}
+              </div>
               <div className="lg-two">
                 <div>
-                  <h2 className="lg-h2">Team purses</h2>
+                  <h2 className="lg-h2">Franchises</h2>
                   <div className="lg-tiles">
-                    {TEAMS.map((t) => { const pu = purse(t.id); return (
+                    {TEAMS.map((t) => (
                       <Link to="/teams" className="lg-tile" key={t.id} style={{ ['--c1' as string]: t.c1, ['--c2' as string]: t.c2 }}>
                         <Crest id={t.id} size={40} /><i className="bi bi-arrow-right" aria-hidden="true" />
-                        <b>{inr(pu.left)}</b><span>{pu.n} players · {16 - pu.n} to fill</span>
+                        <b>{inr(WALLET)}</b><span>0 / {SQUAD_SIZE} players</span>
                       </Link>
-                    ); })}
+                    ))}
                   </div>
                 </div>
                 <div>
-                  <h2 className="lg-h2">Top buys</h2>
-                  <ol className="lg-rows">{SOLD.slice(0, 10).map((p, i) => (<li key={p.id}><span>{i + 1}</span><Crest id={p.team} size={32} /><b>{p.name}</b><em>{p.role}</em><strong>{inr(p.price)}</strong></li>))}</ol>
                   <h2 className="lg-h2">How it works</h2>
                   <ol className="lg-steps">
                     <li>Registered players are placed in pools by role.</li>
                     <li>Franchises bid live; the highest bid wins the player.</li>
-                    <li>Every squad needs 16 players within the ₹6 lakh wallet.</li>
+                    <li>Every squad needs {SQUAD_SIZE} players within the {inr(WALLET)} wallet.</li>
                   </ol>
                   <Link className="tat-btn tat-btn--primary" to="/player-registration">Register as a player</Link>
                 </div>
               </div>
             </>
           )}
-          {tab === 'Sold' && <ol className="lg-rows">{SOLD.map((p, i) => (<li key={p.id}><span>{i + 1}</span><Crest id={p.team} size={32} /><b>{p.name}</b><em>{p.role} · {teamById(p.team).name}</em><strong>{inr(p.price)}</strong></li>))}</ol>}
-          {tab === 'Unsold' && <ol className="lg-rows">{UNSOLD.map((p, i) => (<li key={p.name}><span>{i + 1}</span><b>{p.name}</b><em>{p.role}</em><strong>Base {inr(p.base)}</strong></li>))}</ol>}
-          {tab === 'Videos' && <Empty icon="bi-camera-video" title="Auction videos coming soon" text="Highlights and press conferences appear here during the auction." cta={{ href: '/videos', label: 'All videos' }} />}
+          {tab === 'Sold' && pending('Sold players and prices')}
+          {tab === 'Unsold' && pending('Unsold players')}
           {tab === 'Teams' && (
             <div className="lg-purses lg-purses--grid">
-              {TEAMS.map((t) => { const pu = purse(t.id); return (
-                <div className="lg-purse" key={t.id}><Crest id={t.id} size={44} /><div><strong>{t.name}</strong><span>Squad {pu.n} / 16 · spent {inr(pu.spent)}</span></div><div className="lg-purse__amt"><b>{inr(pu.left)}</b><span>purse left</span></div></div>
-              ); })}
+              {TEAMS.map((t) => (
+                <div className="lg-purse" key={t.id}><Crest id={t.id} size={44} /><div><strong>{t.name}</strong><span>Squad 0 / {SQUAD_SIZE}</span></div><div className="lg-purse__amt"><b>{inr(WALLET)}</b><span>purse left</span></div></div>
+              ))}
             </div>
           )}
+          {tab === 'Videos' && <Empty icon="bi-camera-video" title="Coming soon" text="Auction highlights and press conferences will appear here." />}
         </div>
       </section>
     </>

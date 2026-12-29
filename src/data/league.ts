@@ -57,6 +57,10 @@ export const fmtTime = (t: string) => {
 export const SEASON_START = '2027-03-15';
 export const AUCTION_START = '2027-03-05';
 export const AUCTION_END = '2027-03-05';
+/** Flip a flag to true when real data for that section is ready to publish. */
+export const LIVE = { matches: false, videos: false, stats: false, auction: false };
+export const WALLET = 600000;
+export const SQUAD_SIZE = 16;
 export const daysTo = (iso: string) => Math.ceil((new Date(iso + 'T00:00:00').getTime() - Date.now()) / 86400000);
 
 export interface Video { id: string; title: string; cat: string; team?: string; img: string; len: string; date: string }

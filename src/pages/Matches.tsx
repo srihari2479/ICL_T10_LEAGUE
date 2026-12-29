@@ -1,11 +1,11 @@
 import { useMemo, useState } from 'react';
-import { Crest, Empty, LeagueHead, SampleNote, teamName } from '../components/LeagueBits';
-import { FIXTURES, RESULTS, TEAMS, fmtDate, fmtTime, teamById } from '../data/league';
+import { ComingSoon, Crest, Empty, LeagueHead, SampleNote, teamName } from '../components/LeagueBits';
+import { LIVE, FIXTURES, RESULTS, TEAMS, fmtDate, fmtTime, teamById } from '../data/league';
 
 export const mainClass = 'lg-page';
 export const meta = { title: 'Matches | ICL T10', description: 'ICL T10 Season 1 fixtures and results: 15 to 25 March 2027 in Hyderabad and Amaravati.' };
 
-export default function Matches() {
+function MatchesBoard() {
   const [tab, setTab] = useState<'fixtures' | 'results'>('fixtures');
   const [team, setTeam] = useState('');
   const [venue, setVenue] = useState('');
@@ -106,4 +106,8 @@ export default function Matches() {
       </section>
     </>
   );
+}
+
+export default function Matches() {
+  return LIVE.matches ? <MatchesBoard /> : <ComingSoon title="Matches" here="/matches" icon="bi-calendar-event" />;
 }
