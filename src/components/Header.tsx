@@ -27,7 +27,7 @@ const MORE_LINKS = [
 ];
 
 /** The League pages (Videos, Matches, Teams, Stats, Auction) are still in preview: the menu shows locally and stays hidden on the live site unless VITE_SHOW_LEAGUE=true. */
-const SHOW_MORE = import.meta.env.DEV || import.meta.env.VITE_SHOW_LEAGUE === 'true';
+const SHOW_MORE = import.meta.env.VITE_HIDE_LEAGUE !== 'true';
 
 const SHOW_PARTNER_BUTTON = ['/', '/coming-soon'];
 const REGISTER = { label: 'Register as a Player', href: '/player-registration' as string, form: undefined as string | undefined };
